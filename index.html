@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="pl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Tablica</title>
+<title>Board</title>
 <style>
 :root {
   --bg: #f3f2ee;
@@ -256,9 +256,6 @@ dialog::backdrop { background: var(--backdrop); }
   cursor: pointer;
 }
 .dlg-close:hover { border-color: var(--accent); }
-/* The box, the actions and the body: equal shares of the window, none larger than its content, so a short part lends its
-   room to the others (grid track sizing, free space from the dialog's max-height); each scrolls on its own. */
-.dlg-parts { display: grid; grid-auto-rows: minmax(0, auto); flex: 0 1 auto; min-height: 0; }
 .dlg-body { overflow-y: auto; padding: 14px 20px 20px; }
 .dlg-body h2 { margin: 0 0 8px; font-size: 1.35rem; line-height: 1.3; overflow-wrap: anywhere; }
 .dlg-body .pl-summary { margin: 0; font-size: 1.02rem; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -307,7 +304,7 @@ dialog::backdrop { background: var(--backdrop); }
 .head-btn:hover, .act-btn:hover { border-color: var(--accent); }
 .act-btn.primary { background: var(--accent); color: var(--surface); border-color: var(--accent); }
 .act-btn:disabled { opacity: 0.55; cursor: default; }
-.dlg-now { padding: 10px 20px; border-bottom: 1px solid var(--border); overflow-y: auto; background: var(--accent-tint); color: var(--text); border-left: 6px solid var(--accent); }
+.dlg-now { flex: none; padding: 10px 20px; border-bottom: 1px solid var(--border); overflow-y: auto; max-height: 32vh; background: var(--accent-tint); color: var(--text); border-left: 6px solid var(--accent); }
 .dlg-now.owner { background: var(--hi-bg); color: var(--hi-fg); border-left-color: var(--hi-fg); }
 .dlg-now h2 { margin: 0 0 4px; font-size: 1.05rem; line-height: 1.3; }
 .dlg-now.owner h2 { font-size: 1.2rem; }
@@ -315,7 +312,7 @@ dialog::backdrop { background: var(--backdrop); }
 .dlg-now ul { padding-left: 1.3em; white-space: normal; }
 .dlg-now.owner p, .dlg-now.owner li { font-weight: 650; }
 .dlg-now p.now-wait { font-weight: 400; font-style: italic; }
-.dlg-act { padding: 10px 20px; border-bottom: 1px solid var(--border); background: var(--col); overflow-y: auto; }
+.dlg-act { flex: none; padding: 10px 20px; border-bottom: 1px solid var(--border); background: var(--col); overflow-y: auto; max-height: 55vh; }
 .act-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 16px; }
 .act-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
 .act-line { margin: 0; color: var(--muted); flex: 0 0 100%; }
@@ -345,6 +342,8 @@ dialog::backdrop { background: var(--backdrop); }
 .act-msg:not(:empty) { margin-top: 8px; color: var(--hi-fg); font-weight: 600; overflow-wrap: anywhere; }
 .board-msg { margin: 0 16px; font-size: 0.92rem; }
 .board-msg:not(:empty) { margin: 0 16px 8px; padding: 6px 10px; color: var(--hi-fg); background: var(--hi-bg); border-radius: 6px; font-weight: 600; }
+.work-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 16px 8px; padding: 6px 10px; box-sizing: border-box; max-width: calc(100vw - 32px); background: var(--md-bg); color: var(--md-fg); border-radius: 6px; font-size: 0.92rem; font-weight: 600; overflow-wrap: anywhere; }
+.work-line[hidden] { display: none; }
 .dlg-body.editing > h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .dlg-body.editing > .pl-summary { display: none; }
 #new-dlg { width: min(560px, 94vw); }
@@ -466,7 +465,7 @@ dialog::backdrop { background: var(--backdrop); }
 }
 .chip-x:hover { background: var(--hi-bg); color: var(--hi-fg); }
 dialog.drop-hot::after {
-  content: "Upuść obraz tutaj, aby go dodać";
+  content: attr(data-drop);
   position: absolute;
   inset: 0;
   display: flex;
@@ -551,32 +550,62 @@ a.vw-btn { display: inline-flex; align-items: center; text-decoration: none; }
 .rm-box input[type="password"] { font: inherit; width: 100%; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); }
 .rm-box .rm-msg:not(:empty) { color: var(--hi-fg); background: var(--hi-bg); padding: 6px 10px; border-radius: 6px; font-weight: 600; overflow-wrap: anywhere; }
 .rm-box .rm-list { display: flex; flex-direction: column; gap: 8px; }
+/* the work switch: a real checkbox drawn as a switch; its state is the thumb's side and the word beside it, not colour */
+.sw { --sw-thumb: var(--surface); display: inline-flex; align-items: center; gap: 8px; min-height: 32px; max-width: 100%; cursor: pointer; font-weight: 600; }
+.work-line .sw { --sw-thumb: var(--md-bg); }
+.work-line.is-off { background: var(--tag-bg); color: var(--text); }
+.work-line.is-off .sw { --sw-thumb: var(--tag-bg); }
+.sw input { -webkit-appearance: none; appearance: none; flex: none; position: relative; width: 44px; height: 24px; margin: 0; border: 2px solid currentColor; border-radius: 12px; background: transparent; cursor: inherit; }
+.sw input::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: currentColor; }
+.sw input:checked { background: currentColor; }
+.sw input:checked::after { left: 22px; background: var(--sw-thumb); }
+.sw input:disabled { opacity: 0.6; cursor: default; }
+.sw-state { flex: none; font-weight: 700; white-space: nowrap; }
+/* the connection mark: a dot (filled, hollow, dotted) and always a text */
+.alive { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 2px 10px; border-radius: 12px; font-size: 0.9rem; font-weight: 600; overflow-wrap: anywhere; }
+.alive-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; border: 2px solid currentColor; background: currentColor; }
+.alive.ok { color: var(--lo-fg); background: var(--lo-bg); }
+.alive.stale { color: var(--md-fg); background: var(--md-bg); }
+.alive.stale .alive-dot { background: transparent; }
+.alive.none { color: var(--muted); background: var(--tag-bg); }
+.alive.none .alive-dot { background: transparent; border-style: dotted; }
+/* the overview of projects (the remote picker) */
+.rm-box.ov { width: min(44rem, 100%); margin-block: auto; }
+.ov-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.ov-row { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); }
+.ov-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; max-width: 100%; }
+.ov-title { font-weight: 650; overflow-wrap: anywhere; }
+.ov-folder { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.ov-text { max-width: 100%; overflow-wrap: anywhere; }
+.ov-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; max-width: 100%; }
 [hidden] { display: none !important; }
 </style>
 </head>
 <body>
 <header class="top">
-  <h1 id="page-title">Tablica</h1>
-  <button type="button" class="head-btn" id="new-btn" hidden>+ Nowy pomysł</button>
-  <span class="hint" id="hint" hidden>Tylko podgląd. Żeby przesuwać karty, uruchom: npm run board</span>
-  <span class="stamp" id="stamp" aria-live="off">wczytywanie danych</span>
+  <h1 id="page-title"></h1>
+  <button type="button" class="head-btn" id="new-btn" data-s="newButton" hidden></button>
+  <span class="hint" id="hint" data-s="readOnlyHint" hidden></span>
+  <span class="stamp" id="stamp" aria-live="off" data-s="loading"></span>
 </header>
 
 <form class="filters" id="filters" role="search" onsubmit="return false">
-  <input type="search" id="f-q" placeholder="Szukaj: numer, tytuł, opis, cel" aria-label="Szukaj">
+  <input type="search" id="f-q" data-s-placeholder="searchPlaceholder" data-s-label="searchLabel">
   <select id="f-stage"></select>
-  <select id="f-priority" aria-label="Priorytet"></select>
-  <select id="f-type" aria-label="Rodzaj"></select>
-  <button type="button" id="f-clear">Wyczyść</button>
-  <label class="toggle"><input type="checkbox" id="f-dropped"> Pokaż odrzucone</label>
+  <select id="f-priority" data-s-label="priorityLabel"></select>
+  <select id="f-type" data-s-label="typeLabel"></select>
+  <button type="button" id="f-clear" data-s="clear"></button>
+  <label class="toggle"><input type="checkbox" id="f-dropped"> <span data-s="showDropped"></span></label>
 </form>
 
 <div class="message" id="message" hidden>
-  <p>To jest szablon tablicy, bez danych. Tablica to plik <code>Tablica.html</code> w głównym folderze projektu.</p>
-  <p>Uruchom w folderze projektu polecenie: <code>node tools/board/board.mjs build</code></p>
+  <p id="msg-1"></p>
+  <p id="msg-2"></p>
 </div>
 
 <p class="board-msg" id="board-msg" role="status" aria-live="polite"></p>
+
+<div class="work-line" id="work-line" role="status" aria-live="polite" hidden></div>
 
 <main class="board" id="board" hidden></main>
 
@@ -584,62 +613,60 @@ a.vw-btn { display: inline-flex; align-items: center; text-decoration: none; }
   <div class="dlg-head">
     <span class="dlg-id" id="dlg-id"></span>
     <span class="badges" id="dlg-badges"></span>
-    <button type="button" class="dlg-close" id="dlg-close">Zamknij</button>
+    <button type="button" class="dlg-close" id="dlg-close" data-s="close"></button>
   </div>
-  <div class="dlg-parts">
-    <div class="dlg-now" id="dlg-now" hidden></div>
-    <div class="dlg-act" id="dlg-act" hidden>
-      <p class="act-claude" id="act-claude" role="status" aria-live="polite" hidden></p>
-      <div class="act-row" id="act-row"></div>
-      <p class="act-msg" id="act-msg" role="status" aria-live="polite"></p>
-    </div>
-    <div class="dlg-body" id="dlg-body"></div>
+  <div class="dlg-now" id="dlg-now" hidden></div>
+  <div class="dlg-act" id="dlg-act" hidden>
+    <p class="act-claude" id="act-claude" role="status" aria-live="polite" hidden></p>
+    <div class="act-row" id="act-row"></div>
+    <p class="act-msg" id="act-msg" role="status" aria-live="polite"></p>
   </div>
+  <div class="dlg-body" id="dlg-body"></div>
 </dialog>
 
 <dialog id="new-dlg" aria-labelledby="new-title">
   <form class="new-form" id="new-form">
-    <h2 id="new-title">Nowy pomysł</h2>
+    <h2 id="new-title" data-s="newTitle"></h2>
     <div class="act-row">
-      <label class="act-field wide">Tytuł <input type="text" id="n-title" required></label>
-      <label class="act-field wide">Opis <textarea id="n-summary" rows="5" required></textarea></label>
-      <label class="act-field narrow">Rodzaj <select id="n-type"></select></label>
+      <label class="act-field wide"><span data-s="titleLabel"></span> <input type="text" id="n-title" required></label>
+      <label class="act-field wide"><span data-s="descriptionLabel"></span> <textarea id="n-summary" rows="5" required></textarea></label>
+      <label class="act-field narrow"><span data-s="typeLabel"></span> <select id="n-type"></select></label>
       <label class="act-field narrow"><span id="n-stage-label"></span> <select id="n-stage"></select></label>
-      <label class="act-field narrow">Priorytet <select id="n-priority"></select></label>
+      <label class="act-field narrow"><span data-s="priorityLabel"></span> <select id="n-priority"></select></label>
     </div>
     <div class="att-tools">
-      <button type="button" class="act-btn" id="n-file-btn">Dodaj obraz</button>
+      <button type="button" class="act-btn" id="n-file-btn" data-s="addImage"></button>
       <input type="file" id="n-file" multiple accept="image/png,image/jpeg,image/gif,image/webp" hidden>
-      <span class="hint">albo wklej obraz (Ctrl+V), albo przeciągnij plik na to okno</span>
+      <span class="hint" data-s="attachHint"></span>
     </div>
     <div class="chips" id="n-chips"></div>
     <div class="act-buttons">
-      <button type="submit" class="act-btn primary" id="n-submit">Dodaj pomysł</button>
-      <button type="button" class="act-btn" id="n-cancel">Anuluj</button>
+      <button type="submit" class="act-btn primary" id="n-submit" data-s="newSubmit"></button>
+      <button type="button" class="act-btn" id="n-cancel" data-s="cancel"></button>
     </div>
     <p class="act-msg" id="n-msg" role="status" aria-live="polite"></p>
   </form>
 </dialog>
 
-<dialog id="viewer" aria-label="Podgląd obrazu">
+<dialog id="viewer" data-s-label="viewerLabel">
   <div class="vw-stage" id="vw-stage">
     <img class="vw-img" id="vw-img" alt="">
-    <p class="vw-fail" id="vw-fail" hidden>Nie udało się wczytać obrazu.</p>
+    <p class="vw-fail" id="vw-fail" data-s="viewerFail" hidden></p>
   </div>
   <div class="vw-bar" id="vw-bar">
-    <button type="button" class="vw-btn" id="vw-prev">Poprzedni</button>
+    <button type="button" class="vw-btn" id="vw-prev" data-s="previous"></button>
     <div class="vw-cap" id="vw-cap" aria-live="polite"></div>
-    <button type="button" class="vw-btn" id="vw-next">Następny</button>
-    <button type="button" class="vw-btn" id="vw-zoom" aria-pressed="false">Rozmiar 100%</button>
-    <a class="vw-btn" id="vw-open" target="_blank" rel="noopener">Otwórz w nowej karcie</a>
-    <button type="button" class="vw-btn" id="vw-close">Zamknij</button>
+    <button type="button" class="vw-btn" id="vw-next" data-s="next"></button>
+    <button type="button" class="vw-btn" id="vw-zoom" aria-pressed="false" data-s="zoomFull"></button>
+    <a class="vw-btn" id="vw-open" target="_blank" rel="noopener" data-s="openNewTab"></a>
+    <button type="button" class="vw-btn" id="vw-close" data-s="close"></button>
   </div>
 </dialog>
 
 <script>
 window.BOARD_DATA = null;
 </script>
-<script>window.BOARD_REMOTE = {"repo":"microphione/tablice-dane","branch":"main"};</script>
+<script>window.BOARD_REMOTE = {"repo":"microphione/tablice-dane","branch":"main","locale":"pl","strings":{"newButton":"+ Nowy pomysł","readOnlyHint":"Tylko podgląd. Żeby przesuwać karty, uruchom: node tools/board/serve.mjs","loading":"wczytywanie danych","dataFrom":"dane z {time}","noData":"brak danych","pollBroken":"Automatyczne odświeżanie nie działa w tej przeglądarce: odśwież stronę (F5), aby zobaczyć zmiany.","templateNote":"To jest szablon tablicy, bez danych. Tablica to plik {pageFile} w głównym folderze projektu.","templateBuild":"Uruchom w folderze projektu polecenie: {command}","searchPlaceholder":"Szukaj: numer, tytuł, opis, cel","searchLabel":"Szukaj","anyPriority":"Każdy priorytet","anyType":"Każdy rodzaj","clear":"Wyczyść","showDropped":"Pokaż odrzucone","close":"Zamknij","cancel":"Anuluj","save":"Zapisz","titleLabel":"Tytuł","descriptionLabel":"Opis","typeLabel":"Rodzaj","priorityLabel":"Priorytet","you":"Ty","agent":"Agent","failedPrefix":"Nie udało się: {error}","failedSentence":"Nie udało się: {error}.","status":{"idea":"Pomysły","ready":"Gotowe do wzięcia","in-progress":"W toku","review":"Sprawdzanie","owner":"Czeka na Ciebie","done":"Zrobione","dropped":"Odrzucone"},"priority":{"high":"wysoki","medium":"średni","low":"niski"},"step":{"done":"zrobione","doing":"teraz","todo":"do zrobienia"},"countTitle":"Liczba zadań","emptyColumn":"Brak zadań","showAll":"Pokaż wszystkie ({count})","sortButton":"Sortuj po priorytecie","sortTitle":"Karty w tej kolumnie są ułożone ręcznie. Przywróć kolejność według priorytetu.","sortConfirm":"Wrócić do kolejności według priorytetu w kolumnie „{column}”? Ręczne ułożenie kart w tej kolumnie zostanie utracone.","stepsDoneTitle":"Zrobione kroki","cardNow":"Teraz: {text}","priorityTitle":"Priorytet: {label}","planBadge":"plan {plan}","planTitle":"Pozycja w planie","blockedBadge":"czeka na {ids}","blockedTitle":"Zadania, które muszą być skończone wcześniej","questionsBadge":"pytania: {count}","questionsTitle":"Otwarte pytania do Ciebie","threadBadge":"rozmowa: {count}","threadTitle":"Wpisy w rozmowie na tej karcie","claudeWriting":"Claude pisze","claudeWritingTitle":"Claude odpowiada teraz na wiadomość z tej karty","claudeWaiting":"czeka na Claude","claudeWaitingTitle":"Claude odpowie, gdy skończy poprzednie wiadomości","agentWaiting":"czeka na agenta","agentWaitingTitle":"Twój wpis jest najnowszy: agent jeszcze na niego nie odpowiedział","stateTitle":"Stan","attachmentsTitle":"Załączniki: {count}","conversation":"Rozmowa","questionPrefix":"Pytanie: ","questionsHeading":"Pytania","stepsHeading":"Kroki ({count})","fullTicket":"Pełne zgłoszenie (po angielsku)","goal":"Cel","context":"Kontekst","scope":"Zakres","outOfScope":"Poza zakresem","acceptance":"Kryteria odbioru","files":"Pliki","verification":"Weryfikacja","dependsOn":"Zależy od","dependents":"Od tego zależą","history":"Historia","ticketFile":"Plik zgłoszenia","nowOwner":"Czeka na Ciebie","nowDecide":"Zdecyduj: przenieś kartę do Gotowe albo Zrobione, albo napisz komentarz.","nowReview":"Agent sprawdza wynik","nowWorking":"Teraz pracuje agent","nowReady":"Czeka na sesję","placeFirst":"Miejsce: pierwsza w kolejce","placeNth":"Miejsce: {n}. w kolejce","nowIdea":"Do decyzji","nowIdeaText":"Pomysł: przenieś do Gotowe, jeśli ma być zrobiony.","nowWait":"Czekasz na odpowiedź agenta na Twój komentarz.","agentWorking":"Nad tą kartą pracuje agent","agentWillSee":"Twój komentarz agent zobaczy przy najbliższym kroku pracy.","moveToReady":"Do gotowych","moveDrop":"Odrzuć","moveOwnerToReady":"Zrobione, oddaję do gotowych","moveBackToIdeas":"Cofnij do pomysłów","moveRestore":"Przywróć do pomysłów","saveAnswer":"Zapisz odpowiedź","addComment":"Dodaj komentarz","typeAnswer":"Wpisz odpowiedź albo uwagę","typeComment":"Wpisz komentarz","sendClaude":"Wyślij do Claude","typeClaude":"Wpisz wiadomość do Claude","modelLabel":"Model","models":{"sonnet":"Sonnet (tańszy)","opus":"Opus (mocniejszy)","fable":"Fable"},"edit":"Edytuj","pickColumn":"Wybierz kolumnę","moveButton":"Przenieś","moveToLabel":"Przenieś do…","pickFirst":"Wybierz, dokąd przenieść kartę","orderGroup":"Miejsce karty w kolumnie","orderLabel":"Miejsce w kolumnie: {n} z {total}","up":"Wyżej","down":"Niżej","upLabel":"Wyżej w kolumnie","downLabel":"Niżej w kolumnie","yourAnswer":"Twoja odpowiedź","ownerNote":"Twoja ocena lub poprawki","agentNote":"Komentarz dla agenta","claudeRunning":"Claude pisze… ({model})","stop":"Zatrzymaj","claudeQueued":"Claude odpowie na tę kartę po poprzednich wiadomościach (w kolejce: {place})","workRunning":"Sesja robocza trwa od {time}","workStopConfirm":"Zatrzymać trwającą sesję roboczą?","workStopFailed":"Nie udało się teraz zatrzymać sesji: tablica nie mogła potwierdzić, że to jej własna sesja. Spróbuj za minutę albo zatrzymaj ją w Claude Code.","workDailyLimit":"Tablica uruchomiła już tyle sesji roboczych, ile wolno jej w ciągu doby. Ruszy znowu, gdy najstarsza z nich będzie miała dobę; limit możesz podnieść w konfiguracji tablicy (autoWork.maxStartsPerDay).","workUntrusted":"Sesja robocza nie może jeszcze ruszyć: otwórz raz folder tego projektu w Claude Code i zaakceptuj pytanie o zaufanie.","workRetry":"Ostatnia próba uruchomienia sesji roboczej się nie udała ({why}). Zostanie ponowiona później.","workFailedHeld":"Ostatnie próby uruchomienia sesji roboczej się nie udały ({why}). Nic się nie uruchomi, dopóki nie przeniesiesz karty albo nie napiszesz na karcie.","workWhyLimit":"osiągnięto limit użycia","workWhyLogin":"Claude nie jest zalogowany","workWhyMissing":"nie znaleziono programu claude","workWhyFailed":"sesja zakończyła się błędem","workStalled":"Sesja robocza teraz nie rusza: ostatnia skończyła się bez przeniesienia żadnej karty. Nic się nie uruchomi, dopóki nie przeniesiesz karty albo nie napiszesz na karcie.","workStopped":"Sesja robocza teraz nie rusza: ostatnia została zatrzymana. Nic się nie uruchomi, dopóki nie przeniesiesz karty albo nie napiszesz na karcie.","workSwitchLabel":"Agenci pracują nad tym projektem","workSwitchOn":"Włączone","workSwitchOff":"Wyłączone","workSwitchedOff":"Wyłączone: tablica nie uruchamia sesji.","workSwitchWaits":"czeka na komputer","workSwitchConfirm":"To zatrzyma trwającą sesję.","aliveOk":"Komputer połączony","aliveStale":"Brak kontaktu od {time} (serwer tablicy nie działa albo komputer jest offline)","aliveNone":"Brak znaku życia (program tablicy na tamtym komputerze jest starszy)","ovNotAllowed":"Sesje robocze nie są dozwolone na tamtym komputerze","ovIdle":"Włączone, żadna sesja nie trwa","ovLastKnown":"Ostatnio znany stan: {state}","ovCounts":"Gotowe: {ready} · Czekają na Ciebie: {waiting}","ovOpen":"Otwórz tablicę","newTitle":"Nowy pomysł","newSubmit":"Dodaj pomysł","needTitleSummary":"wpisz tytuł i opis","cardAddedNote":"Karta {id} została dodana, ale {error}. Obrazy, które się nie wysłały, czekają pod polem wiadomości: wyślij je przyciskiem „Dodaj komentarz”.","hasQuestions":"Ta karta ma pytania. Odpowiedz pod nimi i oddaj kartę przyciskiem.","agentColumns":"W toku i Sprawdzanie ustawia agent, gdy naprawdę pracuje nad kartą.","attachmentsHeading":"Załączniki","addImage":"Dodaj obraz","attachHint":"albo wklej obraz (Ctrl+V), albo przeciągnij plik na to okno","dropHere":"Upuść obraz tutaj, aby go dodać","enlargeImage":"Powiększ obraz {file}","imageMissing":"Brak obrazu","deleteImageLabel":"Usuń obraz {file}","deleteImageTitle":"Usuń obraz","deleteImageConfirm":"Usunąć obraz „{file}”? Zniknie też z wpisów w rozmowie.","chipRemoveTitle":"Usuń ten obraz z wiadomości","actChipsLabel":"Do wysłania razem z wiadomością:","newChipsLabel":"Do dodania razem z kartą:","sentSuffix":" (wysłany)","imageWord":"obraz","fileWord":"plik","notImage":"„{name}” to nie obraz (wolno: PNG, JPEG, GIF, WEBP)","tooBig":"„{name}” jest za duży (najwyżej {max} MB)","skipped":"Pominięto: {list}.","waitUpload":"Poczekaj, poprzednie wysyłanie jeszcze trwa.","sending":"Wysyłam {n} z {total}…","uploadItem":"„{label}” ({why})","uploadOne":"obraz „{label}” nie został wysłany ({why})","uploadMany":"nie wysłano {failed} z {total} obrazów: {list}","readFailed":"nie udało się odczytać pliku","refuseType":"to nie jest obraz PNG, JPEG, GIF ani WEBP","refuseSize":"obraz jest większy niż {max} MB","refuseEmpty":"obraz jest pusty","refuseNote":"opis obrazu może mieć najwyżej {max} znaków","refuseBody":"obraz jest za duży do wysłania","viewerLabel":"Podgląd obrazu","viewerFail":"Nie udało się wczytać obrazu.","previous":"Poprzedni","next":"Następny","zoomFull":"Rozmiar 100%","zoomFit":"Dopasuj do okna","zoomedLabel":"Obraz w naturalnym rozmiarze, przewijany strzałkami","openNewTab":"Otwórz w nowej karcie","imageOf":"{n} z {total}","badAnswer":"nieprawidłowa odpowiedź programu","noConnection":"brak połączenia z programem tablicy","cannotClose":"Tej karty nie da się jeszcze zamknąć jako zrobionej: agent nie rozpisał jej celu ani kryteriów odbioru. Możesz ją oddać do gotowych albo odrzucić.","columnChanged":"Kolumna zmieniła się w międzyczasie. Odświeżyłem tablicę, ułóż karty jeszcze raz.","orderFailed":"Nie udało się zmienić kolejności: {error}","remoteTitle":"Zdalna tablica","remoteTokenPrompt":"Wklej token dostępu do GitHuba. Utwórz token typu „fine-grained”: tylko repozytorium {repo}, uprawnienie Contents: Read and write.","remoteTokenLabel":"Token GitHub","remoteLogin":"Zaloguj","remotePasteToken":"Wklej token.","remoteNoAccess":"Ten token nie ma dostępu do {repo} (GitHub odpowiedział {status}).","remoteCannotConnect":"Nie udało się połączyć z GitHubem. Sprawdź internet i spróbuj jeszcze raz.","remoteTokenExpired":"Token już nie działa (GitHub odpowiedział 401). Wklej nowy token.","remoteNoConnection":"Brak połączenia z GitHubem.","remoteNoConnectionShort":"brak połączenia z GitHubem","remoteRetry":"Spróbuj ponownie","remoteProjects":"Projekty","remoteLogout":"Wyloguj","remoteNoContents":"GitHub nie pokazał zawartości {repo} (HTTP {status}).","remotePickBoard":"Wybierz tablicę:","remoteNoData":"W folderze „{folder}” nie ma jeszcze danych tablicy (data.json). Komputer z tablicą wysyła je przy pierwszej synchronizacji.","remoteDataFailed":"GitHub nie oddał danych tablicy (HTTP {status}).","remoteBadShape":"Plik data.json w folderze „{folder}” ma nieznany kształt.","remoteNoBoards":"W repozytorium {repo} nie ma jeszcze żadnej tablicy.","remoteWriteRefused":"GitHub nie pozwolił zapisać w kolejce (HTTP {status}): token musi mieć uprawnienie Contents: Read and write do {repo}","remoteWriteFailed":"nie udało się zapisać w kolejce na GitHubie (HTTP {status})","waitingBadge":"czeka w kolejce","waitingTitle":"Ta zmiana czeka w kolejce na komputer z tablicą","opLabels":{"move":"przeniesienie","say":"komentarz","claude":"wiadomość do Claude","claude-stop":"zatrzymanie Claude","work-stop":"zatrzymanie sesji roboczej","work-switch":"przełącznik pracy","edit":"edycja","new":"nowa karta","order":"kolejność","attach":"obraz","detach":"usunięcie obrazu"},"ageUnderMinute":"mniej niż minuty","ageMinutes":"{min} min","ageHours":"{hours} godz. {min} min","ageDays":"{days} dn.","waitHead":"W kolejce czeka zmian: {count}. Najstarsza od {age}. ","waitSoon":"Komputer z tablicą wprowadza zmiany co 20 sekund.","waitOff":"Komputer z tablicą chyba jest wyłączony: zmiany trafią na tablicę, gdy się włączy.","unknownError":"nieznany błąd","remoteNotApplied":"Komputer z tablicą nie wykonał zmiany. {errors}","remoteStampOffline":"{stamp} (brak połączenia z GitHubem)","remoteTag":"Zdalna tablica · {folder}","remoteStamp":"stan z {time}"}};</script>
 <script>
 (function () {
   'use strict';
@@ -655,11 +682,29 @@ window.BOARD_DATA = null;
     return;
   }
 
+  // The texts of the board's language: from the shell until the first data.json is loaded, then from the data's config.
+  var S = REMOTE ? REMOTE.strings : null;
+
   function h(tag, cls, text) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
     if (text !== undefined) e.textContent = text;
     return e;
+  }
+
+  // The text `key` of the board's language with its {name} placeholders filled from `vars`.
+  function fmt(key, vars) {
+    return String(S[key]).replace(/\{(\w+)\}/g, function (m, name) {
+      return vars && vars[name] !== undefined ? vars[name] : m;
+    });
+  }
+
+  // Like fmt, but the filled-in values are set as code.
+  function fillCode(el, key, vars) {
+    String(S[key]).split(/\{(\w+)\}/).forEach(function (part, i) {
+      if (i % 2) el.appendChild(h('code', null, vars[part]));
+      else if (part) el.appendChild(document.createTextNode(part));
+    });
   }
 
   /* ---------- remote mode: the published page reads and writes the data repository through the GitHub API ---------- */
@@ -669,8 +714,12 @@ window.BOARD_DATA = null;
   var FOLDER_KEY = 'board-remote-folder';
   var MIME = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp' };
   // token, folder: the login and the chosen board; etags: of the polled files; own: operations queued by this page
-  // that data.json does not list yet; results: data.remote.results of the last state; inboxNames: files of the inbox.
-  var rm = { token: '', folder: '', etags: {}, own: {}, results: {}, inboxNames: [], prompt: null, gate: null, onQueued: null };
+  // that data.json does not list yet; results: data.remote.results of the last state; inboxNames: files of the inbox;
+  // alive: per folder the last answer for its alive.json, { tag, json } (json null: no such file).
+  var rm = { token: '', folder: '', etags: {}, own: {}, results: {}, inboxNames: [], prompt: null, gate: null, onQueued: null, alive: {} };
+  var RM_POLL_MS = 15000;
+  // The computer sends its sign of life every 60 s: two and a half beats without one count as not connected.
+  var ALIVE_FRESH_MS = 150000;
   var rmBlobs = {};
 
   function storeGet(key) {
@@ -703,14 +752,14 @@ window.BOARD_DATA = null;
       if (res.status !== 401) return res;
       var again = function () { return rmApi(path, opts); };
       if (rm.token && rm.token !== used) return again();
-      return rmNeedToken('Token już nie działa (GitHub odpowiedział 401). Wklej nowy token.').then(again);
+      return rmNeedToken(S.remoteTokenExpired).then(again);
     });
   }
 
   function rmEnc(path) { return path.split('/').map(encodeURIComponent).join('/'); }
-  function rmFolderPath(rest) { return rmEnc(rm.folder) + (rest ? '/' + rmEnc(rest) : ''); }
-  function rmContents(sub) {
-    return '/repos/' + REMOTE.repo + '/contents/' + sub + '?ref=' + encodeURIComponent(REMOTE.branch);
+  function rmFolderPath(rest, folder) { return rmEnc(folder || rm.folder) + (rest ? '/' + rmEnc(rest) : ''); }
+  function rmContents(sub, ref) {
+    return '/repos/' + REMOTE.repo + '/contents/' + sub + '?ref=' + encodeURIComponent(ref || REMOTE.branch);
   }
 
   function rmLogout() {
@@ -724,12 +773,12 @@ window.BOARD_DATA = null;
     if (!rm.gate) {
       rm.gate = h('div', 'rm-gate');
       rm.gate.setAttribute('role', 'region');
-      rm.gate.setAttribute('aria-label', 'Zdalna tablica');
+      rm.gate.setAttribute('aria-label', S.remoteTitle);
       document.body.appendChild(rm.gate);
     }
     Array.prototype.forEach.call(document.querySelectorAll('dialog[open]'), function (d) { d.close(); });
     var box = h('div', 'rm-box');
-    box.appendChild(h('h2', null, 'Zdalna tablica'));
+    box.appendChild(h('h2', null, S.remoteTitle));
     build(box);
     rm.gate.textContent = '';
     rm.gate.appendChild(box);
@@ -756,14 +805,14 @@ window.BOARD_DATA = null;
     storeDel(TOKEN_KEY);
     rm.prompt = new Promise(function (resolve) {
       rmGate(function (box) {
-        box.appendChild(h('p', null, 'Wklej token dostępu do GitHuba. Utwórz token typu „fine-grained”: tylko repozytorium ' + REMOTE.repo + ', uprawnienie Contents: Read and write.'));
+        box.appendChild(h('p', null, fmt('remoteTokenPrompt', { repo: REMOTE.repo })));
         var form = h('form');
         var input = h('input');
         input.type = 'password';
         input.autocomplete = 'off';
         input.spellcheck = false;
-        input.setAttribute('aria-label', 'Token GitHub');
-        var go = h('button', 'act-btn primary', 'Zaloguj');
+        input.setAttribute('aria-label', S.remoteTokenLabel);
+        var go = h('button', 'act-btn primary', S.remoteLogin);
         go.type = 'submit';
         var msg = h('p', 'rm-msg', message || '');
         msg.setAttribute('role', 'status');
@@ -774,7 +823,7 @@ window.BOARD_DATA = null;
           ev.preventDefault();
           var value = input.value.trim();
           if (!value) {
-            msg.textContent = 'Wklej token.';
+            msg.textContent = S.remotePasteToken;
             return;
           }
           go.disabled = true;
@@ -782,7 +831,7 @@ window.BOARD_DATA = null;
           rmRaw(value, '/repos/' + REMOTE.repo).then(function (res) {
             go.disabled = false;
             if (res.status !== 200) {
-              msg.textContent = 'Ten token nie ma dostępu do ' + REMOTE.repo + ' (GitHub odpowiedział ' + res.status + ').';
+              msg.textContent = fmt('remoteNoAccess', { repo: REMOTE.repo, status: res.status });
               return;
             }
             rm.token = value;
@@ -792,7 +841,7 @@ window.BOARD_DATA = null;
             resolve();
           }, function () {
             go.disabled = false;
-            msg.textContent = 'Nie udało się połączyć z GitHubem. Sprawdź internet i spróbuj jeszcze raz.';
+            msg.textContent = S.remoteCannotConnect;
           });
         });
         box.appendChild(form);
@@ -802,7 +851,7 @@ window.BOARD_DATA = null;
   }
 
   function rmFailText(e) {
-    return e && e.name === 'Error' && e.message ? e.message : 'Brak połączenia z GitHubem.';
+    return e && e.name === 'Error' && e.message ? e.message : S.remoteNoConnection;
   }
 
   // A failed load at the start: the message with the ways out. Resolves with what `retry` resolves with.
@@ -812,16 +861,16 @@ window.BOARD_DATA = null;
         var msg = h('p', 'rm-msg', message);
         msg.setAttribute('role', 'status');
         box.appendChild(msg);
-        box.appendChild(rmButton('Spróbuj ponownie', true, function () { rmGateOff(); resolve(retry()); }));
-        box.appendChild(rmButton('Zmień tablicę', false, function () { location.href = location.pathname + '?pick=1'; }));
-        box.appendChild(rmButton('Wyloguj', false, rmLogout));
+        box.appendChild(rmButton(S.remoteRetry, true, function () { rmGateOff(); resolve(retry()); }));
+        box.appendChild(rmButton(S.remoteProjects, false, function () { location.href = location.pathname + '?pick=1'; }));
+        box.appendChild(rmButton(S.remoteLogout, false, rmLogout));
       });
     });
   }
 
   function rmFolders() {
     return rmApi(rmContents('')).then(function (res) {
-      if (res.status !== 200) throw new Error('GitHub nie pokazał zawartości ' + REMOTE.repo + ' (HTTP ' + res.status + ').');
+      if (res.status !== 200) throw new Error(fmt('remoteNoContents', { repo: REMOTE.repo, status: res.status }));
       return res.json();
     }).then(function (items) {
       return items.filter(function (i) { return i.type === 'dir' && i.name.charAt(0) !== '.'; })
@@ -829,17 +878,133 @@ window.BOARD_DATA = null;
     });
   }
 
-  function rmPickFolder(names) {
+  // The overview of projects: one row per folder from its sign of life (alive.json), polled like a board.
+  // Resolves with the folder whose board the owner opens.
+  function rmOverview(names) {
     return new Promise(function (resolve) {
-      rmGate(function (box) {
-        box.appendChild(h('p', null, 'Wybierz tablicę:'));
-        var list = h('div', 'rm-list');
+      var rows = {};
+      var pending = {};
+      var box = null;
+      var timer = null;
+
+      function shown() { return !!box && !!rm.gate && box.parentNode === rm.gate; }
+
+      function paint() {
         names.forEach(function (n) {
-          list.appendChild(rmButton(n, false, function () { rmGateOff(); resolve(n); }));
+          var row = rows[n];
+          var entry = rm.alive[n];
+          var j = entry && entry.json;
+          var w = j && j.work;
+          var view = aliveView(entry);
+          var title = (j && j.title) || n;
+          row.title.textContent = title;
+          row.folder.textContent = title !== n ? n : '';
+          setAlive(row.mark, view);
+          var hasSwitch = !!w && w.enabled === true && typeof w.on === 'boolean';
+          var ask = pending[n];
+          if (ask && (!hasSwitch || w.on === ask.on)) { delete pending[n]; ask = null; }
+          row.sw.label.hidden = !hasSwitch;
+          if (hasSwitch && !row.sending) {
+            var on = ask ? ask.on : w.on;
+            row.sw.input.checked = on;
+            row.sw.input.disabled = !!ask;
+            row.sw.input.setAttribute('aria-label', S.workSwitchLabel + ': ' + title);
+            paintSwitch(row.sw, on);
+          }
+          row.wait.textContent = ask ? S.workSwitchWaits : '';
+          row.wait.hidden = !ask;
+          var state = j ? overviewWork(w) : '';
+          if (state && view.kind !== 'ok') state = fmt('ovLastKnown', { state: state });
+          row.work.textContent = state;
+          row.work.hidden = !state;
+          var counts = j ? fmt('ovCounts', { ready: (j.counts && j.counts.ready) || 0, waiting: j.waiting || 0 }) : '';
+          row.counts.textContent = counts;
+          row.counts.hidden = !counts;
+          row.open.setAttribute('aria-label', S.ovOpen + ': ' + title);
         });
-        box.appendChild(list);
-        box.appendChild(rmButton('Wyloguj', false, rmLogout));
-      });
+      }
+
+      function buildRow(n) {
+        var row = { sending: false };
+        row.li = h('li', 'ov-row');
+        var head = h('div', 'ov-head');
+        row.title = h('span', 'ov-title', n);
+        row.folder = h('span', 'ov-folder');
+        head.appendChild(row.title);
+        head.appendChild(row.folder);
+        row.mark = h('span', 'alive');
+        row.mark.setAttribute('role', 'status');
+        row.mark.hidden = true;
+        row.work = h('p', 'ov-text');
+        row.counts = h('p', 'ov-text');
+        var foot = h('div', 'ov-foot');
+        row.sw = makeSwitch();
+        row.wait = h('span', 'ov-text');
+        row.open = rmButton(S.ovOpen, false, function () {
+          clearInterval(timer);
+          rmGateOff();
+          resolve(n);
+        });
+        row.msg = h('p', 'rm-msg');
+        row.msg.setAttribute('role', 'status');
+        row.sw.input.addEventListener('change', function () {
+          var want = row.sw.input.checked;
+          var kept = rm.alive[n];
+          var running = kept && kept.json && kept.json.work && kept.json.work.running;
+          paintSwitch(row.sw, want);
+          if (!want && running && !confirm(S.workSwitchConfirm)) {
+            row.sw.input.checked = true;
+            paintSwitch(row.sw, true);
+            return;
+          }
+          row.sending = true;
+          row.sw.input.disabled = true;
+          row.msg.textContent = '';
+          rmQueueTo(n, 'work-switch', { on: want }).then(function (res) {
+            row.sending = false;
+            if (res.ok) pending[n] = { on: want };
+            else {
+              row.sw.input.disabled = false;
+              row.sw.input.checked = !want;
+              row.msg.textContent = fmt('failedPrefix', { error: res.error });
+            }
+            paint();
+          });
+        });
+        foot.appendChild(row.sw.label);
+        foot.appendChild(row.wait);
+        foot.appendChild(row.open);
+        [head, row.mark, row.work, row.counts, foot, row.msg].forEach(function (e) { row.li.appendChild(e); });
+        return row;
+      }
+
+      function build() {
+        rmGate(function (b) {
+          box = b;
+          b.classList.add('ov');
+          b.appendChild(h('p', null, S.remotePickBoard));
+          var list = h('ul', 'ov-list');
+          names.forEach(function (n) {
+            rows[n] = buildRow(n);
+            list.appendChild(rows[n].li);
+          });
+          b.appendChild(list);
+          b.appendChild(rmButton(S.remoteLogout, false, rmLogout));
+        });
+      }
+
+      // A token form shown over the overview (a 401 while polling) removes it; it comes back after the form is done.
+      function ensure() { if (!rm.prompt && !shown()) build(); }
+
+      function poll() {
+        var done = function () { ensure(); paint(); };
+        return Promise.all(names.map(function (n) { return rmGetAlive(n); })).then(done, done);
+      }
+
+      build();
+      paint();
+      poll();
+      timer = setInterval(poll, RM_POLL_MS);
     });
   }
 
@@ -859,13 +1024,13 @@ window.BOARD_DATA = null;
     if (rm.etags[path]) headers['If-None-Match'] = rm.etags[path];
     return rmApi(path, { headers: headers }).then(function (res) {
       if (res.status === 304) return null;
-      if (res.status === 404) throw new Error('W folderze „' + rm.folder + '” nie ma jeszcze danych tablicy (data.json). Komputer z tablicą wysyła je przy pierwszej synchronizacji.');
-      if (res.status !== 200) throw new Error('GitHub nie oddał danych tablicy (HTTP ' + res.status + ').');
+      if (res.status === 404) throw new Error(fmt('remoteNoData', { folder: rm.folder }));
+      if (res.status !== 200) throw new Error(fmt('remoteDataFailed', { status: res.status }));
       var tag = res.headers.get('ETag');
       return res.text().then(function (text) {
         var d = null;
         try { d = JSON.parse(text); } catch (e) { /* checked below */ }
-        if (!d || !Array.isArray(d.tickets) || !d.config) throw new Error('Plik data.json w folderze „' + rm.folder + '” ma nieznany kształt.');
+        if (!d || !Array.isArray(d.tickets) || !d.config) throw new Error(fmt('remoteBadShape', { folder: rm.folder }));
         if (tag) rm.etags[path] = tag;
         return d;
       });
@@ -878,12 +1043,12 @@ window.BOARD_DATA = null;
 
   function rmChoose() {
     return rmFolders().then(function (names) {
-      if (!names.length) throw new Error('W repozytorium ' + REMOTE.repo + ' nie ma jeszcze żadnej tablicy.');
+      if (!names.length) throw new Error(fmt('remoteNoBoards', { repo: REMOTE.repo }));
       var q = new URLSearchParams(location.search);
       var forced = !!q.get('pick');
       var found = forced ? '' : [q.get('b'), storeGet(FOLDER_KEY)].filter(function (n) { return n && names.indexOf(n) !== -1; })[0];
       if (!found && !forced && names.length === 1) found = names[0];
-      return found || rmPickFolder(names);
+      return found || rmOverview(names);
     }).then(function (name) {
       rmUseFolder(name);
       return rmFirstData();
@@ -892,6 +1057,7 @@ window.BOARD_DATA = null;
 
   // Token, board, first state. Resolves with data.json of the board; the page starts from it.
   function rmBoot() {
+    document.documentElement.lang = REMOTE.locale;
     rm.token = storeGet(TOKEN_KEY) || '';
     return (rm.token ? Promise.resolve() : rmNeedToken('')).then(rmChoose);
   }
@@ -933,15 +1099,13 @@ window.BOARD_DATA = null;
   }
 
   function rmWriteError(status) {
-    if (status === 403 || status === 404) {
-      return 'GitHub nie pozwolił zapisać w kolejce (HTTP ' + status + '): token musi mieć uprawnienie Contents: Read and write do ' + REMOTE.repo;
-    }
-    return 'nie udało się zapisać w kolejce na GitHubie (HTTP ' + status + ')';
+    if (status === 403 || status === 404) return fmt('remoteWriteRefused', { status: status, repo: REMOTE.repo });
+    return fmt('remoteWriteFailed', { status: status });
   }
 
-  // Creates one file of the inbox. Resolves { ok: true } or { ok: false, error }; a conflict (409, 422) is tried once more.
-  function rmPut(name, base64, message) {
-    var path = '/repos/' + REMOTE.repo + '/contents/' + rmFolderPath('inbox/' + name);
+  // Creates one file of the inbox (of the board's folder, or of `folder`). Resolves { ok: true } or { ok: false, error }; a conflict (409, 422) is tried once more.
+  function rmPut(name, base64, message, folder) {
+    var path = '/repos/' + REMOTE.repo + '/contents/' + rmFolderPath('inbox/' + name, folder);
     var body = JSON.stringify({ message: message, content: base64, branch: REMOTE.branch });
     var once = function () { return rmApi(path, { method: 'PUT', body: body }); };
     return once().then(function (res) {
@@ -950,7 +1114,7 @@ window.BOARD_DATA = null;
     }).then(function (res) {
       if (res.status === 200 || res.status === 201) return { ok: true };
       return { ok: false, error: rmWriteError(res.status) };
-    }, function () { return { ok: false, error: 'brak połączenia z GitHubem' }; });
+    }, function () { return { ok: false, error: S.remoteNoConnectionShort }; });
   }
 
   // A picture of the card as a blob: URL, loaded through the API with the token (an <img> cannot send it). Cached per path.
@@ -969,33 +1133,169 @@ window.BOARD_DATA = null;
     return rmBlobs[path];
   }
 
+  /* ---------- the sign of life of the computer, the work switch and the work texts (board and overview) ---------- */
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  // alive.json of the branch alive/<folder>, conditional like data.json. Resolves with the kept answer
+  // { tag, json } (json null: the branch or the file is not there); a failed request keeps the old answer.
+  function rmGetAlive(folder) {
+    var path = rmContents('alive.json', 'alive/' + folder);
+    var old = rm.alive[folder];
+    var headers = { 'Accept': 'application/vnd.github.raw+json' };
+    if (old && old.tag) headers['If-None-Match'] = old.tag;
+    return rmApi(path, { headers: headers }).then(function (res) {
+      if (res.status === 304 && old) return old;
+      if (res.status === 404) return (rm.alive[folder] = { tag: '', json: null });
+      if (res.status !== 200) return old || null;
+      var tag = res.headers.get('ETag') || '';
+      return res.text().then(function (text) {
+        var json = null;
+        try { json = JSON.parse(text); } catch (e) { /* unreadable: shown as no sign of life */ }
+        return (rm.alive[folder] = { tag: tag, json: json && typeof json === 'object' ? json : null });
+      });
+    }, function () { return old || null; });
+  }
+
+  // HH:MM, with the date when it is not today.
+  function aliveClock(ms) {
+    var d = new Date(ms);
+    var t = pad(d.getHours()) + ':' + pad(d.getMinutes());
+    if (d.toDateString() === new Date().toDateString()) return t;
+    return pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + ' ' + t;
+  }
+
+  // What the connection mark says now: { kind: '' | 'ok' | 'stale' | 'none', text }. Computed from the clock at every
+  // call, so it ages while the file stays unchanged.
+  function aliveView(entry) {
+    if (!entry) return { kind: '', text: '' };
+    if (!entry.json) return { kind: 'none', text: S.aliveNone };
+    var at = new Date(entry.json.at).getTime();
+    if (!isNaN(at) && Date.now() - at <= ALIVE_FRESH_MS) return { kind: 'ok', text: S.aliveOk };
+    return { kind: 'stale', text: fmt('aliveStale', { time: isNaN(at) ? '--:--' : aliveClock(at) }) };
+  }
+
+  // Shows `view` in the mark element `el` (a dot and the text); the DOM changes only when the view changed.
+  function setAlive(el, view) {
+    var key = view.kind + '|' + view.text;
+    if (el.getAttribute('data-view') === key) return;
+    el.setAttribute('data-view', key);
+    el.hidden = !view.kind;
+    el.className = 'alive' + (view.kind ? ' ' + view.kind : '');
+    el.textContent = '';
+    if (!view.kind) return;
+    var dot = h('span', 'alive-dot');
+    dot.setAttribute('aria-hidden', 'true');
+    el.appendChild(dot);
+    el.appendChild(h('span', null, view.text));
+  }
+
+  // A real checkbox styled as a switch, labelled by its text; the On/Off word is for the eye only.
+  function makeSwitch() {
+    var label = h('label', 'sw');
+    var input = h('input');
+    input.type = 'checkbox';
+    input.setAttribute('role', 'switch');
+    var state = h('span', 'sw-state');
+    state.setAttribute('aria-hidden', 'true');
+    label.appendChild(input);
+    label.appendChild(h('span', null, S.workSwitchLabel));
+    label.appendChild(state);
+    return { label: label, input: input, state: state };
+  }
+
+  function paintSwitch(sw, on) {
+    sw.state.textContent = on ? S.workSwitchOn : S.workSwitchOff;
+  }
+
+  // One operation of the owner into the inbox of `folder` (a board of the overview, not the open one).
+  function rmQueueTo(folder, op, body) {
+    var json = { op: op, body: body, at: new Date().toISOString() };
+    return rmPut(rmOpId() + '.json', rmEncode(JSON.stringify(json)), 'inbox: ' + op, folder);
+  }
+
+  function workClock(value) {
+    var d = new Date(value);
+    if (isNaN(d.getTime())) return '--:--';
+    return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  }
+
+  // Resolves to { text, stop } for what the owner should see, or null for nothing.
+  function workView(work) {
+    if (!work || work.enabled !== true) return null;
+    if (work.running) return { text: fmt('workRunning', { time: workClock(work.running.since) }), stop: true };
+    var last = work.last;
+    var failed = !!last && last.ok === false;
+    var reason = last ? last.reason : '';
+    var why = { limit: S.workWhyLimit, login: S.workWhyLogin, missing: S.workWhyMissing, failed: S.workWhyFailed }[reason];
+    var code = work.waiting;
+    if (code === 'untrusted') return { text: S.workUntrusted };
+    if (code === 'daily-limit') return { text: S.workDailyLimit };
+    if (code === 'retry-wait') return { text: fmt('workRetry', { why: why || S.workWhyFailed }) };
+    if (code === 'stalled') {
+      if (reason === 'stopped') return { text: S.workStopped };
+      if (failed) {
+        if (reason === 'untrusted') return { text: S.workUntrusted };
+        return { text: fmt('workFailedHeld', { why: why || S.workWhyFailed }) };
+      }
+      return { text: S.workStalled };
+    }
+    // Any other code is shown as nothing; a failed last session counts only when the code is not a known one.
+    var known = ['off', 'no-work', 'session-here', 'session-above-busy', 'card-in-progress', 'machine-limit',
+      'turn', 'sessions-unknown', 'running', 'checking', 'error', 'switched-off'];
+    if (failed && code && known.indexOf(code) === -1) {
+      if (reason === 'stopped') return { text: S.workStopped };
+      return why ? { text: fmt('workRetry', { why: why }) } : { text: S.workStalled };
+    }
+    return null;
+  }
+
+  // The work state of a project in words, from the work object of its sign of life; '' when there is nothing to say.
+  function overviewWork(work) {
+    if (!work) return '';
+    if (work.enabled !== true) return S.ovNotAllowed;
+    var hasSwitch = typeof work.on === 'boolean';
+    if (hasSwitch && !work.on) return S.workSwitchedOff;
+    var view = workView(work);
+    if (view) return view.text;
+    return hasSwitch ? S.ovIdle : '';
+  }
+
   // The page proper (everything below, up to the call at the end) is not indented: in remote mode it starts only
   // when the first data.json is loaded, in local mode at once with the embedded data.
   function run(initial) {
-  var POLL_MS = REMOTE ? 15000 : 5000;
+  var POLL_MS = REMOTE ? RM_POLL_MS : 5000;
   var DONE_LIMIT = 10;
   var FLASH_MS = 2600;
   // The per-repo values (title, stages, types, storage prefix) come with the data from board.config.mjs.
   var CONFIG = initial.config;
+  S = CONFIG.strings;
+  document.documentElement.lang = CONFIG.locale;
   document.title = CONFIG.title;
   document.getElementById('page-title').textContent = CONFIG.title;
   document.getElementById('f-stage').setAttribute('aria-label', CONFIG.stageNoun);
   document.getElementById('n-stage-label').textContent = CONFIG.stageNoun;
   var STORE_KEY = CONFIG.storagePrefix + 'filters';
 
-  var COLUMNS = [
-    ['idea', 'Pomysły'],
-    ['ready', 'Gotowe do wzięcia'],
-    ['in-progress', 'W toku'],
-    ['review', 'Sprawdzanie'],
-    ['owner', 'Czeka na Ciebie'],
-    ['done', 'Zrobione']
-  ];
-  var DROPPED = ['dropped', 'Odrzucone'];
+  // The fixed texts of the page body: data-s = text, data-s-placeholder, data-s-label = aria-label.
+  function translateStatic() {
+    function each(selector, fn) { Array.prototype.forEach.call(document.querySelectorAll(selector), fn); }
+    each('[data-s]', function (el) { el.textContent = S[el.getAttribute('data-s')]; });
+    each('[data-s-placeholder]', function (el) { el.setAttribute('placeholder', S[el.getAttribute('data-s-placeholder')]); });
+    each('[data-s-label]', function (el) { el.setAttribute('aria-label', S[el.getAttribute('data-s-label')]); });
+    document.getElementById('detail').setAttribute('data-drop', S.dropHere);
+    document.getElementById('new-dlg').setAttribute('data-drop', S.dropHere);
+    fillCode(document.getElementById('msg-1'), 'templateNote', { pageFile: CONFIG.pageFile });
+    fillCode(document.getElementById('msg-2'), 'templateBuild', { command: 'node tools/board/board.mjs build' });
+  }
+  translateStatic();
+
+  var COLUMNS = ['idea', 'ready', 'in-progress', 'review', 'owner', 'done'].map(function (id) { return [id, S.status[id]]; });
+  var DROPPED = ['dropped', S.status.dropped];
   var STATUS_LABEL = {};
   COLUMNS.concat([DROPPED]).forEach(function (c) { STATUS_LABEL[c[0]] = c[1]; });
 
-  var PRIORITY = { high: 'wysoki', medium: 'średni', low: 'niski' };
+  var PRIORITY = S.priority;
   var PRIORITY_RANK = { high: 0, medium: 1, low: 2 };
   var PRIORITY_CLASS = { high: 'hi', medium: 'md', low: 'lo' };
   var PRIORITY_MARK = { high: '▲', medium: '◆', low: '▼' };
@@ -1015,17 +1315,17 @@ window.BOARD_DATA = null;
   var nowEl = $('dlg-now');
   var nowSig = '';
 
-  // The owner may move a card from any status to these (.claude/rules/board.md); never to W toku or Sprawdzanie.
+  // The owner may move a card from any status to these (.claude/rules/board.md); never to in-progress or review.
   var TARGETS = ['idea', 'ready', 'owner', 'done', 'dropped'];
   // The buttons of their own in the detail view, with their labels; the other targets go into the select.
   var MOVES = {
-    idea: { ready: 'Do gotowych', dropped: 'Odrzuć' },
-    owner: { ready: 'Zrobione, oddaję do gotowych', dropped: 'Odrzuć' },
-    ready: { idea: 'Cofnij do pomysłów', dropped: 'Odrzuć' },
-    dropped: { idea: 'Przywróć do pomysłów' }
+    idea: { ready: S.moveToReady, dropped: S.moveDrop },
+    owner: { ready: S.moveOwnerToReady, dropped: S.moveDrop },
+    ready: { idea: S.moveBackToIdeas, dropped: S.moveDrop },
+    dropped: { idea: S.moveRestore }
   };
   var EDITABLE = ['idea', 'ready', 'owner', 'dropped'];
-  var AGENT_COLUMNS_MSG = 'W toku i Sprawdzanie ustawia agent, gdy naprawdę pracuje nad kartą.';
+  var AGENT_COLUMNS_MSG = S.agentColumns;
   var WRITE = !!REMOTE || location.protocol === 'http:' || location.protocol === 'https:';
   var NEW_KEY = CONFIG.storagePrefix + 'new';
   var boardMsg = $('board-msg');
@@ -1036,8 +1336,8 @@ window.BOARD_DATA = null;
   // What the board program says about the Claude turns: { running: {id, model} | null, queue: [{id, model}], failed: {id: text} }.
   var claude = { running: null, queue: [], failed: {} };
   var claudeLineKey = '';
-  var claudeModel = 'sonnet';
-  var CLAUDE_MODELS = [['sonnet', 'Sonnet (tańszy)'], ['opus', 'Opus (mocniejszy)'], ['fable', 'Fable']];
+  var claudeModel = CONFIG.defaultModel;
+  var CLAUDE_MODELS = CONFIG.models.map(function (m) { return [m, S.models[m] || m]; });
   var CLAUDE_POLL_MS = 2000;
   // answers: what is typed under the open questions, keyed by the question text.
   // pics: pictures waiting under the message box; they are sent with the message.
@@ -1069,7 +1369,7 @@ window.BOARD_DATA = null;
   var filters = { q: '', stage: '', priority: '', type: '', dropped: false };
 
   function fold(s) {
-    return String(s).toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[̀-ͯ]/g, '');
+    return String(s).toLowerCase().replace(new RegExp(String.fromCharCode(322), 'g'), 'l').normalize('NFD').replace(/[̀-ͯ]/g, '');
   }
 
   /* ---------- filters ---------- */
@@ -1098,8 +1398,8 @@ window.BOARD_DATA = null;
 
   function initFilters() {
     fillSelect('f-stage', CONFIG.stageAnyLabel, STAGES.map(function (s) { return [s, STAGE[s]]; }));
-    fillSelect('f-priority', 'Każdy priorytet', ['high', 'medium', 'low'].map(function (p) { return [p, PRIORITY[p]]; }));
-    fillSelect('f-type', 'Każdy rodzaj', TYPES.map(function (t) { return [t, TYPE[t]]; }));
+    fillSelect('f-priority', S.anyPriority, ['high', 'medium', 'low'].map(function (p) { return [p, PRIORITY[p]]; }));
+    fillSelect('f-type', S.anyType, TYPES.map(function (t) { return [t, TYPE[t]]; }));
     loadFilters();
     syncControls();
     $('f-q').addEventListener('input', function () { filters.q = this.value; changed(); });
@@ -1169,7 +1469,7 @@ window.BOARD_DATA = null;
   function priorityBadge(t) {
     var label = PRIORITY[t.priority] || t.priority;
     var b = h('span', 'badge' + (PRIORITY_CLASS[t.priority] ? ' ' + PRIORITY_CLASS[t.priority] : ''));
-    b.title = 'Priorytet: ' + label;
+    b.title = fmt('priorityTitle', { label: label });
     if (PRIORITY_MARK[t.priority]) {
       var mark = h('span', null, PRIORITY_MARK[t.priority] + ' ');
       mark.setAttribute('aria-hidden', 'true');
@@ -1180,7 +1480,7 @@ window.BOARD_DATA = null;
   }
 
   var STEP_MARK = { done: '✓', doing: '▶', todo: '○' };
-  var STEP_WORD = { done: 'zrobione', doing: 'teraz', todo: 'do zrobienia' };
+  var STEP_WORD = S.step;
 
   function stepsOf(t) { return Array.isArray(t.steps) ? t.steps : []; }
 
@@ -1202,7 +1502,7 @@ window.BOARD_DATA = null;
     track.appendChild(fill);
     box.appendChild(track);
     var count = h('span', 'steps-count', stepsCount(t));
-    count.title = 'Zrobione kroki';
+    count.title = S.stepsDoneTitle;
     box.appendChild(count);
     return box;
   }
@@ -1233,21 +1533,21 @@ window.BOARD_DATA = null;
   }
 
   function metaBadges(t, box) {
-    if (t.waiting) box.appendChild(badge('wait', 'czeka w kolejce', 'Ta zmiana czeka w kolejce na komputer z tablicą'));
+    if (t.waiting) box.appendChild(badge('wait', S.waitingBadge, S.waitingTitle));
     box.appendChild(badge('', stageText(t), CONFIG.stageBadgeTitle));
     box.appendChild(priorityBadge(t));
-    box.appendChild(badge('', TYPE[t.type] || t.type, 'Rodzaj'));
-    if (t.plan) box.appendChild(badge('', 'plan ' + t.plan, 'Pozycja w planie'));
-    if (t.blockedBy && t.blockedBy.length) box.appendChild(badge('blocked', 'czeka na ' + t.blockedBy.join(', '), 'Zadania, które muszą być skończone wcześniej'));
-    if (t.questions && t.questions.length) box.appendChild(badge('ask', 'pytania: ' + t.questions.length, 'Otwarte pytania do Ciebie'));
-    if (t.thread && t.thread.length) box.appendChild(badge('', 'rozmowa: ' + t.thread.length, 'Wpisy w rozmowie na tej karcie'));
+    box.appendChild(badge('', TYPE[t.type] || t.type, S.typeLabel));
+    if (t.plan) box.appendChild(badge('', fmt('planBadge', { plan: t.plan }), S.planTitle));
+    if (t.blockedBy && t.blockedBy.length) box.appendChild(badge('blocked', fmt('blockedBadge', { ids: t.blockedBy.join(', ') }), S.blockedTitle));
+    if (t.questions && t.questions.length) box.appendChild(badge('ask', fmt('questionsBadge', { count: t.questions.length }), S.questionsTitle));
+    if (t.thread && t.thread.length) box.appendChild(badge('', fmt('threadBadge', { count: t.thread.length }), S.threadTitle));
     var last = t.thread && t.thread.length ? t.thread[t.thread.length - 1] : null;
     var running = claude.running && claude.running.id === t.id;
     var waiting = claude.queue.filter(function (q) { return q.id === t.id; }).length;
-    if (running) box.appendChild(badge('busy', 'Claude pisze', 'Claude odpowiada teraz na wiadomość z tej karty'));
-    else if (waiting) box.appendChild(badge('ask', 'czeka na Claude', 'Claude odpowie, gdy skończy poprzednie wiadomości'));
+    if (running) box.appendChild(badge('busy', S.claudeWriting, S.claudeWritingTitle));
+    else if (waiting) box.appendChild(badge('ask', S.claudeWaiting, S.claudeWaitingTitle));
     // A closed card is answered by nobody: the same rule as the session-start line "Owner wrote".
-    else if (last && last.from === 'owner' && t.status !== 'done' && t.status !== 'dropped') box.appendChild(badge('ask', 'czeka na agenta', 'Twój wpis jest najnowszy: agent jeszcze na niego nie odpowiedział'));
+    else if (last && last.from === 'owner' && t.status !== 'done' && t.status !== 'dropped') box.appendChild(badge('ask', S.agentWaiting, S.agentWaitingTitle));
   }
 
   function card(t) {
@@ -1265,7 +1565,7 @@ window.BOARD_DATA = null;
       if (t.status === 'in-progress') {
         a.appendChild(stepsList(t));
       } else if (doingStep(t)) {
-        a.appendChild(h('p', 'card-now', 'Teraz: ' + doingStep(t).text));
+        a.appendChild(h('p', 'card-now', fmt('cardNow', { text: doingStep(t).text })));
       }
     }
     var box = h('div', 'badges');
@@ -1279,9 +1579,9 @@ window.BOARD_DATA = null;
   function clipBadge(n) {
     var ns = 'http://www.w3.org/2000/svg';
     var b = h('span', 'badge clip');
-    b.title = 'Załączniki: ' + n;
+    b.title = fmt('attachmentsTitle', { count: n });
     b.setAttribute('role', 'img');
-    b.setAttribute('aria-label', 'Załączniki: ' + n);
+    b.setAttribute('aria-label', b.title);
     var svg = document.createElementNS(ns, 'svg');
     svg.setAttribute('viewBox', '0 0 24 24');
     svg.setAttribute('fill', 'none');
@@ -1307,14 +1607,14 @@ window.BOARD_DATA = null;
     title.id = 'col-' + status;
     head.appendChild(title);
     var count = h('span', 'count', String(tickets.length));
-    count.title = 'Liczba zadań';
+    count.title = S.countTitle;
     head.appendChild(count);
     if (WRITE && orderable(status) && data.tickets.some(function (t) { return t.status === status && typeof t.rank === 'number'; })) {
-      var sort = h('button', 'col-sort', 'Sortuj po priorytecie');
+      var sort = h('button', 'col-sort', S.sortButton);
       sort.type = 'button';
-      sort.title = 'Karty w tej kolumnie są ułożone ręcznie. Przywróć kolejność według priorytetu.';
+      sort.title = S.sortTitle;
       sort.addEventListener('click', function () {
-        if (!confirm('Wrócić do kolejności według priorytetu w kolumnie „' + label + '”? Ręczne ułożenie kart w tej kolumnie zostanie utracone.')) return;
+        if (!confirm(fmt('sortConfirm', { column: label }))) return;
         boardMsg.textContent = '';
         sendOrder({ status: status, clear: true }, boardMsg, [sort]);
       });
@@ -1331,14 +1631,14 @@ window.BOARD_DATA = null;
       tickets.sort(byColumnOrder);
     }
     if (!tickets.length) {
-      scroll.appendChild(h('p', 'empty', 'Brak zadań'));
+      scroll.appendChild(h('p', 'empty', S.emptyColumn));
     } else {
       var ul = h('ul', 'cards');
       shown.forEach(function (t) { ul.appendChild(card(t)); });
       scroll.appendChild(ul);
     }
     if (shown.length < tickets.length) {
-      var more = h('button', 'more', 'Pokaż wszystkie (' + tickets.length + ')');
+      var more = h('button', 'more', fmt('showAll', { count: tickets.length }));
       more.type = 'button';
       more.addEventListener('click', function () { showAllDone = true; render(); });
       scroll.appendChild(more);
@@ -1414,13 +1714,13 @@ window.BOARD_DATA = null;
 
   /* ---------- attachments: thumbnails and the large view ---------- */
 
-  // Relative, so it works from the disk (Tablica.html in the project folder) and from the board program.
+  // Relative, so it works from the disk (the page file in the project folder) and from the board program.
   function attUrl(id, file) {
     if (REMOTE) return id + '/' + file; // the path inside the data repository's attachments folder
     return 'board/attachments/' + encodeURIComponent(id) + '/' + encodeURIComponent(file);
   }
 
-  function attWho(a) { return a.from === 'owner' ? 'Ty' : 'Agent'; }
+  function attWho(a) { return a.from === 'owner' ? S.you : S.agent; }
 
   function attList(id) {
     var t = byId[id];
@@ -1433,13 +1733,13 @@ window.BOARD_DATA = null;
     var b = h('button', 'att-thumb');
     b.type = 'button';
     b.setAttribute('data-key', key);
-    b.setAttribute('aria-label', 'Powiększ obraz ' + file);
+    b.setAttribute('aria-label', fmt('enlargeImage', { file: file }));
     var img = h('img');
     img.alt = '';
     img.setAttribute('data-src', attUrl(t.id, file));
     img.addEventListener('error', function () {
       b.classList.add('broken');
-      b.textContent = 'Brak obrazu';
+      b.textContent = S.imageMissing;
     });
     b.appendChild(img);
     b.addEventListener('click', function () { openViewer(t.id, file, key); });
@@ -1463,7 +1763,7 @@ window.BOARD_DATA = null;
     var atts = attList(t.id);
     if (!atts.length && !WRITE) return null;
     var s = h('section', 'att-section');
-    s.appendChild(h('h3', null, 'Załączniki' + (atts.length ? ' (' + atts.length + ')' : '')));
+    s.appendChild(h('h3', null, S.attachmentsHeading + (atts.length ? ' (' + atts.length + ')' : '')));
     if (atts.length) {
       var ul = h('ul', 'att-list');
       atts.forEach(function (a) {
@@ -1472,10 +1772,10 @@ window.BOARD_DATA = null;
         if (WRITE) {
           var del = h('button', 'att-del', '×');
           del.type = 'button';
-          del.setAttribute('aria-label', 'Usuń obraz ' + a.file);
-          del.title = 'Usuń obraz';
+          del.setAttribute('aria-label', fmt('deleteImageLabel', { file: a.file }));
+          del.title = S.deleteImageTitle;
           del.addEventListener('click', function () {
-            if (!confirm('Usunąć obraz „' + a.file + '”? Zniknie też z wpisów w rozmowie.')) return;
+            if (!confirm(fmt('deleteImageConfirm', { file: a.file }))) return;
             focusAtt = true;
             send('/api/detach', { id: t.id, file: a.file }, actMsg, []).then(function (answer) {
               if (!answer || !answer.ok) focusAtt = false;
@@ -1502,12 +1802,12 @@ window.BOARD_DATA = null;
         input.value = '';
         addNow(files);
       });
-      var add = h('button', 'act-btn att-add', 'Dodaj obraz');
+      var add = h('button', 'act-btn att-add', S.addImage);
       add.type = 'button';
       add.addEventListener('click', function () { input.click(); });
       tools.appendChild(add);
       tools.appendChild(input);
-      tools.appendChild(h('span', 'hint', 'albo wklej obraz (Ctrl+V), albo przeciągnij plik na to okno'));
+      tools.appendChild(h('span', 'hint', S.attachHint));
       s.appendChild(tools);
     }
     return s;
@@ -1528,10 +1828,10 @@ window.BOARD_DATA = null;
   function setZoom(on) {
     vStage.classList.toggle('zoom', on);
     vZoom.setAttribute('aria-pressed', on ? 'true' : 'false');
-    vZoom.textContent = on ? 'Dopasuj do okna' : 'Rozmiar 100%';
+    vZoom.textContent = on ? S.zoomFit : S.zoomFull;
     if (on) {
       vStage.tabIndex = 0;
-      vStage.setAttribute('aria-label', 'Obraz w naturalnym rozmiarze, przewijany strzałkami');
+      vStage.setAttribute('aria-label', S.zoomedLabel);
     } else {
       vStage.removeAttribute('tabindex');
       vStage.removeAttribute('aria-label');
@@ -1574,7 +1874,7 @@ window.BOARD_DATA = null;
     vImg.alt = a.note || a.file;
     vCap.textContent = '';
     vCap.appendChild(h('div', null, [attWho(a), a.date, a.note || ''].filter(Boolean).join(' · ')));
-    vCap.appendChild(h('div', 'hint', a.file + ' · ' + (idx + 1) + ' z ' + list.length));
+    vCap.appendChild(h('div', 'hint', a.file + ' · ' + fmt('imageOf', { n: idx + 1, total: list.length })));
     vPrev.hidden = vNext.hidden = list.length < 2;
   }
 
@@ -1637,12 +1937,12 @@ window.BOARD_DATA = null;
       var n = x.n;
       var li = h('li');
       var head = h('div', 'thread-head');
-      head.appendChild(h('span', 'thread-who' + (e.from === 'claude' ? ' claude' : ''), e.from === 'owner' ? 'Ty' : 'Agent'));
+      head.appendChild(h('span', 'thread-who' + (e.from === 'claude' ? ' claude' : ''), e.from === 'owner' ? S.you : S.agent));
       head.appendChild(h('span', 'thread-date', e.date));
       li.appendChild(head);
       if (e.question) {
         var q = h('div', 'thread-q');
-        q.appendChild(h('b', null, 'Pytanie: '));
+        q.appendChild(h('b', null, S.questionPrefix));
         q.appendChild(document.createTextNode(e.question));
         li.appendChild(q);
       }
@@ -1665,24 +1965,24 @@ window.BOARD_DATA = null;
     frag.appendChild(h('p', 'pl-summary', t.owner.summary));
     var atts = attachmentsSection(t);
     if (atts) frag.appendChild(atts);
-    // The talk with the owner is Polish and is what he opens the card for: above the English ticket.
-    if (t.thread && t.thread.length) frag.appendChild(section('Rozmowa', threadList(t.thread, t)));
-    if (t.questions && t.questions.length) frag.appendChild(section('Pytania', list(t.questions)));
-    if (stepsOf(t).length) frag.appendChild(section('Kroki (' + stepsCount(t) + ')', stepsList(t)));
+    // The talk with the owner is in the owner's language and is what he opens the card for: above the English ticket.
+    if (t.thread && t.thread.length) frag.appendChild(section(S.conversation, threadList(t.thread, t)));
+    if (t.questions && t.questions.length) frag.appendChild(section(S.questionsHeading, list(t.questions)));
+    if (stepsOf(t).length) frag.appendChild(section(fmt('stepsHeading', { count: stepsCount(t) }), stepsList(t)));
 
-    frag.appendChild(h('div', 'en-head', 'Pełne zgłoszenie (po angielsku)'));
+    frag.appendChild(h('div', 'en-head', S.fullTicket));
     frag.appendChild(h('p', 'en-title', t.title));
-    if (t.goal) frag.appendChild(section('Cel', h('p', null, t.goal)));
-    if (t.context) frag.appendChild(section('Kontekst', h('p', null, t.context)));
-    if (t.scope && t.scope.length) frag.appendChild(section('Zakres', list(t.scope)));
-    if (t.outOfScope && t.outOfScope.length) frag.appendChild(section('Poza zakresem', list(t.outOfScope)));
-    if (t.acceptance && t.acceptance.length) frag.appendChild(section('Kryteria odbioru', list(t.acceptance, 'ol')));
-    if (t.files && t.files.length) frag.appendChild(section('Pliki', list(t.files)));
-    if (t.verification) frag.appendChild(section('Weryfikacja', h('p', null, t.verification)));
-    if (t.dependsOn && t.dependsOn.length) frag.appendChild(section('Zależy od', ticketLinks(t.dependsOn)));
+    if (t.goal) frag.appendChild(section(S.goal, h('p', null, t.goal)));
+    if (t.context) frag.appendChild(section(S.context, h('p', null, t.context)));
+    if (t.scope && t.scope.length) frag.appendChild(section(S.scope, list(t.scope)));
+    if (t.outOfScope && t.outOfScope.length) frag.appendChild(section(S.outOfScope, list(t.outOfScope)));
+    if (t.acceptance && t.acceptance.length) frag.appendChild(section(S.acceptance, list(t.acceptance, 'ol')));
+    if (t.files && t.files.length) frag.appendChild(section(S.files, list(t.files)));
+    if (t.verification) frag.appendChild(section(S.verification, h('p', null, t.verification)));
+    if (t.dependsOn && t.dependsOn.length) frag.appendChild(section(S.dependsOn, ticketLinks(t.dependsOn)));
     var dependents = data.tickets.filter(function (o) { return o.dependsOn && o.dependsOn.indexOf(t.id) !== -1; })
       .map(function (o) { return o.id; });
-    if (dependents.length) frag.appendChild(section('Od tego zależą', ticketLinks(dependents)));
+    if (dependents.length) frag.appendChild(section(S.dependents, ticketLinks(dependents)));
 
     // Newest first (the file keeps them oldest first).
     var entries = t.history.slice().reverse();
@@ -1695,9 +1995,9 @@ window.BOARD_DATA = null;
       if (e.note) li.appendChild(h('span', null, e.note));
       hist.appendChild(li);
     });
-    frag.appendChild(section('Historia', hist));
+    frag.appendChild(section(S.history, hist));
 
-    frag.appendChild(section('Plik zgłoszenia', h('code', 'path', 'board/tickets/' + t.id + '.json')));
+    frag.appendChild(section(S.ticketFile, h('code', 'path', 'board/tickets/' + t.id + '.json')));
     return frag;
   }
 
@@ -1711,26 +2011,26 @@ window.BOARD_DATA = null;
     var thread = t.thread || [];
     if (s === 'owner') {
       owner = true;
-      head = 'Czeka na Ciebie';
+      head = S.nowOwner;
       var asked = null;
       thread.forEach(function (e) { if (e.from === 'claude') asked = e; });
       var step = stepsOf(t).filter(function (x) { return x.status !== 'done'; })[0];
       if (t.questions && t.questions.length) items = t.questions;
       else if (asked) text = asked.text;
       else if (step) text = step.text;
-      else text = 'Zdecyduj: przenieś kartę do Gotowe albo Zrobione, albo napisz komentarz.';
+      else text = S.nowDecide;
     } else if (s === 'in-progress' || s === 'review') {
-      head = s === 'review' ? 'Agent sprawdza wynik' : 'Teraz pracuje agent';
+      head = s === 'review' ? S.nowReview : S.nowWorking;
       var all = stepsOf(t);
       var cur = all.filter(function (x) { return x.status === 'doing'; })[0] || all.filter(function (x) { return x.status === 'todo'; })[0];
       if (cur) text = cur.text;
     } else if (s === 'ready') {
-      head = 'Czeka na sesję';
+      head = S.nowReady;
       var place = columnTickets('ready').map(function (o) { return o.id; }).indexOf(t.id) + 1;
-      text = 'Miejsce: ' + (place === 1 ? 'pierwsza w kolejce' : place + '. w kolejce');
+      text = place === 1 ? S.placeFirst : fmt('placeNth', { n: place });
     } else if (s === 'idea') {
-      head = 'Do decyzji';
-      text = 'Pomysł: przenieś do Gotowe, jeśli ma być zrobiony.';
+      head = S.nowIdea;
+      text = S.nowIdeaText;
     }
     var box = h('div');
     if (head) {
@@ -1738,7 +2038,7 @@ window.BOARD_DATA = null;
       if (items) box.appendChild(list(items));
       else if (text) box.appendChild(h('p', null, text));
       var last = thread.length ? thread[thread.length - 1] : null;
-      if (last && last.from === 'owner') box.appendChild(h('p', 'now-wait', 'Czekasz na odpowiedź agenta na Twój komentarz.'));
+      if (last && last.from === 'owner') box.appendChild(h('p', 'now-wait', S.nowWait));
     }
     var sig = (owner ? 'owner|' : 'info|') + box.innerHTML;
     if (sig === nowSig) return;
@@ -1756,7 +2056,7 @@ window.BOARD_DATA = null;
     var scratch = h('div');
     scratch.appendChild(detailContent(t));
     var head = h('span', 'badges');
-    head.appendChild(badge('', STATUS_LABEL[t.status] || t.status, 'Stan'));
+    head.appendChild(badge('', STATUS_LABEL[t.status] || t.status, S.stateTitle));
     metaBadges(t, head);
     var headBox = $('dlg-badges');
     // Compared with what was built last time, not with the live page: a broken picture changes the live page.
@@ -1841,9 +2141,9 @@ window.BOARD_DATA = null;
       body: JSON.stringify(body)
     }).then(function (res) { return res.json(); }).then(function (answer) {
       if (answer && answer.ok === true) return answer;
-      return { ok: false, error: answer && answer.error ? String(answer.error) : 'nieprawidłowa odpowiedź programu' };
+      return { ok: false, error: answer && answer.error ? String(answer.error) : S.badAnswer };
     }, function () {
-      return { ok: false, error: 'brak połączenia z programem tablicy' };
+      return { ok: false, error: S.noConnection };
     });
   }
 
@@ -1861,16 +2161,16 @@ window.BOARD_DATA = null;
     });
   }
 
-  // The refusals of /api/attach that the owner can meet, in Polish; any other text stays as the server wrote it.
+  // The refusals of /api/attach that the owner can meet, in the board's language; any other text stays as the server wrote it.
   var ATTACH_REFUSALS = [
-    [/the file is not a PNG, JPEG, GIF or WEBP picture/, function () { return 'to nie jest obraz PNG, JPEG, GIF ani WEBP'; }],
-    [/the picture is larger than (\d+) MB/, function (m) { return 'obraz jest większy niż ' + m[1] + ' MB'; }],
-    [/the picture is empty/, function () { return 'obraz jest pusty'; }],
-    [/note: must be at most (\d+) characters/, function (m) { return 'opis obrazu może mieć najwyżej ' + m[1] + ' znaków'; }],
-    [/The body is too large/, function () { return 'obraz jest za duży do wysłania'; }]
+    [/the file is not a PNG, JPEG, GIF or WEBP picture/, function () { return S.refuseType; }],
+    [/the picture is larger than (\d+) MB/, function (m) { return fmt('refuseSize', { max: m[1] }); }],
+    [/the picture is empty/, function () { return S.refuseEmpty; }],
+    [/note: must be at most (\d+) characters/, function (m) { return fmt('refuseNote', { max: m[1] }); }],
+    [/The body is too large/, function () { return S.refuseBody; }]
   ];
 
-  function polishRefusal(text) {
+  function refusalText(text) {
     for (var i = 0; i < ATTACH_REFUSALS.length; i++) {
       var m = ATTACH_REFUSALS[i][0].exec(text);
       if (m) return ATTACH_REFUSALS[i][1](m);
@@ -1879,7 +2179,7 @@ window.BOARD_DATA = null;
   }
 
   // Uploads the pictures that are not sent yet to the card, one after another, and tries every one even when an
-  // earlier one fails. Resolves with '' or one Polish sentence that names every picture that was not sent.
+  // earlier one fails. Resolves with '' or one sentence that names every picture that was not sent.
   function uploadPics(id, pics, msgEl) {
     var todo = pics.filter(function (p) { return !p.sent; });
     var failed = [];
@@ -1887,21 +2187,21 @@ window.BOARD_DATA = null;
     function next() {
       if (i >= todo.length) {
         if (!failed.length) return Promise.resolve('');
-        var named = failed.map(function (f) { return '„' + f.label + '” (' + f.why + ')'; });
-        if (todo.length === 1) return Promise.resolve('obraz „' + failed[0].label + '” nie został wysłany (' + failed[0].why + ')');
-        return Promise.resolve('nie wysłano ' + failed.length + ' z ' + todo.length + ' obrazów: ' + named.join('; '));
+        var named = failed.map(function (f) { return fmt('uploadItem', { label: f.label, why: f.why }); });
+        if (todo.length === 1) return Promise.resolve(fmt('uploadOne', { label: failed[0].label, why: failed[0].why }));
+        return Promise.resolve(fmt('uploadMany', { failed: failed.length, total: todo.length, list: named.join('; ') }));
       }
       var p = todo[i++];
-      setMsg(msgEl, 'Wysyłam ' + i + ' z ' + todo.length + '…', true);
+      setMsg(msgEl, fmt('sending', { n: i, total: todo.length }), true);
       return readFile(p.blob).then(function (data) {
         var body = { id: id, data: data };
         if (p.name) body.name = p.name;
         return post('/api/attach', body);
       }, function () {
-        return { ok: false, error: 'nie udało się odczytać pliku' };
+        return { ok: false, error: S.readFailed };
       }).then(function (answer) {
         if (answer.ok) p.sent = answer.file || p.label;
-        else failed.push({ label: p.label, why: polishRefusal(answer.error) });
+        else failed.push({ label: p.label, why: refusalText(answer.error) });
         return next();
       });
     }
@@ -1949,21 +2249,21 @@ window.BOARD_DATA = null;
       if (answer.ok) msgEl.textContent = '';
       else if (/(goal|acceptance): missing required field/.test(answer.error || '')) {
         // The usual case: a card the owner wrote himself has no English goal and acceptance yet.
-        msgEl.textContent = 'Tej karty nie da się jeszcze zamknąć jako zrobionej: agent nie rozpisał jej celu ani kryteriów odbioru. Możesz ją oddać do gotowych albo odrzucić.';
-      } else msgEl.textContent = 'Nie udało się: ' + answer.error;
+        msgEl.textContent = S.cannotClose;
+      } else msgEl.textContent = fmt('failedPrefix', { error: answer.error });
       return answer;
     });
   }
 
   // The owner's order of one column: body is { status, ids } or { status, clear: true }. A refused order is told in
-  // Polish and the board is drawn again from the file.
+  // the board's language and the board is drawn again from the file.
   function sendOrder(body, msgEl, locked) {
     return send('/api/order', body, msgEl, locked).then(function (answer) {
       if (answer && !answer.ok) {
         act.orderFocus = '';
         msgEl.textContent = /the column changed/.test(answer.error || '')
-          ? 'Kolumna zmieniła się w międzyczasie. Odświeżyłem tablicę, ułóż karty jeszcze raz.'
-          : 'Nie udało się zmienić kolejności: ' + answer.error;
+          ? S.columnChanged
+          : fmt('orderFailed', { error: answer.error });
         load(true);
       }
       return answer;
@@ -1975,22 +2275,22 @@ window.BOARD_DATA = null;
   function makePic(f) {
     // A pasted screenshot is always called image.png: the server then names it by the time.
     var generic = /^image\.(png|jpe?g|gif|webp)$/i.test(f.name || '');
-    return { blob: f, label: f.name || 'obraz', name: f.name && !generic ? f.name : '', url: '', sent: '' };
+    return { blob: f, label: f.name || S.imageWord, name: f.name && !generic ? f.name : '', url: '', sent: '' };
   }
 
-  // Splits files into the allowed ones and the Polish reasons for the others.
+  // Splits files into the allowed ones and the reasons for the others.
   function pickFiles(files) {
     var out = { ok: [], bad: [] };
     files.forEach(function (f) {
-      var name = '„' + (f.name || 'plik') + '”';
-      if (ATT_TYPES.indexOf(f.type) === -1) out.bad.push(name + ' to nie obraz (wolno: PNG, JPEG, GIF, WEBP)');
-      else if (f.size > ATT_MAX) out.bad.push(name + ' jest za duży (najwyżej 15 MB)');
+      var name = f.name || S.fileWord;
+      if (ATT_TYPES.indexOf(f.type) === -1) out.bad.push(fmt('notImage', { name: name }));
+      else if (f.size > ATT_MAX) out.bad.push(fmt('tooBig', { name: name, max: ATT_MAX / 1048576 }));
       else out.ok.push(f);
     });
     return out;
   }
 
-  function refusal(bad) { return bad.length ? 'Pominięto: ' + bad.join('; ') + '.' : ''; }
+  function refusal(bad) { return bad.length ? fmt('skipped', { list: bad.join('; ') }) : ''; }
 
   function clearPics(list) {
     list.forEach(function (p) { if (p.url) URL.revokeObjectURL(p.url); });
@@ -2007,11 +2307,11 @@ window.BOARD_DATA = null;
       img.alt = '';
       img.src = p.url;
       chip.appendChild(img);
-      chip.appendChild(h('span', 'chip-name', p.label + (p.sent ? ' (wysłany)' : '')));
+      chip.appendChild(h('span', 'chip-name', p.label + (p.sent ? S.sentSuffix : '')));
       var x = h('button', 'chip-x', '×');
       x.type = 'button';
-      x.title = 'Usuń ten obraz z wiadomości';
-      x.setAttribute('aria-label', 'Usuń obraz ' + p.label);
+      x.title = S.chipRemoveTitle;
+      x.setAttribute('aria-label', fmt('deleteImageLabel', { file: p.label }));
       x.addEventListener('click', function () {
         if (p.url) URL.revokeObjectURL(p.url);
         list.splice(i, 1);
@@ -2044,7 +2344,7 @@ window.BOARD_DATA = null;
       return;
     }
     if (inFlight) {
-      setMsg(actMsg, 'Poczekaj, poprzednie wysyłanie jeszcze trwa.');
+      setMsg(actMsg, S.waitUpload);
       return;
     }
     inFlight = true;
@@ -2052,24 +2352,24 @@ window.BOARD_DATA = null;
       // Pictures alone: an attach operation whose uploads are attached to the card, as /api/attach does locally.
       rmQueue('attach', { id: id }, picked.ok.map(makePic), actMsg).then(function (answer) {
         inFlight = false;
-        setMsg(actMsg, [answer.ok ? '' : 'Nie udało się: ' + answer.error + '.', refusal(picked.bad)].filter(Boolean).join(' '));
+        setMsg(actMsg, [answer.ok ? '' : fmt('failedSentence', { error: answer.error }), refusal(picked.bad)].filter(Boolean).join(' '));
         load(true);
       });
       return;
     }
     uploadPics(id, picked.ok.map(makePic), actMsg).then(function (error) {
       inFlight = false;
-      setMsg(actMsg, [error ? 'Nie udało się: ' + error + '.' : '', refusal(picked.bad)].filter(Boolean).join(' '));
+      setMsg(actMsg, [error ? fmt('failedSentence', { error: error }) : '', refusal(picked.bad)].filter(Boolean).join(' '));
       load(true);
     });
   }
 
   function drawActChips() {
-    if (actChips) drawChips(actChips, act.pics, 'Do wysłania razem z wiadomością:', function () { if (noteEl) noteEl.focus(); });
+    if (actChips) drawChips(actChips, act.pics, S.actChipsLabel, function () { if (noteEl) noteEl.focus(); });
   }
 
   function drawNewChips() {
-    drawChips($('n-chips'), newPics, 'Do dodania razem z kartą:');
+    drawChips($('n-chips'), newPics, S.newChipsLabel);
   }
 
   function filesOf(dt) {
@@ -2182,15 +2482,15 @@ window.BOARD_DATA = null;
     actClaude.className = 'act-claude' + (failed && !running && !place ? ' fail' : '');
     actClaude.hidden = !(running || place || failed);
     if (running) {
-      actClaude.appendChild(h('span', null, 'Claude pisze… (' + running.model + ')'));
-      var stop = h('button', 'act-btn', 'Zatrzymaj');
+      actClaude.appendChild(h('span', null, fmt('claudeRunning', { model: running.model })));
+      var stop = h('button', 'act-btn', S.stop);
       stop.type = 'button';
       stop.addEventListener('click', function () {
         send('/api/claude-stop', { id: t.id }, actMsg, [stop]).then(pollClaude);
       });
       actClaude.appendChild(stop);
     } else if (place) {
-      actClaude.appendChild(h('span', null, 'Claude odpowie na tę kartę po poprzednich wiadomościach (w kolejce: ' + place + ')'));
+      actClaude.appendChild(h('span', null, fmt('claudeQueued', { place: place })));
     } else if (failed) {
       actClaude.appendChild(h('span', null, failed));
     }
@@ -2209,8 +2509,8 @@ window.BOARD_DATA = null;
     actEl.hidden = false;
     var moves = MOVES[t.status] || {};
     if (t.status === 'in-progress' || t.status === 'review') {
-      actRow.appendChild(h('p', 'act-line', 'Nad tą kartą pracuje agent'));
-      actRow.appendChild(h('p', 'act-line', 'Twój komentarz agent zobaczy przy najbliższym kroku pracy.'));
+      actRow.appendChild(h('p', 'act-line', S.agentWorking));
+      actRow.appendChild(h('p', 'act-line', S.agentWillSee));
     }
     var owner = t.status === 'owner';
     var note = h('textarea');
@@ -2274,7 +2574,7 @@ window.BOARD_DATA = null;
       buttons.push(b);
       box.appendChild(b);
     });
-    var say = h('button', 'act-btn', questions.length ? 'Zapisz odpowiedź' : 'Dodaj komentarz');
+    var say = h('button', 'act-btn', questions.length ? S.saveAnswer : S.addComment);
     say.type = 'button';
     say.addEventListener('click', function () {
       var body = { id: t.id };
@@ -2282,7 +2582,7 @@ window.BOARD_DATA = null;
       if (answers.length) body.answers = answers;
       if (act.note.trim()) body.text = act.note.trim();
       if (!body.answers && !body.text && !act.pics.length) {
-        actMsg.textContent = questions.length ? 'Wpisz odpowiedź albo uwagę' : 'Wpisz komentarz';
+        actMsg.textContent = questions.length ? S.typeAnswer : S.typeComment;
         return;
       }
       var sent = typedNow();
@@ -2295,7 +2595,7 @@ window.BOARD_DATA = null;
     box.appendChild(say);
     // A card that a session works on is not answered by a board turn.
     if (t.status !== 'in-progress' && t.status !== 'review') {
-      var ask = h('button', 'act-btn', 'Wyślij do Claude');
+      var ask = h('button', 'act-btn', S.sendClaude);
       ask.type = 'button';
       var model = h('select');
       CLAUDE_MODELS.forEach(function (m) { model.appendChild(new Option(m[1], m[0])); });
@@ -2303,7 +2603,7 @@ window.BOARD_DATA = null;
       model.addEventListener('change', function () { claudeModel = model.value; });
       ask.addEventListener('click', function () {
         if (!act.note.trim() && !act.pics.length) {
-          actMsg.textContent = 'Wpisz wiadomość do Claude';
+          actMsg.textContent = S.typeClaude;
           return;
         }
         var sent = typedNow();
@@ -2316,10 +2616,10 @@ window.BOARD_DATA = null;
       });
       buttons.push(ask, model);
       box.appendChild(ask);
-      box.appendChild(field('narrow', 'Model', model));
+      box.appendChild(field('narrow', S.modelLabel, model));
     }
     if (EDITABLE.indexOf(t.status) !== -1) {
-      var edit = h('button', 'act-btn', 'Edytuj');
+      var edit = h('button', 'act-btn', S.edit);
       edit.type = 'button';
       edit.addEventListener('click', function () {
         var cur = byId[t.id] || t;
@@ -2337,20 +2637,20 @@ window.BOARD_DATA = null;
     var others = TARGETS.filter(function (s) { return s !== t.status && !moves[s]; });
     if (others.length) {
       var pick = h('select');
-      pick.appendChild(new Option('Wybierz kolumnę', ''));
+      pick.appendChild(new Option(S.pickColumn, ''));
       others.forEach(function (s) { pick.appendChild(new Option(STATUS_LABEL[s], s)); });
-      var go = h('button', 'act-btn', 'Przenieś');
+      var go = h('button', 'act-btn', S.moveButton);
       go.type = 'button';
       go.addEventListener('click', function () {
         if (!pick.value) {
-          actMsg.textContent = 'Wybierz, dokąd przenieść kartę';
+          actMsg.textContent = S.pickFirst;
           return;
         }
         moveTo(pick.value);
       });
       buttons.push(pick, go);
       var group = h('div', 'act-move');
-      group.appendChild(field('narrow', 'Przenieś do…', pick));
+      group.appendChild(field('narrow', S.moveToLabel, pick));
       group.appendChild(go);
       actRow.appendChild(group);
     }
@@ -2361,13 +2661,13 @@ window.BOARD_DATA = null;
       var at = column.indexOf(t.id);
       var orderBox = h('div', 'act-order');
       orderBox.setAttribute('role', 'group');
-      orderBox.setAttribute('aria-label', 'Miejsce karty w kolumnie');
-      orderBox.appendChild(h('span', 'act-order-label', 'Miejsce w kolumnie: ' + (at + 1) + ' z ' + column.length));
-      orderUp = h('button', 'act-btn', 'Wyżej');
-      orderDown = h('button', 'act-btn', 'Niżej');
+      orderBox.setAttribute('aria-label', S.orderGroup);
+      orderBox.appendChild(h('span', 'act-order-label', fmt('orderLabel', { n: at + 1, total: column.length })));
+      orderUp = h('button', 'act-btn', S.up);
+      orderDown = h('button', 'act-btn', S.down);
       orderUp.type = orderDown.type = 'button';
-      orderUp.setAttribute('aria-label', 'Wyżej w kolumnie');
-      orderDown.setAttribute('aria-label', 'Niżej w kolumnie');
+      orderUp.setAttribute('aria-label', S.upLabel);
+      orderDown.setAttribute('aria-label', S.downLabel);
       var atEnds = function () {
         orderUp.disabled = at <= 0;
         orderDown.disabled = at < 0 || at >= column.length - 1;
@@ -2393,13 +2693,13 @@ window.BOARD_DATA = null;
     questions.forEach(function (q) {
       var area = h('textarea');
       area.rows = 3;
-      area.placeholder = 'Twoja odpowiedź';
+      area.placeholder = S.yourAnswer;
       area.value = act.answers[q] || '';
       area.addEventListener('input', function () { act.answers[q] = area.value; });
       actAreas.push({ q: q, el: area });
       actRow.appendChild(field('wide', q, area));
     });
-    actRow.appendChild(field(owner ? 'big wide' : 'wide', owner ? 'Twoja ocena lub poprawki' : 'Komentarz dla agenta', note));
+    actRow.appendChild(field(owner ? 'big wide' : 'wide', owner ? S.ownerNote : S.agentNote, note));
     actRow.appendChild(actChips);
     drawActChips();
     if (act.orderFocus && orderUp) {
@@ -2427,16 +2727,16 @@ window.BOARD_DATA = null;
     var prio = h('select');
     priorityOptions(prio);
     prio.value = orig.priority;
-    var save = h('button', 'act-btn primary', 'Zapisz');
+    var save = h('button', 'act-btn primary', S.save);
     save.type = 'submit';
-    var cancel = h('button', 'act-btn', 'Anuluj');
+    var cancel = h('button', 'act-btn', S.cancel);
     cancel.type = 'button';
     var box = h('div', 'act-buttons');
     box.appendChild(save);
     box.appendChild(cancel);
-    form.appendChild(field('', 'Tytuł', title));
-    form.appendChild(field('', 'Opis', summary));
-    form.appendChild(field('narrow', 'Priorytet', prio));
+    form.appendChild(field('', S.titleLabel, title));
+    form.appendChild(field('', S.descriptionLabel, summary));
+    form.appendChild(field('narrow', S.priorityLabel, prio));
     form.appendChild(box);
 
     var gen = act.gen;
@@ -2493,7 +2793,7 @@ window.BOARD_DATA = null;
       var title = $('n-title').value.trim();
       var summary = $('n-summary').value.trim();
       if (!title || !summary) {
-        $('n-msg').textContent = 'Nie udało się: wpisz tytuł i opis';
+        $('n-msg').textContent = fmt('failedPrefix', { error: S.needTitleSummary });
         return;
       }
       var body = { title: title, summary: summary, type: type.value, stage: stage.value, priority: prio.value };
@@ -2505,7 +2805,7 @@ window.BOARD_DATA = null;
           // under the message box (moved out of newPics, which is cleared on success).
           carry = { id: answer.id, pics: newPics.filter(function (p) { return !p.sent; }) };
           carry.pics.forEach(function (p) { newPics.splice(newPics.indexOf(p), 1); });
-          openNote = 'Karta ' + answer.id + ' została dodana, ale ' + error + '. Obrazy, które się nie wysłały, czekają pod polem wiadomości: wyślij je przyciskiem „Dodaj komentarz”.';
+          openNote = fmt('cardAddedNote', { id: answer.id, error: error });
         });
       };
       var sendOpts = REMOTE ? { pics: newPics, redraw: drawNewChips } : { after: after };
@@ -2587,7 +2887,7 @@ window.BOARD_DATA = null;
     return status === dragging.status ? null : status;
   }
 
-  // The columns W toku and Sprawdzanie take a drop too, only to say that the agent sets them.
+  // The in-progress and review columns take a drop too, only to say that the agent sets them.
   function accepts(status) {
     return TARGETS.indexOf(status) !== -1;
   }
@@ -2615,7 +2915,7 @@ window.BOARD_DATA = null;
         a.classList.add('drag-source');
         Array.prototype.forEach.call(boardEl.querySelectorAll('.col'), function (c) {
           var to = c.getAttribute('data-status');
-          // Its own column takes the card for sorting (not dimmed) unless it is Zrobione or Odrzucone.
+          // Its own column takes the card for sorting (not dimmed) unless it is done or dropped.
           if (to === mine.status && orderable(to)) return;
           c.classList.add(to !== mine.status && accepts(to) ? 'drop-ok' : 'drop-dim');
         });
@@ -2663,7 +2963,7 @@ window.BOARD_DATA = null;
       var open = byId[id];
       if (status === 'ready' && open && open.questions && open.questions.length) {
         // The answers are written under the questions, so the owner is taken to the card.
-        openNote = 'Ta karta ma pytania. Odpowiedz pod nimi i oddaj kartę przyciskiem.';
+        openNote = S.hasQuestions;
         if (location.hash === '#' + id) openFromHash();
         else location.hash = '#' + id;
         return;
@@ -2686,13 +2986,11 @@ window.BOARD_DATA = null;
 
   /* ---------- data ---------- */
 
-  function pad(n) { return (n < 10 ? '0' : '') + n; }
-
   function stampText(iso) {
     var d = new Date(iso);
-    if (isNaN(d.getTime())) return 'dane z ' + iso;
-    if (REMOTE) return 'stan z ' + pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
-    return 'dane z ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+    if (isNaN(d.getTime())) return fmt('dataFrom', { time: iso });
+    if (REMOTE) return fmt('remoteStamp', { time: pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()) });
+    return fmt('dataFrom', { time: pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()) });
   }
 
   function apply(d) {
@@ -2701,7 +2999,7 @@ window.BOARD_DATA = null;
       if (!data) {
         messageEl.hidden = false;
         boardEl.hidden = true;
-        stampEl.textContent = 'brak danych';
+        stampEl.textContent = S.noData;
       }
       return;
     }
@@ -2769,7 +3067,7 @@ window.BOARD_DATA = null;
       clearInterval(pollTimer);
       var note = document.createElement('span');
       note.className = 'stamp';
-      note.textContent = 'Automatyczne odświeżanie nie działa w tej przeglądarce: odśwież stronę (F5), aby zobaczyć zmiany.';
+      note.textContent = S.pollBroken;
       stampEl.parentNode.appendChild(note);
     }
   }
@@ -2802,12 +3100,116 @@ window.BOARD_DATA = null;
     document.body.appendChild(el);
   }
 
+  // The line above the columns about the work session the board starts by itself (state.work of the local
+  // /api/claude, data.remote.work of the remote board). The DOM changes only when the shown text changed.
+  var workLine = $('work-line');
+  var workKey = '';
+  var workLast = null;
+  // The remote switch asked for and not yet confirmed: { on, opId }; the local one is only "sending".
+  var workPending = null;
+  var workSending = false;
+  var workSw = null;
+  var workText = null;
+  var workStop = null;
+
+  // The line's parts are made once and updated in place, so that the switch keeps the keyboard focus.
+  function buildWorkLine() {
+    workSw = makeSwitch();
+    workSw.input.addEventListener('change', onWorkSwitch);
+    workText = h('span');
+    workStop = h('button', 'act-btn', S.stop);
+    workStop.type = 'button';
+    workStop.addEventListener('click', function () {
+      if (!confirm(S.workStopConfirm)) return;
+      send('/api/work-stop', {}, boardMsg, [workStop]).then(function (answer) {
+        if (REMOTE) return;
+        pollClaude();
+        // Nothing was killed: the board could not confirm the process as its own; tell the owner if it still runs.
+        if (!answer || answer.ok !== true || answer.stopped !== false) return;
+        fetch('/api/claude').then(function (res) { return res.json(); }).then(function (state) {
+          if (state && state.ok === true && state.work && state.work.running) boardMsg.textContent = S.workStopFailed;
+        }, function () { /* the board program is not reachable: the data poll shows that */ });
+      });
+    });
+    workLine.appendChild(workSw.label);
+    workLine.appendChild(workText);
+    workLine.appendChild(workStop);
+  }
+
+  function askedSwitch(pending) {
+    workPending = pending;
+    workKey = '';
+    renderWork(workLast);
+  }
+
+  function onWorkSwitch() {
+    var input = workSw.input;
+    var want = input.checked;
+    paintSwitch(workSw, want);
+    if (!want && workLast && workLast.running && !confirm(S.workSwitchConfirm)) {
+      input.checked = true;
+      paintSwitch(workSw, true);
+      return;
+    }
+    workSending = true;
+    // Remote: the line says "waits for the computer" from the click on; the op's id is known when the file is written.
+    if (REMOTE) askedSwitch({ on: want, opId: null });
+    send('/api/work-switch', { on: want }, boardMsg, [input]).then(function (answer) {
+      workSending = false;
+      var ok = !!answer && answer.ok === true;
+      if (!ok) {
+        input.checked = !want;
+        paintSwitch(workSw, !want);
+      }
+      if (!REMOTE) {
+        if (ok) pollClaude();
+        return;
+      }
+      askedSwitch(ok ? { on: want, opId: answer.opId } : null);
+    });
+  }
+
+  function renderWork(work) {
+    if (!WRITE) return;
+    if (!workSw) buildWorkLine();
+    workLast = work;
+    // A work object without `on` is from an older computer: no switch, the line as it was.
+    var hasSwitch = !!work && work.enabled === true && typeof work.on === 'boolean';
+    if (workPending && (!hasSwitch || rm.results[workPending.opId] || work.on === workPending.on)) workPending = null;
+    var on = hasSwitch ? (workPending ? workPending.on : work.on) : false;
+    var view = workView(work);
+    var show = false;
+    var text = '';
+    var stop = false;
+    if (work && work.enabled === true) {
+      if (hasSwitch && workPending) { text = S.workSwitchWaits; show = true; }
+      else if (hasSwitch && !work.on) { text = S.workSwitchedOff; show = true; }
+      else if (view) { text = view.text; stop = !!view.stop; show = true; }
+      else show = hasSwitch;
+    }
+    var key = [show, hasSwitch, on, !!workPending, text, stop].join('|');
+    if (key === workKey) return;
+    workKey = key;
+    workLine.hidden = !show;
+    workLine.classList.toggle('is-off', hasSwitch && !on);
+    workSw.label.hidden = !hasSwitch;
+    if (hasSwitch && !workSending) {
+      workSw.input.checked = on;
+      workSw.input.disabled = !!workPending;
+      paintSwitch(workSw, on);
+    }
+    workText.textContent = text;
+    workText.hidden = !text;
+    workStop.hidden = !stop;
+  }
+
   // The state of the Claude turns, asked from the board program; the board is drawn again only when it changed.
   var claudeSeen = '';
   function pollClaude() {
     if (!WRITE || REMOTE) return;
     fetch('/api/claude').then(function (res) { return res.json(); }).then(function (state) {
       if (!state || state.ok !== true) return;
+      renderWork(state.work);
       // A redraw would remove the dragged card from under the mouse: the next poll shows the change.
       if (dragging) return;
       var seen = JSON.stringify([state.running, state.queue, state.failed]);
@@ -2824,10 +3226,6 @@ window.BOARD_DATA = null;
   /* ---------- remote mode: actions as inbox files, the waiting bar, the poll of the data repository ---------- */
 
   var PIC_EXT = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/gif': 'gif', 'image/webp': 'webp' };
-  var OP_LABEL = {
-    move: 'przeniesienie', say: 'komentarz', claude: 'wiadomość do Claude', 'claude-stop': 'zatrzymanie Claude',
-    edit: 'edycja', 'new': 'nowa karta', order: 'kolejność', attach: 'obraz', detach: 'usunięcie obrazu'
-  };
   var waitEl = null;
   var rawData = null;
   var ticking = false;
@@ -2844,11 +3242,11 @@ window.BOARD_DATA = null;
       if (i >= pics.length) return Promise.resolve(null);
       var p = pics[i++];
       var file = opId + '.' + i + '.' + (PIC_EXT[p.blob.type] || 'png');
-      setMsg(msgEl, 'Wysyłam ' + i + ' z ' + pics.length + '…', true);
+      setMsg(msgEl, fmt('sending', { n: i, total: pics.length }), true);
       return readFile(p.blob).then(function (url) {
         return rmPut(file, url.slice(url.indexOf(',') + 1), 'inbox: picture of ' + op);
-      }, function () { return { ok: false, error: 'nie udało się odczytać pliku' }; }).then(function (res) {
-        if (!res.ok) return { ok: false, error: 'obraz „' + p.label + '” nie został wysłany (' + res.error + ')' };
+      }, function () { return { ok: false, error: S.readFailed }; }).then(function (res) {
+        if (!res.ok) return { ok: false, error: fmt('uploadOne', { label: p.label, why: res.error }) };
         var u = { file: file };
         if (p.name) u.name = p.name;
         uploads.push(u);
@@ -2865,7 +3263,7 @@ window.BOARD_DATA = null;
       if (!res.ok) return res;
       rm.own[opId] = { op: op, id: body.id || '', status: body.status || '' };
       if (rm.onQueued) rm.onQueued();
-      return { ok: true, queued: true, id: body.id };
+      return { ok: true, queued: true, id: body.id, opId: opId };
     });
   }
 
@@ -2900,10 +3298,10 @@ window.BOARD_DATA = null;
 
   function ageText(ms) {
     var min = Math.floor(Math.max(0, ms) / 60000);
-    if (min < 1) return 'mniej niż minuty';
-    if (min < 60) return min + ' min';
-    if (min < 1440) return Math.floor(min / 60) + ' godz. ' + (min % 60) + ' min';
-    return Math.floor(min / 1440) + ' dn.';
+    if (min < 1) return S.ageUnderMinute;
+    if (min < 60) return fmt('ageMinutes', { min: min });
+    if (min < 1440) return fmt('ageHours', { hours: Math.floor(min / 60), min: min % 60 });
+    return fmt('ageDays', { days: Math.floor(min / 1440) });
   }
 
   // The operations that wait for the computer with the board: files of the inbox that data.json does not list yet,
@@ -2922,9 +3320,7 @@ window.BOARD_DATA = null;
     // The running board server syncs every 20 s and the page reads every 15 s, so a change older than a minute means
     // the computer with the board is not syncing.
     var age = Date.now() - Number(list[0].slice(0, 13));
-    waitEl.textContent = 'W kolejce czeka zmian: ' + list.length + '. Najstarsza od ' + ageText(age) + '. ' + (age < 60000
-      ? 'Komputer z tablicą wprowadza zmiany co 20 sekund.'
-      : 'Komputer z tablicą chyba jest wyłączony: zmiany trafią na tablicę, gdy się włączy.');
+    waitEl.textContent = fmt('waitHead', { count: list.length, age: ageText(age) }) + (age < 60000 ? S.waitSoon : S.waitOff);
   }
 
   // A new state of the board: what happened to the operations of this page, the Claude state, then the board itself.
@@ -2933,15 +3329,16 @@ window.BOARD_DATA = null;
     rm.results = r.results || {};
     var c = r.claude || {};
     claude = { running: c.running || null, queue: c.queue || [], failed: c.failed || {} };
+    renderWork(r.work);
     var errors = [];
     Object.keys(rm.own).sort().forEach(function (opId) {
       var res = rm.results[opId];
       if (!res) return;
       var o = rm.own[opId];
       delete rm.own[opId];
-      if (res.ok === false) errors.push((OP_LABEL[o.op] || o.op) + (o.id ? ' ' + o.id : '') + ': ' + (res.error || 'nieznany błąd'));
+      if (res.ok === false) errors.push((S.opLabels[o.op] || o.op) + (o.id ? ' ' + o.id : '') + ': ' + (res.error || S.unknownError));
     });
-    if (errors.length) boardMsg.textContent = 'Komputer z tablicą nie wykonał zmiany. ' + errors.join('; ');
+    if (errors.length) boardMsg.textContent = fmt('remoteNotApplied', { errors: errors.join('; ') });
     rawData = d;
     apply(d);
     renderWait();
@@ -2954,6 +3351,7 @@ window.BOARD_DATA = null;
       return;
     }
     ticking = true;
+    rmGetAlive(rm.folder).then(renderAlive, renderAlive);
     rmGetData().then(function (d) {
       if (d) takeRemote(d);
       return rmInbox();
@@ -2961,7 +3359,7 @@ window.BOARD_DATA = null;
       renderWait();
       if (lastGeneratedAt) stampEl.textContent = stampText(lastGeneratedAt);
     }, function () {
-      if (lastGeneratedAt) stampEl.textContent = stampText(lastGeneratedAt) + ' (brak połączenia z GitHubem)';
+      if (lastGeneratedAt) stampEl.textContent = fmt('remoteStampOffline', { stamp: stampText(lastGeneratedAt) });
     }).then(function () {
       ticking = false;
       if (tickAgain) {
@@ -2971,13 +3369,25 @@ window.BOARD_DATA = null;
     });
   }
 
+  // The connection mark beside the board title, from the last alive.json of this board's folder; the clock is read at
+  // every call, so the mark ages even when the poll answers 304.
+  var aliveEl = null;
+  function renderAlive() {
+    if (aliveEl) setAlive(aliveEl, aliveView(rm.alive[rm.folder]));
+  }
+
   function initRemote() {
     var top = document.querySelector('header.top');
-    var tag = h('span', 'remote-tag', 'Zdalna tablica · ' + rm.folder);
+    var tag = h('span', 'remote-tag', fmt('remoteTag', { folder: rm.folder }));
     tag.id = 'remote-tag';
     top.insertBefore(tag, stampEl);
-    top.insertBefore(rmButton('Zmień tablicę', false, function () { location.href = location.pathname + '?pick=1'; }), stampEl);
-    top.insertBefore(rmButton('Wyloguj', false, rmLogout), stampEl);
+    aliveEl = h('span', 'alive');
+    aliveEl.setAttribute('role', 'status');
+    aliveEl.hidden = true;
+    top.insertBefore(aliveEl, $('page-title').nextSibling);
+    setInterval(renderAlive, 10000);
+    top.insertBefore(rmButton(S.remoteProjects, false, function () { location.href = location.pathname + '?pick=1'; }), stampEl);
+    top.insertBefore(rmButton(S.remoteLogout, false, rmLogout), stampEl);
     waitEl = h('p', 'remote-wait');
     waitEl.id = 'remote-wait';
     waitEl.setAttribute('role', 'status');
