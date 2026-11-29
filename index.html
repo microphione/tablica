@@ -1084,9 +1084,11 @@ window.BOARD_DATA = null;
     });
   }
 
-  function rmUseFolder(name) {
+  function rmUseFolder(name, noStore) {
     rm.folder = name;
     rm.etags = {};
+    // An automatic opening leaves the address as it is too: `?b=` in it would be stored at the next reload.
+    if (noStore) return;
     storeSet(FOLDER_KEY, name);
     try {
       history.replaceState(null, '', location.pathname + '?b=' + encodeURIComponent(name) + location.hash);
@@ -1122,11 +1124,20 @@ window.BOARD_DATA = null;
       if (!names.length) throw new Error(fmt('remoteNoBoards', { repo: REMOTE.repo }));
       var q = new URLSearchParams(location.search);
       var forced = !!q.get('pick');
-      var found = forced ? '' : [q.get('b'), storeGet(FOLDER_KEY)].filter(function (n) { return n && names.indexOf(n) !== -1; })[0];
-      if (!found && !forced && names.length === 1) found = names[0];
-      return found || rmOverview(names);
-    }).then(function (name) {
-      rmUseFolder(name);
+      var asked = q.get('b');
+      if (forced) return rmOverview(names).then(function (n) { return { name: n }; });
+      if (asked && names.indexOf(asked) !== -1) return { name: asked };
+      if (names.length === 1) return { name: names[0] };
+      // Not the owner's choice: the first connected board opens, and the remembered one stays remembered.
+      var kept = storeGet(FOLDER_KEY);
+      return Promise.all(names.map(function (n) { return rmGetAlive(n).catch(function () {}); })).then(function () {
+        var connected = function (n) { return aliveView(rm.alive[n]).kind === 'ok'; };
+        var auto = (names.indexOf(kept) !== -1 && connected(kept)) ? kept : names.filter(connected)[0];
+        if (auto) return { name: auto, auto: true };
+        return rmOverview(names).then(function (n) { return { name: n }; });
+      });
+    }).then(function (pick) {
+      rmUseFolder(pick.name, pick.auto);
       return rmFirstData();
     }, function (e) { return rmFail(rmFailText(e), rmChoose); });
   }
