@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <meta name="color-scheme" content="light dark">
 <title>Board</title>
 <style>
@@ -229,7 +229,7 @@ dialog {
   border-radius: 10px;
   background: var(--surface);
   color: var(--text);
-  width: min(880px, 94vw);
+  width: min(1040px, 94vw);
   max-width: none;
   max-height: min(92vh, 960px);
 }
@@ -256,10 +256,19 @@ dialog::backdrop { background: var(--backdrop); }
   cursor: pointer;
 }
 .dlg-close:hover { border-color: var(--accent); }
-/* The box, the actions and the body: equal shares of the window, none larger than its content, so a short part lends its
-   room to the others (grid track sizing, free space from the dialog's max-height); each scrolls on its own. */
-.dlg-parts { display: grid; grid-auto-rows: minmax(0, auto); flex: 0 1 auto; min-height: 0; }
-.dlg-body { overflow-y: auto; padding: 14px 20px 20px; }
+/* The first view: the answers (half), the attachments (a quarter) and the actions (a quarter) side by side, the body
+   under them. A row is none larger than its content, so a short row lends its room to the other (grid track sizing,
+   free space from the dialog's max-height); each part scrolls on its own. */
+.dlg-parts { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, auto) minmax(150px, 1fr); grid-auto-rows: minmax(0, auto); flex: 0 1 auto; min-height: 0; }
+.dlg-left, .dlg-atts, .dlg-act { grid-row: 1; }
+.dlg-left { grid-column: 1; overflow-y: auto; }
+.dlg-atts { grid-column: 2; overflow-y: auto; }
+.dlg-left[hidden] ~ .dlg-atts { grid-column: 1 / 3; }
+.dlg-parts:has(> .dlg-act[hidden]) > .dlg-atts { grid-column: 2 / -1; }
+.dlg-parts:has(> .dlg-act[hidden]) > .dlg-left[hidden] ~ .dlg-atts { grid-column: 1 / -1; }
+.dlg-parts:has(.dlg-body.editing) > :is(.dlg-left, .dlg-atts) { display: none; }
+.dlg-parts:has(.dlg-body.editing) > .dlg-act { grid-column: 1 / -1; }
+.dlg-body { grid-row: 2; grid-column: 1 / -1; overflow-y: auto; padding: 14px 20px 20px; }
 .dlg-body h2 { margin: 0 0 8px; font-size: 1.35rem; line-height: 1.3; overflow-wrap: anywhere; }
 .dlg-body .pl-summary { margin: 0; font-size: 1.02rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 .dlg-body .en-head {
@@ -307,15 +316,31 @@ dialog::backdrop { background: var(--backdrop); }
 .head-btn:hover, .act-btn:hover { border-color: var(--accent); }
 .act-btn.primary { background: var(--accent); color: var(--surface); border-color: var(--accent); }
 .act-btn:disabled { opacity: 0.55; cursor: default; }
-.dlg-now { padding: 10px 20px; border-bottom: 1px solid var(--border); overflow-y: auto; background: var(--accent-tint); color: var(--text); border-left: 6px solid var(--accent); }
-.dlg-now.owner { background: var(--hi-bg); color: var(--hi-fg); border-left-color: var(--hi-fg); }
-.dlg-now h2 { margin: 0 0 4px; font-size: 1.05rem; line-height: 1.3; }
-.dlg-now.owner h2 { font-size: 1.2rem; }
-.dlg-now p, .dlg-now ul { margin: 2px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-.dlg-now ul { padding-left: 1.3em; white-space: normal; }
-.dlg-now.owner p, .dlg-now.owner li { font-weight: 650; }
-.dlg-now p.now-wait { font-weight: 400; font-style: italic; }
-.dlg-act { padding: 10px 20px; border-bottom: 1px solid var(--border); background: var(--col); overflow-y: auto; }
+.dlg-left, .dlg-atts { padding: 12px 16px; background: var(--col); border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); }
+.now-line p { margin: 0 0 8px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.now-line p.now-wait { font-style: italic; color: var(--muted); }
+.dlg-left .now-line { margin-bottom: 4px; }
+.dlg-answers { display: flex; flex-direction: column; gap: 10px; }
+.dlg-answers .act-field { flex: none; gap: 3px; }
+.dlg-answers .act-field textarea { min-height: 4.4em; }
+.dlg-answers .act-field.big textarea { min-height: 5.5em; }
+.dlg-atts h3 { margin: 0 0 6px; font-size: 0.85rem; color: var(--muted); font-weight: 650; }
+.dlg-atts .att-list { gap: 10px; }
+.dlg-atts .att-empty { margin: 0 0 8px; }
+.dlg-atts .att-tools { margin-top: 10px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.dlg-act { grid-column: 3; padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--col); overflow-y: auto; }
+.act-row.act-col { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 8px; }
+.act-col > .act-btn { width: 100%; }
+.act-col > .act-move { flex: none; flex-wrap: nowrap; align-items: flex-end; }
+.act-col > .act-move { gap: 6px; }
+.act-col > .act-move .act-field { flex: 1 1 auto; min-width: 0; }
+.act-col > .act-move select { font-size: 0.9rem; padding-left: 6px; padding-right: 2px; }
+.act-col > .act-move .act-btn { padding: 5px 8px; }
+.act-col > .act-buttons.small { flex-direction: column; flex-wrap: nowrap; gap: 6px; margin-top: 4px; }
+.act-buttons.small .act-btn { width: 100%; font-size: 0.85rem; min-height: 30px; padding: 3px 10px; }
+.act-buttons.small .act-field { flex: none; font-size: 0.78rem; }
+.act-buttons.small select { min-height: 30px; padding: 2px 8px; }
+.act-col > .act-order { flex: none; }
 .act-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 16px; }
 .act-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
 .act-line { margin: 0; color: var(--muted); flex: 0 0 100%; }
@@ -593,6 +618,147 @@ a.vw-btn { display: inline-flex; align-items: center; text-decoration: none; }
 .ov-folder { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
 .ov-text { max-width: 100%; overflow-wrap: anywhere; }
 .ov-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; max-width: 100%; }
+/* the phone layout: the parts that exist only for it are hidden on a computer; the block below turns them on */
+.f-toggle, .ph-more, .ph-bill, .col-tabs, .ph-newest { display: none; }
+.f-more { display: contents; }
+@media (max-width: 700px), (max-height: 500px) and (pointer: coarse) {
+  /* -- the board view: the page scrolls as one document; only the strip of columns moves sideways -- */
+  html, body { height: auto; min-height: 100%; }
+  body { display: block; font-size: 16px; }
+  .top { padding: 8px 16px 0; gap: 4px 12px; }
+  .top .head-btn { margin-left: auto; }
+  .stamp { flex: 0 0 100%; margin: 0; font-size: 0.75rem; }
+  .head-btn, .act-btn { min-height: 44px; padding: 8px 14px; }
+  .filters { padding: 4px 16px 8px; gap: 8px; }
+  .filters input[type="search"] { flex: 1 1 0; min-width: 0; max-width: none; }
+  .filters input, .filters select, .filters button { min-height: 44px; padding: 8px 10px; font-size: 16px; }
+  .f-toggle { display: inline-flex; align-items: center; flex: none; }
+  .f-more { display: none; flex: 0 0 100%; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .filters.open .f-more { display: flex; }
+  .f-more select { flex: 1 1 140px; min-width: 0; }
+  .toggle { min-height: 44px; margin-left: 0; }
+  .toggle input { width: 24px; height: 24px; }
+  .work-line { max-width: none; flex-wrap: wrap; gap: 0 8px; padding: 0 0 0 10px; }
+  .work-line .sw { flex: 1 1 0; min-width: 0; min-height: 44px; }
+  .work-line .sw { flex-wrap: wrap; }
+  .work-line .sw > span:not(.sw-state) { flex: 1 1 130px; min-width: 130px; }
+  .ph-more { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; min-height: 44px; padding: 0; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  .ph-more::after { content: "\25BE"; }
+  .work-line.open .ph-more::after { content: "\25B4"; }
+  .work-line > span { flex: 0 0 100%; min-width: 0; padding: 0 10px 6px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .work-line.open > span { white-space: normal; }
+  .work-line:not(.open) .act-btn { display: none; }
+  .billing-line { display: block; max-width: none; padding: 0; }
+  .ph-bill { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 44px; padding: 6px 10px; font: inherit; color: inherit; background: none; border: 0; text-align: left; cursor: pointer; }
+  .ph-bill::after { content: "\25BE"; flex: none; }
+  .billing-line.open .ph-bill::after { content: "\25B4"; }
+  .bl-facts p:first-child { display: none; }
+  .billing-line:not(.open) .bl-facts, .billing-line:not(.open) .bl-mode { display: none; }
+  .billing-line.open .bl-facts { padding: 0 10px 6px; }
+  .bl-mode { padding: 0 10px 8px; }
+  .bl-opt { min-height: 44px; }
+  .bl-opt input { width: 24px; height: 24px; }
+  .sw { min-height: 44px; }
+  .col-tabs { display: flex; position: sticky; top: 0; z-index: 5; gap: 6px; padding: 6px 16px; overflow-x: auto; background: var(--bg); border-bottom: 1px solid var(--border); scrollbar-width: none; }
+  .col-tab { flex: none; min-height: 44px; padding: 6px 14px; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 22px; white-space: nowrap; cursor: pointer; }
+  .col-tab[aria-current] { color: var(--surface); background: var(--accent); border-color: var(--accent); font-weight: 650; }
+  .col-tab-count { font-variant-numeric: tabular-nums; }
+  .board { flex: none; gap: 0; padding: 8px 0 16px; scroll-snap-type: x mandatory; align-items: flex-start; }
+  /* the switcher names the column and counts it, so the column's own head keeps only the sort button */
+  .col-head { padding: 0 16px; justify-content: flex-end; }
+  .col-head h2, .col-head .count { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .col { position: relative; }
+  .col { flex: 0 0 100%; min-width: 0; border-radius: 0; scroll-snap-align: center; scroll-snap-stop: always; }
+  .col:not(.is-on) { max-height: 100dvh; overflow: hidden; }
+  .col-scroll { flex: none; overflow: visible; padding: 4px 16px 10px; }
+  .col-sort { min-height: 44px; padding: 0 14px; }
+  .more { min-height: 44px; }
+  .card { padding: 12px; }
+  .card-title { font-size: 1rem; }
+  .step-now { font-size: 0.75rem; }
+  .att-del, .chip-x { width: 44px; height: 44px; }
+  .chip { padding: 0 0 0 3px; }
+  .vw-btn { min-height: 44px; }
+  .rm-box input[type="password"] { min-height: 44px; font-size: 16px; }
+  /* -- the open card and the forms: full-screen sheets that follow the visual viewport; one scroll area, a bar at the bottom -- */
+  body:has(dialog[open]) { overflow: hidden; }
+  #detail, #new-dlg { width: 100%; max-width: 100%; height: var(--vvh, 100dvh); max-height: none; margin: 0; top: var(--vvt, 0px); left: 0; bottom: auto; border: 0; border-radius: 0; }
+  .act-field input, .act-field textarea, .act-field select { min-height: 44px; padding: 8px 10px; font-size: 16px; }
+  .dlg-head { flex: none; flex-wrap: nowrap; gap: 8px; min-height: 56px; padding: 6px 12px; }
+  .dlg-id { white-space: nowrap; }
+  .dlg-head .badges { flex: 1 1 0; min-width: 0; flex-wrap: nowrap; align-items: center; overflow-x: auto; scrollbar-width: none; }
+  .dlg-head .badge { flex: none; }
+  /* the thread chip is the one tap to the newest entry: first in the strip, whole in view when the card opens */
+  .dlg-head .thread-chip { order: -1; }
+  .dlg-close { min-width: 44px; min-height: 44px; }
+  .thread-chip { min-height: 44px; font: inherit; font-size: 0.76rem; border: 0; cursor: pointer; }
+  .dlg-parts { display: flex; flex-direction: column; flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain; }
+  .dlg-left, .dlg-atts, .dlg-answers, .dlg-body, .dlg-act { flex: none; overflow: visible; }
+  .dlg-left { order: 1; padding: 10px 14px 0; border-right: 0; }
+  .dlg-answers { display: block; }
+  .dlg-answers .act-field { margin-bottom: 10px; }
+  .dlg-answers .act-field textarea, .dlg-answers .act-field.big textarea { min-height: 60px; }
+  /* the attachments: one row of thumbnails that scrolls sideways, the heading and the add button above it */
+  .dlg-atts .att-section { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+  .dlg-atts h3 { order: 1; flex: 1 1 auto; margin: 0; }
+  .dlg-atts .att-tools { order: 2; margin: 0; flex-direction: row; }
+  .dlg-atts .att-list, .dlg-atts .att-empty { order: 3; flex: 1 1 100%; margin-bottom: 0; }
+  .dlg-atts .att-note { display: none; }
+  .dlg-atts { order: 2; padding: 10px 14px; background: var(--surface); border-right: 0; }
+  .dlg-atts .att-list { flex-wrap: nowrap; overflow-x: auto; margin: 0 -14px; padding: 0 14px 6px; scroll-snap-type: x proximity; scrollbar-width: thin; }
+  .dlg-atts .att { flex: none; scroll-snap-align: start; }
+  .dlg-atts .att-tools .hint { display: none; }
+  .dlg-body { order: 3; flex: 1 0 auto; display: flex; flex-direction: column; padding: 14px 14px 20px; }
+  .dlg-body > * { order: 5; }
+  .dlg-body > h2 { order: 1; font-size: 1.25rem; }
+  .dlg-body > .pl-summary { order: 2; font-size: 1rem; }
+  .dlg-body > .sec-steps { order: 3; }
+  .dlg-body > .sec-thread { order: 9; }
+  .dlg-act { order: 4; position: sticky; bottom: 0; z-index: 3; padding: 8px 12px; border-top: 1px solid var(--border); border-bottom: 0; }
+  .act-claude { margin: 0 0 6px; font-size: 0.9rem; }
+  .act-msg:not(:empty) { margin-top: 6px; }
+  .ph-compose { display: flex; flex: 1 1 100%; flex-wrap: wrap; gap: 8px; }
+  .ph-compose .chips { flex: 0 0 100%; }
+  .ph-compose textarea { flex: 1 0 100%; min-height: 44px; max-height: 8.5em; resize: none; font: inherit; font-size: 16px; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 9px 10px; }
+  .ph-compose .act-btn.primary { flex: 1 1 0; min-width: 0; }
+  .ph-compose { gap: 6px 8px; }
+  .ph-compose .ph-go { flex: 1 1 100%; border-color: var(--accent); }
+  .ph-compose .act-move { flex: 1 1 100%; flex-wrap: nowrap; align-items: stretch; gap: 8px; }
+  .ph-compose .act-move select { flex: 1 1 auto; min-width: 0; width: auto; font: inherit; font-size: 16px; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; min-height: 44px; }
+  @media (max-height: 640px) { .ph-compose [data-phone="bar-pick"] { display: none; } }
+  @media (max-height: 520px) { .ph-compose .ph-extra { display: none; } }
+  .ph-newest { display: inline-flex; align-items: center; position: absolute; right: 12px; bottom: 100%; z-index: 4; margin-bottom: 8px; min-height: 44px; padding: 0 16px; font: inherit; font-weight: 650; color: var(--surface); background: var(--accent); border: 0; border-radius: 22px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); cursor: pointer; }
+  .ph-newest::before { content: "\2193\00a0"; }
+  /* edit: the action area becomes the sheet of the form, the card behind it steps aside */
+  .dlg-parts:has(.dlg-body.editing) > :is(.dlg-left, .dlg-atts, .dlg-body) { display: none; }
+  .dlg-parts:has(.dlg-body.editing) > .dlg-act { position: static; flex: 1 0 auto; display: flex; flex-direction: column; padding: 14px 14px 0; border: 0; }
+  .dlg-parts:has(.dlg-body.editing) .act-row { flex: 1 0 auto; flex-direction: column; align-items: stretch; }
+  .dlg-parts:has(.dlg-body.editing) .act-msg { order: -1; position: sticky; top: 0; z-index: 2; background: var(--col); }
+  .act-edit { flex: 1 0 auto; }
+  .act-edit .act-buttons, .new-form .act-buttons { position: sticky; bottom: 0; z-index: 2; flex-wrap: nowrap; margin: auto -14px 0; padding: 8px 14px; background: var(--col); border-top: 1px solid var(--border); }
+  .act-edit .act-buttons .act-btn, .new-form .act-buttons .act-btn { flex: 1 1 0; }
+  .new-form { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 14px 14px 0; }
+  .new-form .act-field.narrow { flex: 1 1 140px; min-width: 0; }
+  .new-form .act-buttons { order: 2; }
+  .new-form .act-msg { order: 1; }
+  /* the sheet "More" */
+  .more-sheet:not([hidden]) { position: absolute; inset: 0; z-index: 10; display: flex; align-items: flex-end; background: var(--backdrop); }
+  .more-panel { display: flex; flex-direction: column; width: 100%; max-height: 85%; background: var(--surface); border-radius: 14px 14px 0 0; }
+  .more-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 12px 6px 16px; border-bottom: 1px solid var(--border); }
+  .more-head h2 { margin: 0; font-size: 1.1rem; }
+  .more-body { display: flex; flex-direction: column; gap: 10px; min-height: 0; padding: 12px 16px 20px; overflow-y: auto; overscroll-behavior: contain; }
+  .more-body > .act-btn, .more-group .act-btn { width: 100%; text-align: left; }
+  .more-group { display: flex; flex-direction: column; gap: 8px; }
+  .more-msg { margin: 0; font-size: 0.92rem; font-weight: 600; color: var(--hi-fg); overflow-wrap: anywhere; }
+  .more-msg:empty { display: none; }
+  .more-label { margin: 0; font-size: 0.9rem; color: var(--muted); }
+  .more-body .act-order { gap: 8px; }
+  .more-body .act-order .act-btn { flex: 1 1 0; text-align: center; }
+  @media (min-width: 560px) {
+    .ph-compose textarea { flex: 1 1 0; min-width: 0; }
+    .ph-compose .act-btn.primary { flex: none; }
+  }
+}
 [hidden] { display: none !important; }
 </style>
 </head>
@@ -606,11 +772,14 @@ a.vw-btn { display: inline-flex; align-items: center; text-decoration: none; }
 
 <form class="filters" id="filters" role="search" onsubmit="return false">
   <input type="search" id="f-q" data-s-placeholder="searchPlaceholder" data-s-label="searchLabel">
-  <select id="f-stage"></select>
-  <select id="f-priority" data-s-label="priorityLabel"></select>
-  <select id="f-type" data-s-label="typeLabel"></select>
-  <button type="button" id="f-clear" data-s="clear"></button>
-  <label class="toggle"><input type="checkbox" id="f-dropped"> <span data-s="showDropped"></span></label>
+  <button type="button" id="f-toggle" class="f-toggle" data-phone="filters" aria-expanded="false" aria-controls="f-more"></button>
+  <div class="f-more" id="f-more">
+    <select id="f-stage"></select>
+    <select id="f-priority" data-s-label="priorityLabel"></select>
+    <select id="f-type" data-s-label="typeLabel"></select>
+    <button type="button" id="f-clear" data-s="clear"></button>
+    <label class="toggle"><input type="checkbox" id="f-dropped"> <span data-s="showDropped"></span></label>
+  </div>
 </form>
 
 <div class="message" id="message" hidden>
@@ -624,22 +793,38 @@ a.vw-btn { display: inline-flex; align-items: center; text-decoration: none; }
 
 <div class="billing-line" id="billing-line" hidden></div>
 
+<nav class="col-tabs" id="col-tabs" data-phone="tabs" data-s-label="tabsLabel" hidden></nav>
+
 <main class="board" id="board" hidden></main>
 
 <dialog id="detail" aria-labelledby="dlg-title">
   <div class="dlg-head">
     <span class="dlg-id" id="dlg-id"></span>
     <span class="badges" id="dlg-badges"></span>
-    <button type="button" class="dlg-close" id="dlg-close" data-s="close"></button>
+    <button type="button" class="dlg-close" id="dlg-close" data-s="close" autofocus></button>
   </div>
-  <div class="dlg-parts">
-    <div class="dlg-now" id="dlg-now" hidden></div>
-    <div class="dlg-act" id="dlg-act" hidden>
+  <div class="dlg-parts" data-phone="scroll">
+    <div class="dlg-left" id="dlg-left" hidden>
+      <div class="now-line" id="dlg-now" hidden></div>
+      <div class="dlg-answers" id="dlg-answers" hidden></div>
+    </div>
+    <div class="dlg-atts" id="dlg-atts" hidden></div>
+    <div class="dlg-act" id="dlg-act" data-phone="bar" hidden>
+      <button type="button" class="ph-newest" id="ph-newest" data-phone="newest" data-s="newestJump" hidden></button>
       <p class="act-claude" id="act-claude" role="status" aria-live="polite" hidden></p>
       <div class="act-row" id="act-row"></div>
       <p class="act-msg" id="act-msg" role="status" aria-live="polite"></p>
     </div>
     <div class="dlg-body" id="dlg-body"></div>
+  </div>
+  <div class="more-sheet" id="more-dlg" role="dialog" aria-modal="true" aria-labelledby="more-title" hidden>
+    <div class="more-panel">
+      <div class="more-head">
+        <h2 id="more-title" data-s="moreSheetTitle"></h2>
+        <button type="button" class="dlg-close" id="more-close" data-s="close"></button>
+      </div>
+      <div class="more-body" id="more-body"></div>
+    </div>
   </div>
 </dialog>
 
@@ -659,7 +844,7 @@ a.vw-btn { display: inline-flex; align-items: center; text-decoration: none; }
       <span class="hint" data-s="attachHint"></span>
     </div>
     <div class="chips" id="n-chips"></div>
-    <div class="act-buttons">
+    <div class="act-buttons" data-phone="form-bar">
       <button type="submit" class="act-btn primary" id="n-submit" data-s="newSubmit"></button>
       <button type="button" class="act-btn" id="n-cancel" data-s="cancel"></button>
     </div>
@@ -685,7 +870,7 @@ a.vw-btn { display: inline-flex; align-items: center; text-decoration: none; }
 <script>
 window.BOARD_DATA = null;
 </script>
-<script>window.BOARD_REMOTE = {"repo":"microphione/tablice-dane","branch":"main","locale":"pl","strings":{"newButton":"+ Nowy pomysł","readOnlyHint":"Tylko podgląd. Żeby przesuwać karty, uruchom: node tools/board/serve.mjs","loading":"wczytywanie danych","dataFrom":"dane z {time}","noData":"brak danych","pollBroken":"Automatyczne odświeżanie nie działa w tej przeglądarce: odśwież stronę (F5), aby zobaczyć zmiany.","templateNote":"To jest szablon tablicy, bez danych. Tablica to plik {pageFile} w głównym folderze projektu.","templateBuild":"Uruchom w folderze projektu polecenie: {command}","searchPlaceholder":"Szukaj: numer, tytuł, opis, cel","searchLabel":"Szukaj","anyPriority":"Każdy priorytet","anyType":"Każdy rodzaj","clear":"Wyczyść","showDropped":"Pokaż odrzucone","close":"Zamknij","cancel":"Anuluj","save":"Zapisz","titleLabel":"Tytuł","descriptionLabel":"Opis","typeLabel":"Rodzaj","priorityLabel":"Priorytet","you":"Ty","agent":"Agent","failedPrefix":"Nie udało się: {error}","failedSentence":"Nie udało się: {error}.","status":{"idea":"Pomysły","ready":"Gotowe do wzięcia","in-progress":"W toku","review":"Sprawdzanie","owner":"Czeka na Ciebie","done":"Zrobione","dropped":"Odrzucone"},"priority":{"high":"wysoki","medium":"średni","low":"niski"},"step":{"done":"zrobione","doing":"teraz","todo":"do zrobienia"},"countTitle":"Liczba zadań","emptyColumn":"Brak zadań","showAll":"Pokaż wszystkie ({count})","sortButton":"Sortuj po priorytecie","sortTitle":"Karty w tej kolumnie są ułożone ręcznie. Przywróć kolejność według priorytetu.","sortConfirm":"Wrócić do kolejności według priorytetu w kolumnie „{column}”? Ręczne ułożenie kart w tej kolumnie zostanie utracone.","stepsDoneTitle":"Zrobione kroki","cardNow":"Teraz: {text}","priorityTitle":"Priorytet: {label}","planBadge":"plan {plan}","planTitle":"Pozycja w planie","blockedBadge":"czeka na {ids}","blockedTitle":"Zadania, które muszą być skończone wcześniej","questionsBadge":"pytania: {count}","questionsTitle":"Otwarte pytania do Ciebie","threadBadge":"rozmowa: {count}","threadTitle":"Wpisy w rozmowie na tej karcie","claudeWriting":"Claude pisze","claudeWritingTitle":"Claude odpowiada teraz na wiadomość z tej karty","claudeWaiting":"czeka na Claude","claudeWaitingTitle":"Claude odpowie, gdy skończy poprzednie wiadomości","agentWaiting":"czeka na agenta","agentWaitingTitle":"Twój wpis jest najnowszy: agent jeszcze na niego nie odpowiedział","stateTitle":"Stan","attachmentsTitle":"Załączniki: {count}","conversation":"Rozmowa","questionPrefix":"Pytanie: ","questionsHeading":"Pytania","stepsHeading":"Kroki ({count})","fullTicket":"Pełne zgłoszenie (po angielsku)","goal":"Cel","context":"Kontekst","scope":"Zakres","outOfScope":"Poza zakresem","acceptance":"Kryteria odbioru","files":"Pliki","verification":"Weryfikacja","dependsOn":"Zależy od","dependents":"Od tego zależą","history":"Historia","ticketFile":"Plik zgłoszenia","nowOwner":"Czeka na Ciebie","nowDecide":"Zdecyduj: przenieś kartę do Gotowe albo Zrobione, albo napisz komentarz.","nowReview":"Agent sprawdza wynik","nowWorking":"Teraz pracuje agent","nowReady":"Czeka na sesję","placeFirst":"Miejsce: pierwsza w kolejce","placeNth":"Miejsce: {n}. w kolejce","nowIdea":"Do decyzji","nowIdeaText":"Pomysł: przenieś do Gotowe, jeśli ma być zrobiony.","nowWait":"Czekasz na odpowiedź agenta na Twój komentarz.","agentWorking":"Nad tą kartą pracuje agent","agentWillSee":"Twój komentarz agent zobaczy przy najbliższym kroku pracy.","moveToReady":"Do gotowych","moveDrop":"Odrzuć","moveOwnerToReady":"Zrobione, oddaję do gotowych","moveBackToIdeas":"Cofnij do pomysłów","moveRestore":"Przywróć do pomysłów","saveAnswer":"Zapisz odpowiedź","addComment":"Dodaj komentarz","typeAnswer":"Wpisz odpowiedź albo uwagę","typeComment":"Wpisz komentarz","sendClaude":"Wyślij do Claude","typeClaude":"Wpisz wiadomość do Claude","modelLabel":"Model","models":{"sonnet":"Sonnet (tańszy)","opus":"Opus (mocniejszy)","fable":"Fable"},"edit":"Edytuj","pickColumn":"Wybierz kolumnę","moveButton":"Przenieś","moveToLabel":"Przenieś do…","pickFirst":"Wybierz, dokąd przenieść kartę","orderGroup":"Miejsce karty w kolumnie","orderLabel":"Miejsce w kolumnie: {n} z {total}","up":"Wyżej","down":"Niżej","upLabel":"Wyżej w kolumnie","downLabel":"Niżej w kolumnie","yourAnswer":"Twoja odpowiedź","ownerNote":"Twoja ocena lub poprawki","agentNote":"Komentarz dla agenta","claudeRunning":"Claude pisze… ({model})","stop":"Zatrzymaj","claudeQueued":"Claude odpowie na tę kartę po poprzednich wiadomościach (w kolejce: {place})","workRunning":"Sesja robocza trwa od {time}","workStopConfirm":"Zatrzymać trwającą sesję roboczą?","workStopFailed":"Nie udało się teraz zatrzymać sesji: tablica nie mogła potwierdzić, że to jej własna sesja. Spróbuj za minutę albo zatrzymaj ją w Claude Code.","workUntrusted":"Sesja robocza nie może jeszcze ruszyć: otwórz raz folder tego projektu w Claude Code i zaakceptuj pytanie o zaufanie.","workRetry":"Ostatnia próba uruchomienia sesji roboczej się nie udała ({why}). Zostanie ponowiona później.","workFailedHeld":"Ostatnie próby uruchomienia sesji roboczej się nie udały ({why}). Nic się nie uruchomi, dopóki nie przeniesiesz karty albo nie napiszesz na karcie.","workWhyLimit":"osiągnięto limit użycia","workWhyLogin":"Claude nie jest zalogowany","workWhyMissing":"nie znaleziono programu claude","workWhyFailed":"sesja zakończyła się błędem","workStalled":"Sesja robocza teraz nie rusza: ostatnia skończyła się bez przeniesienia żadnej karty. Nic się nie uruchomi, dopóki nie przeniesiesz karty albo nie napiszesz na karcie.","workStopped":"Sesja robocza teraz nie rusza: ostatnia została zatrzymana. Nic się nie uruchomi, dopóki nie przeniesiesz karty albo nie napiszesz na karcie.","workRunningApi":"Sesja robocza trwa od {time} na kluczu API","workWrongCredential":"Sesja użyła niewłaściwego rozliczenia i została zatrzymana.","workLastKeyEmpty":"Ostatnia sesja przerwana: na kluczu API skończyły się środki.","waitKeyMissing":"Sesje tablicy nie ruszają: nie można odczytać pliku z kluczem API na tamtym komputerze.","waitKeyEmpty":"Sesje tablicy nie ruszają: na kluczu API skończyły się środki.","waitCreditLow":"Sesje tablicy nie ruszają: kredyt API jest poniżej rezerwy.","billWeekly":"Limit tygodniowy: zużyte {percent} %, odnowi się {reset}","billWeeklyNoReset":"Limit tygodniowy: zużyte {percent} %","billWeeklyNone":"Limit tygodniowy: jeszcze nie odczytany","billUnreadable":"nie udało się odczytać","billRead":"odczyt z {time}","billWarn":"Uwaga","billDays":["nd.","pon.","wt.","śr.","czw.","pt.","sob."],"billApi":"API: zostało około {left} $ z {credit} $","billUnknown":"Nieliczone przerwane sesje: {n}","billApiEmpty":"API: na kluczu skończyły się środki","billApiNoKey":"API: brak klucza na tym komputerze","billViaSub":"Sesje tablicy idą na abonament","billViaApi":"Sesje tablicy idą na klucz API","billMode":"Rozliczanie","billModeSub":"Abonament","billModeAuto":"Samoczynnie od {threshold} %","billModeApi":"Klucz API","billApiConfirm":"Sesje tablicy będą płatne z kredytu API, dopóki tego nie zmienisz.","workSwitchLabel":"Agenci pracują nad tym projektem","workSwitchOn":"Włączone","workSwitchOff":"Wyłączone","workSwitchedOff":"Wyłączone: tablica nie uruchamia sesji.","workSwitchWaits":"czeka na komputer","workSwitchConfirm":"To zatrzyma trwającą sesję.","aliveOk":"Komputer połączony","aliveStale":"Brak kontaktu od {time} (serwer tablicy nie działa albo komputer jest offline)","aliveNone":"Brak znaku życia (program tablicy na tamtym komputerze jest starszy)","ovNotAllowed":"Sesje robocze nie są dozwolone na tamtym komputerze","ovIdle":"Włączone, żadna sesja nie trwa","ovLastKnown":"Ostatnio znany stan: {state}","ovCounts":"Gotowe: {ready} · Czekają na Ciebie: {waiting}","ovOpen":"Otwórz tablicę","newTitle":"Nowy pomysł","newSubmit":"Dodaj pomysł","needTitleSummary":"wpisz tytuł i opis","cardAddedNote":"Karta {id} została dodana, ale {error}. Obrazy, które się nie wysłały, czekają pod polem wiadomości: wyślij je przyciskiem „Dodaj komentarz”.","hasQuestions":"Ta karta ma pytania. Odpowiedz pod nimi i oddaj kartę przyciskiem.","agentColumns":"W toku i Sprawdzanie ustawia agent, gdy naprawdę pracuje nad kartą.","attachmentsHeading":"Załączniki","addImage":"Dodaj obraz","attachHint":"albo wklej obraz (Ctrl+V), albo przeciągnij plik na to okno","dropHere":"Upuść obraz tutaj, aby go dodać","enlargeImage":"Powiększ obraz {file}","imageMissing":"Brak obrazu","deleteImageLabel":"Usuń obraz {file}","deleteImageTitle":"Usuń obraz","deleteImageConfirm":"Usunąć obraz „{file}”? Zniknie też z wpisów w rozmowie.","chipRemoveTitle":"Usuń ten obraz z wiadomości","actChipsLabel":"Do wysłania razem z wiadomością:","newChipsLabel":"Do dodania razem z kartą:","sentSuffix":" (wysłany)","imageWord":"obraz","fileWord":"plik","notImage":"„{name}” to nie obraz (wolno: PNG, JPEG, GIF, WEBP)","tooBig":"„{name}” jest za duży (najwyżej {max} MB)","skipped":"Pominięto: {list}.","waitUpload":"Poczekaj, poprzednie wysyłanie jeszcze trwa.","sending":"Wysyłam {n} z {total}…","uploadItem":"„{label}” ({why})","uploadOne":"obraz „{label}” nie został wysłany ({why})","uploadMany":"nie wysłano {failed} z {total} obrazów: {list}","readFailed":"nie udało się odczytać pliku","refuseType":"to nie jest obraz PNG, JPEG, GIF ani WEBP","refuseSize":"obraz jest większy niż {max} MB","refuseEmpty":"obraz jest pusty","refuseNote":"opis obrazu może mieć najwyżej {max} znaków","refuseBody":"obraz jest za duży do wysłania","viewerLabel":"Podgląd obrazu","viewerFail":"Nie udało się wczytać obrazu.","previous":"Poprzedni","next":"Następny","zoomFull":"Rozmiar 100%","zoomFit":"Dopasuj do okna","zoomedLabel":"Obraz w naturalnym rozmiarze, przewijany strzałkami","openNewTab":"Otwórz w nowej karcie","imageOf":"{n} z {total}","badAnswer":"nieprawidłowa odpowiedź programu","noConnection":"brak połączenia z programem tablicy","cannotClose":"Tej karty nie da się jeszcze zamknąć jako zrobionej: agent nie rozpisał jej celu ani kryteriów odbioru. Możesz ją oddać do gotowych albo odrzucić.","columnChanged":"Kolumna zmieniła się w międzyczasie. Odświeżyłem tablicę, ułóż karty jeszcze raz.","orderFailed":"Nie udało się zmienić kolejności: {error}","remoteTitle":"Zdalna tablica","remoteTokenPrompt":"Wklej token dostępu do GitHuba. Utwórz token typu „fine-grained”: tylko repozytorium {repo}, uprawnienie Contents: Read and write.","remoteTokenLabel":"Token GitHub","remoteLogin":"Zaloguj","remotePasteToken":"Wklej token.","remoteNoAccess":"Ten token nie ma dostępu do {repo} (GitHub odpowiedział {status}).","remoteCannotConnect":"Nie udało się połączyć z GitHubem. Sprawdź internet i spróbuj jeszcze raz.","remoteTokenExpired":"Token już nie działa (GitHub odpowiedział 401). Wklej nowy token.","remoteNoConnection":"Brak połączenia z GitHubem.","remoteNoConnectionShort":"brak połączenia z GitHubem","remoteRetry":"Spróbuj ponownie","remoteProjects":"Projekty","remoteLogout":"Wyloguj","remoteNoContents":"GitHub nie pokazał zawartości {repo} (HTTP {status}).","remotePickBoard":"Wybierz tablicę:","remoteNoData":"W folderze „{folder}” nie ma jeszcze danych tablicy (data.json). Komputer z tablicą wysyła je przy pierwszej synchronizacji.","remoteDataFailed":"GitHub nie oddał danych tablicy (HTTP {status}).","remoteBadShape":"Plik data.json w folderze „{folder}” ma nieznany kształt.","remoteNoBoards":"W repozytorium {repo} nie ma jeszcze żadnej tablicy.","remoteWriteRefused":"GitHub nie pozwolił zapisać w kolejce (HTTP {status}): token musi mieć uprawnienie Contents: Read and write do {repo}","remoteWriteFailed":"nie udało się zapisać w kolejce na GitHubie (HTTP {status})","waitingBadge":"czeka w kolejce","waitingTitle":"Ta zmiana czeka w kolejce na komputer z tablicą","opLabels":{"move":"przeniesienie","say":"komentarz","claude":"wiadomość do Claude","claude-stop":"zatrzymanie Claude","work-stop":"zatrzymanie sesji roboczej","work-switch":"przełącznik pracy","billing-mode":"zmiana rozliczania","edit":"edycja","new":"nowa karta","order":"kolejność","attach":"obraz","detach":"usunięcie obrazu"},"ageUnderMinute":"mniej niż minuty","ageMinutes":"{min} min","ageHours":"{hours} godz. {min} min","ageDays":"{days} dn.","waitHead":"W kolejce czeka zmian: {count}. Najstarsza od {age}. ","waitSoon":"Komputer z tablicą wprowadza zmiany co 20 sekund.","waitOff":"Komputer z tablicą chyba jest wyłączony: zmiany trafią na tablicę, gdy się włączy.","unknownError":"nieznany błąd","remoteNotApplied":"Komputer z tablicą nie wykonał zmiany. {errors}","remoteStampOffline":"{stamp} (brak połączenia z GitHubem)","remoteTag":"Zdalna tablica · {folder}","remoteStamp":"stan z {time}"}};</script>
+<script>window.BOARD_REMOTE = {"repo":"microphione/tablice-dane","branch":"main","locale":"pl","strings":{"newButton":"+ Nowy pomysł","readOnlyHint":"Tylko podgląd. Żeby przesuwać karty, uruchom: node tools/board/serve.mjs","loading":"wczytywanie danych","dataFrom":"dane z {time}","noData":"brak danych","pollBroken":"Automatyczne odświeżanie nie działa w tej przeglądarce: odśwież stronę (F5), aby zobaczyć zmiany.","templateNote":"To jest szablon tablicy, bez danych. Tablica to plik {pageFile} w głównym folderze projektu.","templateBuild":"Uruchom w folderze projektu polecenie: {command}","searchPlaceholder":"Szukaj: numer, tytuł, opis, cel","searchLabel":"Szukaj","anyPriority":"Każdy priorytet","anyType":"Każdy rodzaj","clear":"Wyczyść","showDropped":"Pokaż odrzucone","close":"Zamknij","filtersToggle":"Filtry","filtersToggleCount":"Filtry ({count})","tabsLabel":"Kolumny","workMore":"Szczegóły","moreButton":"Więcej","moreSheetTitle":"Więcej działań","newestJump":"Najnowsze","cancel":"Anuluj","save":"Zapisz","titleLabel":"Tytuł","descriptionLabel":"Opis","typeLabel":"Rodzaj","priorityLabel":"Priorytet","you":"Ty","agent":"Agent","failedPrefix":"Nie udało się: {error}","failedSentence":"Nie udało się: {error}.","status":{"idea":"Pomysły","ready":"Gotowe do wzięcia","in-progress":"W toku","review":"Sprawdzanie","owner":"Czeka na Ciebie","done":"Zrobione","dropped":"Odrzucone"},"priority":{"high":"wysoki","medium":"średni","low":"niski"},"step":{"done":"zrobione","doing":"teraz","todo":"do zrobienia"},"countTitle":"Liczba zadań","emptyColumn":"Brak zadań","showAll":"Pokaż wszystkie ({count})","sortButton":"Sortuj po priorytecie","sortTitle":"Karty w tej kolumnie są ułożone ręcznie. Przywróć kolejność według priorytetu.","sortConfirm":"Wrócić do kolejności według priorytetu w kolumnie „{column}”? Ręczne ułożenie kart w tej kolumnie zostanie utracone.","stepsDoneTitle":"Zrobione kroki","cardNow":"Teraz: {text}","priorityTitle":"Priorytet: {label}","planBadge":"plan {plan}","planTitle":"Pozycja w planie","blockedBadge":"czeka na {ids}","blockedTitle":"Zadania, które muszą być skończone wcześniej","questionsBadge":"pytania: {count}","questionsTitle":"Otwarte pytania do Ciebie","threadBadge":"rozmowa: {count}","threadTitle":"Wpisy w rozmowie na tej karcie","claudeWriting":"Claude pisze","claudeWritingTitle":"Claude odpowiada teraz na wiadomość z tej karty","claudeWaiting":"czeka na Claude","claudeWaitingTitle":"Claude odpowie, gdy skończy poprzednie wiadomości","agentWaiting":"czeka na agenta","agentWaitingTitle":"Twój wpis jest najnowszy: agent jeszcze na niego nie odpowiedział","stateTitle":"Stan","attachmentsTitle":"Załączniki: {count}","conversation":"Rozmowa","questionPrefix":"Pytanie: ","questionsHeading":"Pytania","stepsHeading":"Kroki ({count})","fullTicket":"Pełne zgłoszenie (po angielsku)","goal":"Cel","context":"Kontekst","scope":"Zakres","outOfScope":"Poza zakresem","acceptance":"Kryteria odbioru","files":"Pliki","verification":"Weryfikacja","dependsOn":"Zależy od","dependents":"Od tego zależą","history":"Historia","ticketFile":"Plik zgłoszenia","noAttachments":"Brak załączników.","nowDecide":"Zdecyduj: przenieś kartę do Gotowe albo Zrobione, albo napisz komentarz.","nowReview":"Agent sprawdza wynik","nowWorking":"Teraz pracuje agent","nowReady":"Czeka na sesję","placeFirst":"Miejsce: pierwsza w kolejce","placeNth":"Miejsce: {n}. w kolejce","nowIdea":"Do decyzji","nowIdeaText":"Pomysł: przenieś do Gotowe, jeśli ma być zrobiony.","nowWait":"Czekasz na odpowiedź agenta na Twój komentarz.","agentWorking":"Nad tą kartą pracuje agent","agentWillSee":"Twój komentarz agent zobaczy przy najbliższym kroku pracy.","moveToReady":"Do gotowych","moveDrop":"Odrzuć","moveOwnerToReady":"Zrobione, oddaję do gotowych","moveBackToIdeas":"Cofnij do pomysłów","moveRestore":"Przywróć do pomysłów","saveAnswer":"Zapisz odpowiedź","addComment":"Dodaj komentarz","typeAnswer":"Wpisz odpowiedź albo uwagę","typeComment":"Wpisz komentarz","sendClaude":"Wyślij do Claude","typeClaude":"Wpisz wiadomość do Claude","modelLabel":"Model","models":{"sonnet":"Sonnet (tańszy)","opus":"Opus (mocniejszy)","fable":"Fable"},"edit":"Edytuj","pickColumn":"Wybierz kolumnę","moveButton":"Przenieś","moveToLabel":"Przenieś do…","pickFirst":"Wybierz, dokąd przenieść kartę","orderGroup":"Miejsce karty w kolumnie","orderLabel":"Miejsce w kolumnie: {n} z {total}","up":"Wyżej","down":"Niżej","upLabel":"Wyżej w kolumnie","downLabel":"Niżej w kolumnie","yourAnswer":"Twoja odpowiedź","ownerNote":"Twoja ocena lub poprawki","agentNote":"Komentarz dla agenta","claudeRunning":"Claude pisze… ({model})","stop":"Zatrzymaj","claudeQueued":"Claude odpowie na tę kartę po poprzednich wiadomościach (w kolejce: {place})","workRunning":"Sesja robocza trwa od {time}","workStopConfirm":"Zatrzymać trwającą sesję roboczą?","workStopFailed":"Nie udało się teraz zatrzymać sesji: tablica nie mogła potwierdzić, że to jej własna sesja. Spróbuj za minutę albo zatrzymaj ją w Claude Code.","workUntrusted":"Sesja robocza nie może jeszcze ruszyć: otwórz raz folder tego projektu w Claude Code i zaakceptuj pytanie o zaufanie.","workRetry":"Ostatnia próba uruchomienia sesji roboczej się nie udała ({why}). Zostanie ponowiona później.","workFailedHeld":"Ostatnie próby uruchomienia sesji roboczej się nie udały ({why}). Nic się nie uruchomi, dopóki nie przeniesiesz karty albo nie napiszesz na karcie.","workWhyLimit":"osiągnięto limit użycia","workWhyLogin":"Claude nie jest zalogowany","workWhyMissing":"nie znaleziono programu claude","workWhyFailed":"sesja zakończyła się błędem","workStalled":"Sesja robocza teraz nie rusza: ostatnia skończyła się bez przeniesienia żadnej karty. Nic się nie uruchomi, dopóki nie przeniesiesz karty albo nie napiszesz na karcie.","workStopped":"Sesja robocza teraz nie rusza: ostatnia została zatrzymana. Czeka na Ciebie: wyłączenie i ponowne włączenie pracy uruchomi ją od razu, tak samo jak przeniesiona karta albo Twoje słowo na karcie.","workRunningApi":"Sesja robocza trwa od {time} na kluczu API","workWrongCredential":"Sesja użyła niewłaściwego rozliczenia i została zatrzymana.","workLastKeyEmpty":"Ostatnia sesja przerwana: na kluczu API skończyły się środki.","workNow":"teraz","workNextTry":"Następna próba: {time}.","workRetryAt":"Ostatnia próba uruchomienia sesji roboczej się nie udała ({why}). Następna próba: {time}.","workFailedWait":"Ostatnie próby uruchomienia sesji roboczej się nie udały ({why}).","workStalledWait":"Sesja robocza teraz nie rusza: ostatnia skończyła się bez przeniesienia żadnej karty.","workSooner":"Wcześniej ruszy po przeniesieniu karty albo Twoim słowie na karcie, a wyłączenie i ponowne włączenie pracy uruchomi ją od razu.","workLeftOpen":"Ostatnia sesja robocza skończyła się i zostawiła te karty w toku lub w sprawdzaniu: {cards}.","workLeftAgents":"Ostatnia sesja robocza zostawiła otwarte te karty: {cards}. Jej agenci w tle zostali zatrzymani po przekroczeniu limitu czekania.","workLeftSilent":"Ostatnia sesja robocza zostawiła otwarte te karty: {cards}. Przez {minutes} min niczego nie zapisała, więc tablica ją zatrzymała.","workLeftCut":"Ostatnia sesja robocza zostawiła otwarte te karty: {cards}. Została przerwana z zewnątrz.","workAdopted":"Przejęła te karty, bo nikt się nimi nie zajmował: {cards}.","workStaleOff":"Te karty są w toku lub w sprawdzaniu, a nikt się nimi nie zajmuje: {cards}.","workReturned":"Te karty wróciły do gotowych niedokończone: {cards}.","workWhySilent":"przez {minutes} min niczego nie zapisała, więc tablica ją zatrzymała","workWhySilentNoMinutes":"niczego nie zapisała, więc tablica ją zatrzymała","waitKeyMissing":"Sesje tablicy nie ruszają: nie można odczytać pliku z kluczem API na tamtym komputerze.","waitKeyEmpty":"Sesje tablicy nie ruszają: na kluczu API skończyły się środki.","waitCreditLow":"Sesje tablicy nie ruszają: kredyt API jest poniżej rezerwy.","billWeekly":"Limit tygodniowy: zużyte {percent} %, odnowi się {reset}","billWeeklyNoReset":"Limit tygodniowy: zużyte {percent} %","billWeeklyNone":"Limit tygodniowy: jeszcze nie odczytany","billUnreadable":"nie udało się odczytać","billRead":"odczyt z {time}","billWarn":"Uwaga","billDays":["nd.","pon.","wt.","śr.","czw.","pt.","sob."],"billApi":"API: zostało około {left} $ z {credit} $","billUnknown":"Nieliczone przerwane sesje: {n}","billApiEmpty":"API: na kluczu skończyły się środki","billApiNoKey":"API: brak klucza na tym komputerze","billViaSub":"Sesje tablicy idą na abonament","billViaApi":"Sesje tablicy idą na klucz API","billMode":"Rozliczanie","billModeSub":"Abonament","billModeAuto":"Samoczynnie od {threshold} %","billModeApi":"Klucz API","billApiConfirm":"Sesje tablicy będą płatne z kredytu API, dopóki tego nie zmienisz.","workSwitchLabel":"Agenci pracują nad tym projektem","workSwitchOn":"Włączone","workSwitchOff":"Wyłączone","workSwitchedOff":"Wyłączone: tablica nie uruchamia sesji.","workSwitchWaits":"czeka na komputer","workSwitchConfirm":"To zatrzyma trwającą sesję.","aliveOk":"Komputer połączony","aliveStale":"Brak kontaktu od {time} (serwer tablicy nie działa albo komputer jest offline)","aliveNone":"Brak znaku życia (program tablicy na tamtym komputerze jest starszy)","ovNotAllowed":"Sesje robocze nie są dozwolone na tamtym komputerze","ovIdle":"Włączone, żadna sesja nie trwa","ovLastKnown":"Ostatnio znany stan: {state}","ovCounts":"Gotowe: {ready} · Czekają na Ciebie: {waiting}","ovOpen":"Otwórz tablicę","newTitle":"Nowy pomysł","newSubmit":"Dodaj pomysł","needTitleSummary":"wpisz tytuł i opis","cardAddedNote":"Karta {id} została dodana, ale {error}. Obrazy, które się nie wysłały, czekają pod polem wiadomości: wyślij je przyciskiem „Dodaj komentarz”.","hasQuestions":"Ta karta ma pytania. Odpowiedz pod nimi i oddaj kartę przyciskiem.","agentColumns":"W toku i Sprawdzanie ustawia agent, gdy naprawdę pracuje nad kartą.","attachmentsHeading":"Załączniki","addImage":"Dodaj obraz","attachHint":"albo wklej obraz (Ctrl+V), albo przeciągnij plik na to okno","dropHere":"Upuść obraz tutaj, aby go dodać","enlargeImage":"Powiększ obraz {file}","imageMissing":"Brak obrazu","deleteImageLabel":"Usuń obraz {file}","deleteImageTitle":"Usuń obraz","deleteImageConfirm":"Usunąć obraz „{file}”? Zniknie też z wpisów w rozmowie.","chipRemoveTitle":"Usuń ten obraz z wiadomości","actChipsLabel":"Do wysłania razem z wiadomością:","newChipsLabel":"Do dodania razem z kartą:","sentSuffix":" (wysłany)","imageWord":"obraz","fileWord":"plik","notImage":"„{name}” to nie obraz (wolno: PNG, JPEG, GIF, WEBP)","tooBig":"„{name}” jest za duży (najwyżej {max} MB)","skipped":"Pominięto: {list}.","waitUpload":"Poczekaj, poprzednie wysyłanie jeszcze trwa.","sending":"Wysyłam {n} z {total}…","uploadItem":"„{label}” ({why})","uploadOne":"obraz „{label}” nie został wysłany ({why})","uploadMany":"nie wysłano {failed} z {total} obrazów: {list}","readFailed":"nie udało się odczytać pliku","refuseType":"to nie jest obraz PNG, JPEG, GIF ani WEBP","refuseSize":"obraz jest większy niż {max} MB","refuseEmpty":"obraz jest pusty","refuseNote":"opis obrazu może mieć najwyżej {max} znaków","refuseBody":"obraz jest za duży do wysłania","viewerLabel":"Podgląd obrazu","viewerFail":"Nie udało się wczytać obrazu.","previous":"Poprzedni","next":"Następny","zoomFull":"Rozmiar 100%","zoomFit":"Dopasuj do okna","zoomedLabel":"Obraz w naturalnym rozmiarze, przewijany strzałkami","openNewTab":"Otwórz w nowej karcie","imageOf":"{n} z {total}","badAnswer":"nieprawidłowa odpowiedź programu","noConnection":"brak połączenia z programem tablicy","cannotClose":"Tej karty nie da się jeszcze zamknąć jako zrobionej: agent nie rozpisał jej celu ani kryteriów odbioru. Możesz ją oddać do gotowych albo odrzucić.","columnChanged":"Kolumna zmieniła się w międzyczasie. Odświeżyłem tablicę, ułóż karty jeszcze raz.","orderFailed":"Nie udało się zmienić kolejności: {error}","remoteTitle":"Zdalna tablica","remoteTokenPrompt":"Wklej token dostępu do GitHuba. Utwórz token typu „fine-grained”: tylko repozytorium {repo}, uprawnienie Contents: Read and write.","remoteTokenLabel":"Token GitHub","remoteLogin":"Zaloguj","remotePasteToken":"Wklej token.","remoteNoAccess":"Ten token nie ma dostępu do {repo} (GitHub odpowiedział {status}).","remoteCannotConnect":"Nie udało się połączyć z GitHubem. Sprawdź internet i spróbuj jeszcze raz.","remoteTokenExpired":"Token już nie działa (GitHub odpowiedział 401). Wklej nowy token.","remoteNoConnection":"Brak połączenia z GitHubem.","remoteNoConnectionShort":"brak połączenia z GitHubem","remoteRetry":"Spróbuj ponownie","remoteProjects":"Projekty","remoteLogout":"Wyloguj","remoteNoContents":"GitHub nie pokazał zawartości {repo} (HTTP {status}).","remotePickBoard":"Wybierz tablicę:","remoteNoData":"W folderze „{folder}” nie ma jeszcze danych tablicy (data.json). Komputer z tablicą wysyła je przy pierwszej synchronizacji.","remoteDataFailed":"GitHub nie oddał danych tablicy (HTTP {status}).","remoteBadShape":"Plik data.json w folderze „{folder}” ma nieznany kształt.","remoteNoBoards":"W repozytorium {repo} nie ma jeszcze żadnej tablicy.","remoteWriteRefused":"GitHub nie pozwolił zapisać w kolejce (HTTP {status}): token musi mieć uprawnienie Contents: Read and write do {repo}","remoteWriteFailed":"nie udało się zapisać w kolejce na GitHubie (HTTP {status})","waitingBadge":"czeka w kolejce","waitingTitle":"Ta zmiana czeka w kolejce na komputer z tablicą","opLabels":{"move":"przeniesienie","say":"komentarz","claude":"wiadomość do Claude","claude-stop":"zatrzymanie Claude","work-stop":"zatrzymanie sesji roboczej","work-switch":"przełącznik pracy","billing-mode":"zmiana rozliczania","edit":"edycja","new":"nowa karta","order":"kolejność","attach":"obraz","detach":"usunięcie obrazu"},"ageUnderMinute":"mniej niż minuty","ageMinutes":"{min} min","ageHours":"{hours} godz. {min} min","ageDays":"{days} dn.","waitHead":"W kolejce czeka zmian: {count}. Najstarsza od {age}. ","waitSoon":"Komputer z tablicą wprowadza zmiany co 20 sekund.","waitOff":"Komputer z tablicą chyba jest wyłączony: zmiany trafią na tablicę, gdy się włączy.","unknownError":"nieznany błąd","remoteNotApplied":"Komputer z tablicą nie wykonał zmiany. {errors}","remoteStampOffline":"{stamp} (brak połączenia z GitHubem)","remoteTag":"Zdalna tablica · {folder}","remoteStamp":"stan z {time}"}};</script>
 <script>
 (function () {
   'use strict';
@@ -1312,17 +1497,45 @@ window.BOARD_DATA = null;
     return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   }
 
+  // The ids of work.cards[key] as one text ("T-101, T-102"); '' when there are none or the computer sends no cards.
+  function workCards(work, key) {
+    var list = work && work.cards ? work.cards[key] : null;
+    return Array.isArray(list) ? list.filter(function (id) { return typeof id === 'string' && id; }).join(', ') : '';
+  }
+
+  // The time of the next try (work.nextAt): the clock time today, "dd.mm HH:MM" on another day, null when it is
+  // not in the future or not known (then the next check tries: "now").
+  function workDue(iso) {
+    var at = typeof iso === 'string' ? new Date(iso) : null;
+    if (!at || isNaN(at.getTime()) || at.getTime() <= Date.now()) return null;
+    if (at.toDateString() === new Date().toDateString()) return workClock(iso);
+    return pad(at.getDate()) + '.' + pad(at.getMonth() + 1) + ' ' + workClock(iso);
+  }
+
+  // "Next try: ..." and, for a hold that the owner's word or a moved card also lifts, how to start it sooner.
+  function workNext(work, sooner) {
+    var due = workDue(work.nextAt);
+    var text = fmt('workNextTry', { time: due || S.workNow });
+    return due && sooner ? text + ' ' + S.workSooner : text;
+  }
+
   // Resolves to { text, stop } for what the owner should see, or null for nothing.
   function workView(work) {
     if (!work || work.enabled !== true) return null;
     if (work.running) {
       var since = { time: workClock(work.running.since) };
-      return { text: work.running.via === 'api' ? fmt('workRunningApi', since) : fmt('workRunning', since), stop: true };
+      var adopted = workCards(work, 'adopted');
+      var running = work.running.via === 'api' ? fmt('workRunningApi', since) : fmt('workRunning', since);
+      return { text: adopted ? running + '. ' + fmt('workAdopted', { cards: adopted }) : running, stop: true };
     }
     var last = work.last;
     var failed = !!last && last.ok === false;
     var reason = last ? last.reason : '';
     var whys = { limit: S.workWhyLimit, login: S.workWhyLogin, missing: S.workWhyMissing, failed: S.workWhyFailed };
+    // A silent end that left no charged card open is a failed start: it says how long the session wrote nothing.
+    if (reason === 'silent' && last.unfinished !== true) {
+      whys.silent = last.minutes > 0 ? fmt('workWhySilent', { minutes: Math.floor(last.minutes) }) : S.workWhySilentNoMinutes;
+    }
     // An own key only: an unknown reason such as "constructor" must not pick up something from Object.
     var why = Object.prototype.hasOwnProperty.call(whys, reason) ? whys[reason] : undefined;
     var code = work.waiting;
@@ -1332,13 +1545,41 @@ window.BOARD_DATA = null;
     if (code === 'api-credit-low') return { text: S.waitCreditLow };
     if (failed && reason === 'wrong-credential' && (code === 'retry-wait' || code === 'stalled')) return { text: S.workWrongCredential };
     if (reason === 'api-key-empty') return { text: S.workLastKeyEmpty };
-    if (code === 'retry-wait') return { text: fmt('workRetry', { why: why || S.workWhyFailed }) };
+    // An unfinished end: the last session left cards open. The wait of the board is "unfinished-wait"; "ready" and
+    // "orphan" are what the last check said before the session that has just ended.
+    var unfinished = reason === 'left-open' || reason === 'agents-stopped' || reason === 'cut' || (reason === 'silent' && last.unfinished === true);
+    if (unfinished && (code === 'unfinished-wait' || code === 'ready' || code === 'orphan')) {
+      var left = workCards(work, 'left');
+      var returned = workCards(work, 'returned');
+      if (!left && !returned) return null;
+      var minutes = last.minutes > 0 ? Math.floor(last.minutes) : 0;
+      var cause = !left ? ''
+        : reason === 'agents-stopped' ? fmt('workLeftAgents', { cards: left })
+        : reason === 'cut' ? fmt('workLeftCut', { cards: left })
+        : reason === 'silent' && minutes > 0 ? fmt('workLeftSilent', { cards: left, minutes: minutes })
+        : fmt('workLeftOpen', { cards: left });
+      // Cards in ready are never said to be in progress or in review: they have their own sentence.
+      var back = returned ? fmt('workReturned', { cards: returned }) : '';
+      return { text: [cause, back, workNext(work, false)].filter(Boolean).join(' ') };
+    }
+    // Cards a session handed back to ready after unfinished ends wait before the next try; the last end was not one.
+    if (code === 'unfinished-wait') {
+      var handedBack = workCards(work, 'returned');
+      if (handedBack) return { text: fmt('workReturned', { cards: handedBack }) + ' ' + workNext(work, false) };
+    }
+    if (code === 'retry-wait') {
+      var because = why || S.workWhyFailed;
+      if (work.nextAt) return { text: fmt('workRetryAt', { why: because, time: workDue(work.nextAt) || S.workNow }) };
+      return { text: fmt('workRetry', { why: because }) };
+    }
     if (code === 'stalled') {
       if (reason === 'stopped') return { text: S.workStopped };
       if (failed) {
         if (reason === 'untrusted') return { text: S.workUntrusted };
+        if (work.nextAt) return { text: fmt('workFailedWait', { why: why || S.workWhyFailed }) + ' ' + workNext(work, true) };
         return { text: fmt('workFailedHeld', { why: why || S.workWhyFailed }) };
       }
+      if (work.nextAt) return { text: S.workStalledWait + ' ' + workNext(work, true) };
       return { text: S.workStalled };
     }
     // Any other code is shown as nothing; a failed last session counts only when the code is not a known one.
@@ -1350,6 +1591,12 @@ window.BOARD_DATA = null;
       return why ? { text: fmt('workRetry', { why: why }) } : { text: S.workStalled };
     }
     return null;
+  }
+
+  // The line of a project whose switch is off: the cards in progress or in review that nobody holds are named.
+  function workOffText(work) {
+    var stale = workCards(work, 'stale');
+    return stale ? S.workSwitchedOff + ' ' + fmt('workStaleOff', { cards: stale }) : S.workSwitchedOff;
   }
 
   // The work state of a project in words, from the work object of its sign of life; '' when there is nothing to say.
@@ -1518,12 +1765,26 @@ window.BOARD_DATA = null;
 
   var $ = function (id) { return document.getElementById(id); };
   var boardEl = $('board');
+  // The phone layout (one CSS block with the same query): the script changes only where things are placed, never the rules.
+  var PHONE = window.matchMedia('(max-width: 700px), (max-height: 500px) and (pointer: coarse)');
+  var tabsEl = $('col-tabs');
+  // The status of the column the phone shows; kept here because the board is drawn again on every change.
+  var phoneActive = null;
   var messageEl = $('message');
   var stampEl = $('stamp');
   var dlg = $('detail');
   var dlgBody = $('dlg-body');
+  var partsEl = dlg.querySelector('.dlg-parts');
+  var moreDlg = $('more-dlg');
   var nowEl = $('dlg-now');
+  var leftEl = $('dlg-left');
+  var attsEl = $('dlg-atts');
   var nowSig = '';
+
+  // The left part of the card's first view (the questions and the comment) shows when it holds something.
+  function paintLeft() {
+    leftEl.hidden = nowEl.hidden && $('dlg-answers').hidden;
+  }
 
   // The owner may move a card from any status to these (.claude/rules/board.md); never to in-progress or review.
   var TARGETS = ['idea', 'ready', 'owner', 'done', 'dropped'];
@@ -1617,6 +1878,10 @@ window.BOARD_DATA = null;
     $('f-priority').addEventListener('change', function () { filters.priority = this.value; changed(); });
     $('f-type').addEventListener('change', function () { filters.type = this.value; changed(); });
     $('f-dropped').addEventListener('change', function () { filters.dropped = this.checked; changed(); });
+    $('f-toggle').addEventListener('click', function () {
+      var open = $('filters').classList.toggle('open');
+      this.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
     $('f-clear').addEventListener('click', function () {
       filters.q = ''; filters.stage = ''; filters.priority = ''; filters.type = '';
       syncControls();
@@ -1630,10 +1895,18 @@ window.BOARD_DATA = null;
     $('f-priority').value = filters.priority;
     $('f-type').value = filters.type;
     $('f-dropped').checked = filters.dropped;
+    paintFilterToggle();
+  }
+
+  // The phone's "Filters" button says how many of the folded filters are set (the search field is always in view).
+  function paintFilterToggle() {
+    var n = ['stage', 'priority', 'type'].filter(function (k) { return filters[k]; }).length + (filters.dropped ? 1 : 0);
+    $('f-toggle').textContent = n ? fmt('filtersToggleCount', { count: n }) : S.filtersToggle;
   }
 
   function changed() {
     saveFilters();
+    paintFilterToggle();
     render();
   }
 
@@ -1742,7 +2015,7 @@ window.BOARD_DATA = null;
     return stepsOf(t).filter(function (s) { return s.status === 'doing'; })[0];
   }
 
-  function metaBadges(t, box) {
+  function metaBadges(t, box, inDialog) {
     if (t.waiting) box.appendChild(badge('wait', S.waitingBadge, S.waitingTitle));
     box.appendChild(badge('', stageText(t), CONFIG.stageBadgeTitle));
     box.appendChild(priorityBadge(t));
@@ -1750,7 +2023,18 @@ window.BOARD_DATA = null;
     if (t.plan) box.appendChild(badge('', fmt('planBadge', { plan: t.plan }), S.planTitle));
     if (t.blockedBy && t.blockedBy.length) box.appendChild(badge('blocked', fmt('blockedBadge', { ids: t.blockedBy.join(', ') }), S.blockedTitle));
     if (t.questions && t.questions.length) box.appendChild(badge('ask', fmt('questionsBadge', { count: t.questions.length }), S.questionsTitle));
-    if (t.thread && t.thread.length) box.appendChild(badge('', fmt('threadBadge', { count: t.thread.length }), S.threadTitle));
+    if (t.thread && t.thread.length) {
+      var chip = badge('', fmt('threadBadge', { count: t.thread.length }), S.threadTitle);
+      // Phone, open card: the chip is the one tap that reaches the newest entry.
+      if (inDialog && PHONE.matches) {
+        chip = h('button', 'badge thread-chip', chip.textContent);
+        chip.type = 'button';
+        chip.title = S.threadTitle;
+        chip.setAttribute('data-phone', 'thread');
+        chip.addEventListener('click', jumpNewest);
+      }
+      box.appendChild(chip);
+    }
     var last = t.thread && t.thread.length ? t.thread[t.thread.length - 1] : null;
     var running = claude.running && claude.running.id === t.id;
     var waiting = claude.queue.filter(function (q) { return q.id === t.id; }).length;
@@ -1765,7 +2049,7 @@ window.BOARD_DATA = null;
     var a = h('a', 'card p-' + t.priority + (flashIds[t.id] ? ' flash' : '') + (t.waiting ? ' wait' : ''));
     a.href = '#' + t.id;
     a.setAttribute('data-id', t.id);
-    if (WRITE) a.draggable = true;
+    if (WRITE && !PHONE.matches) a.draggable = true;
     a.appendChild(h('span', 'card-id', t.id));
     a.appendChild(h('h3', 'card-title', t.owner.title));
     a.appendChild(h('p', 'card-summary', t.owner.summary));
@@ -1857,6 +2141,80 @@ window.BOARD_DATA = null;
     return col;
   }
 
+  // Phone: the switcher above the columns (one button per column with its count) and the column the strip stands on.
+  function paintTabs() {
+    Array.prototype.forEach.call(tabsEl.children, function (b) {
+      if (b.getAttribute('data-phone-tab') === phoneActive) b.setAttribute('aria-current', 'true');
+      else b.removeAttribute('aria-current');
+    });
+    Array.prototype.forEach.call(boardEl.children, function (c) {
+      c.classList.toggle('is-on', c.getAttribute('data-status') === phoneActive);
+    });
+    var on = tabsEl.querySelector('[aria-current]');
+    if (on) tabsEl.scrollLeft = on.offsetLeft - (tabsEl.clientWidth - on.offsetWidth) / 2;
+  }
+
+  function showColumn(status) {
+    var col = boardEl.querySelector('.col[data-status="' + status + '"]');
+    phoneActive = status;
+    if (col) boardEl.scrollLeft += colShift(col);
+    paintTabs();
+  }
+
+  // How far the middle of a column is from the middle of the strip (0 when the strip stands on it).
+  function colShift(col) {
+    var c = col.getBoundingClientRect();
+    var b = boardEl.getBoundingClientRect();
+    return (c.left + c.right) / 2 - (b.left + b.right) / 2;
+  }
+
+  function drawTabs(cols, visible) {
+    tabsEl.hidden = !PHONE.matches;
+    tabsEl.textContent = '';
+    if (!PHONE.matches) return;
+    cols.forEach(function (c) {
+      var count = visible.filter(function (t) { return t.status === c[0]; }).length;
+      var b = h('button', 'col-tab');
+      b.type = 'button';
+      b.setAttribute('data-phone-tab', c[0]);
+      b.appendChild(h('span', 'col-tab-name', c[1]));
+      b.appendChild(document.createTextNode(' '));
+      b.appendChild(h('span', 'col-tab-count', String(count)));
+      b.addEventListener('click', function () {
+        showColumn(c[0]);
+        // The page may be scrolled far down the old column: bring the top of the board under the switcher.
+        var gap = boardEl.getBoundingClientRect().top - tabsEl.offsetHeight;
+        if (gap < 0) window.scrollBy(0, gap);
+      });
+      tabsEl.appendChild(b);
+    });
+    var known = cols.some(function (c) { return c[0] === phoneActive; });
+    if (!known) {
+      // First draw: the owner's column when it holds cards, else the first column that does.
+      var owned = visible.some(function (t) { return t.status === 'owner'; });
+      var firstFull = cols.filter(function (c) { return visible.some(function (t) { return t.status === c[0]; }); })[0];
+      phoneActive = owned ? 'owner' : (firstFull || cols[0])[0];
+    }
+    showColumn(phoneActive);
+  }
+
+  // The swipe moves the strip: the switcher follows.
+  var tabFrame = 0;
+  boardEl.addEventListener('scroll', function () {
+    if (!PHONE.matches || tabFrame) return;
+    tabFrame = requestAnimationFrame(function () {
+      tabFrame = 0;
+      var col = null;
+      Array.prototype.forEach.call(boardEl.children, function (c) {
+        if (!col || Math.abs(colShift(c)) < Math.abs(colShift(col))) col = c;
+      });
+      if (col && col.getAttribute('data-status') !== phoneActive) {
+        phoneActive = col.getAttribute('data-status');
+        paintTabs();
+      }
+    });
+  });
+
   function render() {
     if (!data) return;
     var scrollLeft = boardEl.scrollLeft;
@@ -1880,6 +2238,7 @@ window.BOARD_DATA = null;
     boardEl.appendChild(frag);
 
     boardEl.scrollLeft = scrollLeft;
+    drawTabs(cols, visible);
     Array.prototype.forEach.call(boardEl.querySelectorAll('.col'), function (c) {
       var st = c.getAttribute('data-status');
       if (scrolls[st]) c.querySelector('.col-scroll').scrollTop = scrolls[st];
@@ -1891,8 +2250,8 @@ window.BOARD_DATA = null;
 
   /* ---------- detail ---------- */
 
-  function section(title, content) {
-    var s = h('section');
+  function section(title, content, cls) {
+    var s = h('section', cls);
     s.appendChild(h('h3', null, title));
     s.appendChild(content);
     return s;
@@ -1998,6 +2357,8 @@ window.BOARD_DATA = null;
         ul.appendChild(li);
       });
       s.appendChild(ul);
+    } else {
+      s.appendChild(h('p', 'att-empty hint', S.noAttachments));
     }
     if (WRITE) {
       var tools = h('div', 'att-tools');
@@ -2132,7 +2493,7 @@ window.BOARD_DATA = null;
     vImg.removeAttribute('src');
     vImg.removeAttribute('data-url');
     var back = null;
-    Array.prototype.forEach.call(dlgBody.querySelectorAll('.att-thumb'), function (el) {
+    Array.prototype.forEach.call(dlg.querySelectorAll('.att-thumb'), function (el) {
       if (el.getAttribute('data-key') === viewer.key) back = el;
     });
     if (back) back.focus({ preventScroll: true });
@@ -2142,7 +2503,10 @@ window.BOARD_DATA = null;
   function threadList(entries, t) {
     var ul = h('ul', 'thread');
     // Newest first; the key of a picture keeps the entry's place in the file.
-    entries.map(function (e, n) { return { e: e, n: n }; }).reverse().forEach(function (x) {
+    // On the phone the thread reads like a chat: oldest first, the newest entry last, next to the box that answers it.
+    var order = entries.map(function (e, n) { return { e: e, n: n }; });
+    if (!PHONE.matches) order.reverse();
+    order.forEach(function (x) {
       var e = x.e;
       var n = x.n;
       var li = h('li');
@@ -2173,12 +2537,10 @@ window.BOARD_DATA = null;
     title.id = 'dlg-title';
     frag.appendChild(title);
     frag.appendChild(h('p', 'pl-summary', t.owner.summary));
-    var atts = attachmentsSection(t);
-    if (atts) frag.appendChild(atts);
     // The talk with the owner is in the owner's language and is what he opens the card for: above the English ticket.
-    if (t.thread && t.thread.length) frag.appendChild(section(S.conversation, threadList(t.thread, t)));
+    if (t.thread && t.thread.length) frag.appendChild(section(S.conversation, threadList(t.thread, t), 'sec-thread'));
     if (t.questions && t.questions.length) frag.appendChild(section(S.questionsHeading, list(t.questions)));
-    if (stepsOf(t).length) frag.appendChild(section(fmt('stepsHeading', { count: stepsCount(t) }), stepsList(t)));
+    if (stepsOf(t).length) frag.appendChild(section(fmt('stepsHeading', { count: stepsCount(t) }), stepsList(t), 'sec-steps'));
 
     frag.appendChild(h('div', 'en-head', S.fullTicket));
     frag.appendChild(h('p', 'en-title', t.title));
@@ -2211,24 +2573,21 @@ window.BOARD_DATA = null;
     return frag;
   }
 
-  // The box above the actions: what has to happen with this card now.
+  // The line at the top of the left part: what has to happen with this card now. The questions of a card that waits
+  // for the owner are not repeated here: they stand above their answer fields.
   function renderNow(t) {
     var s = t.status;
     var head = '';
-    var owner = false;
-    var items = null;
     var text = '';
     var thread = t.thread || [];
+    var hasQuestions = !!(t.questions && t.questions.length);
     if (s === 'owner') {
-      owner = true;
-      head = S.nowOwner;
-      var asked = null;
-      thread.forEach(function (e) { if (e.from === 'claude') asked = e; });
-      var step = stepsOf(t).filter(function (x) { return x.status !== 'done'; })[0];
-      if (t.questions && t.questions.length) items = t.questions;
-      else if (asked) text = asked.text;
-      else if (step) text = step.text;
-      else text = S.nowDecide;
+      if (!hasQuestions) {
+        var asked = null;
+        thread.forEach(function (e) { if (e.from === 'claude') asked = e; });
+        var step = stepsOf(t).filter(function (x) { return x.status !== 'done'; })[0];
+        text = asked ? asked.text : step ? step.text : S.nowDecide;
+      }
     } else if (s === 'in-progress' || s === 'review') {
       head = s === 'review' ? S.nowReview : S.nowWorking;
       var all = stepsOf(t);
@@ -2243,20 +2602,22 @@ window.BOARD_DATA = null;
       text = S.nowIdeaText;
     }
     var box = h('div');
-    if (head) {
-      box.appendChild(h('h2', null, head));
-      if (items) box.appendChild(list(items));
-      else if (text) box.appendChild(h('p', null, text));
+    if (head || text) {
+      var p = h('p');
+      if (head) p.appendChild(h('b', null, head + (text ? ' - ' : '')));
+      if (text) p.appendChild(document.createTextNode(text));
+      box.appendChild(p);
       var last = thread.length ? thread[thread.length - 1] : null;
       if (last && last.from === 'owner') box.appendChild(h('p', 'now-wait', S.nowWait));
     }
-    var sig = (owner ? 'owner|' : 'info|') + box.innerHTML;
-    if (sig === nowSig) return;
-    nowSig = sig;
-    nowEl.textContent = '';
-    nowEl.hidden = !head;
-    nowEl.className = 'dlg-now' + (owner ? ' owner' : '');
-    while (box.firstChild) nowEl.appendChild(box.firstChild);
+    var sig = box.innerHTML;
+    if (sig !== nowSig) {
+      nowSig = sig;
+      nowEl.textContent = '';
+      nowEl.hidden = !box.firstChild;
+      while (box.firstChild) nowEl.appendChild(box.firstChild);
+    }
+    paintLeft();
   }
 
   function renderDetail(t, reset) {
@@ -2265,28 +2626,111 @@ window.BOARD_DATA = null;
     renderClaudeLine(t);
     var scratch = h('div');
     scratch.appendChild(detailContent(t));
+    // The attachments have a part of their own, beside the answers and the actions.
+    var attBox = h('div');
+    var attNode = attachmentsSection(t);
+    if (attNode) attBox.appendChild(attNode);
     var head = h('span', 'badges');
     head.appendChild(badge('', STATUS_LABEL[t.status] || t.status, S.stateTitle));
-    metaBadges(t, head);
+    metaBadges(t, head, true);
     var headBox = $('dlg-badges');
     // Compared with what was built last time, not with the live page: a broken picture changes the live page.
-    if (reset || head.textContent !== headBox.textContent || scratch.innerHTML !== detailSig) {
-      var top = dlgBody.scrollTop;
-      detailSig = scratch.innerHTML;
+    if (reset || head.textContent !== headBox.textContent || attBox.innerHTML + scratch.innerHTML !== detailSig) {
+      var scroller = PHONE.matches ? partsEl : dlgBody;
+      var top = scroller.scrollTop;
+      detailSig = attBox.innerHTML + scratch.innerHTML;
       $('dlg-id').textContent = t.id;
       headBox.textContent = '';
       while (head.firstChild) headBox.appendChild(head.firstChild);
       dlgBody.textContent = '';
       while (scratch.firstChild) dlgBody.appendChild(scratch.firstChild);
+      attsEl.textContent = '';
+      attsEl.hidden = !attBox.firstChild;
+      while (attBox.firstChild) attsEl.appendChild(attBox.firstChild);
       loadImages(dlgBody);
-      dlgBody.scrollTop = reset ? 0 : top;
+      loadImages(attsEl);
+      scroller.scrollTop = reset ? 0 : top;
       if (focusAtt) {
         focusAtt = false;
-        var next = dlgBody.querySelector('.att-thumb') || dlgBody.querySelector('.att-add');
+        var next = attsEl.querySelector('.att-thumb') || attsEl.querySelector('.att-add');
         if (next) next.focus({ preventScroll: true });
       }
     }
+    queueNewest();
   }
+
+  // The sheet "More" lies over the card (inside its dialog); the card behind it is inert while the sheet is open.
+  var moreFrom = null;
+  // What the bar's message said while the sheet is open (a refused tap on "higher" or "lower" is told there, under
+  // the sheet, where the owner cannot see it) and the line in the sheet that shows it.
+  var moreNote = '';
+  var moreMsg = null;
+  function mirrorMsg() {
+    if (moreDlg.hidden) return;
+    moreNote = actMsg.textContent;
+    if (!moreMsg) return;
+    moreMsg.textContent = moreNote;
+    if (moreNote) moreMsg.scrollIntoView({ block: 'nearest' });
+  }
+
+  function openMore() {
+    moreFrom = document.activeElement;
+    moreNote = '';
+    if (moreMsg) moreMsg.textContent = '';
+    moreDlg.hidden = false;
+    dlg.querySelector('.dlg-head').inert = true;
+    partsEl.inert = true;
+    $('more-close').focus();
+  }
+
+  function closeMore() {
+    if (moreDlg.hidden) return;
+    moreDlg.hidden = true;
+    dlg.querySelector('.dlg-head').inert = false;
+    partsEl.inert = false;
+    if (moreFrom && moreFrom.isConnected) moreFrom.focus({ preventScroll: true });
+    moreFrom = null;
+  }
+
+  // Phone: the newest entry of the thread is the last one; the bar covers the bottom of the scroll area.
+  function newestEntry() {
+    var items = dlgBody.querySelectorAll('.thread > li');
+    return items.length ? items[PHONE.matches ? items.length - 1 : 0] : null;
+  }
+
+  function barHeight() { return actEl.hidden ? 0 : actEl.offsetHeight; }
+
+  function jumpNewest() {
+    var last = newestEntry();
+    if (!last) return;
+    var r = last.getBoundingClientRect();
+    var p = partsEl.getBoundingClientRect();
+    var room = p.height - barHeight();
+    // An entry taller than the room is shown from its top.
+    partsEl.scrollTop += r.height > room - 16 ? r.top - p.top - 8 : r.bottom - (p.bottom - barHeight()) + 8;
+  }
+
+  // The floating "newest" control shows while the newest entry is out of the visible part of the scroll area.
+  function paintNewest() {
+    var btn = $('ph-newest');
+    var last = PHONE.matches && dlg.open ? newestEntry() : null;
+    if (!last) {
+      btn.hidden = true;
+      return;
+    }
+    var r = last.getBoundingClientRect();
+    var p = partsEl.getBoundingClientRect();
+    btn.hidden = r.top < p.bottom - barHeight() && r.bottom > p.top;
+  }
+
+  var newestFrame = 0;
+  function queueNewest() {
+    if (newestFrame) return;
+    newestFrame = requestAnimationFrame(function () { newestFrame = 0; paintNewest(); });
+  }
+  partsEl.addEventListener('scroll', queueNewest, { passive: true });
+  window.addEventListener('resize', queueNewest);
+  $('ph-newest').addEventListener('click', jumpNewest);
 
   function openFromHash() {
     var id = decodeURIComponent(location.hash.slice(1));
@@ -2307,6 +2751,7 @@ window.BOARD_DATA = null;
       drawActChips();
     }
     if (!dlg.open) dlg.showModal();
+    queueNewest();
   }
 
   function clearHash() {
@@ -2325,6 +2770,7 @@ window.BOARD_DATA = null;
   });
   $('dlg-close').addEventListener('click', function () { dlg.close(); });
   dlg.addEventListener('close', function () {
+    closeMore();
     act.gen++;
     act.editing = null;
     act.note = '';
@@ -2717,16 +3163,31 @@ window.BOARD_DATA = null;
   function buildActions(t) {
     actRow.textContent = '';
     actEl.hidden = false;
+    // Computer: three parts side by side, the answers and the comment on the left, the actions in a column on the
+    // right. Phone: the bar holds the comment box, the main button, the move to the next column and "More"; the answers
+    // go under the questions in the scroll, every other action into the "More" sheet. The same elements and handlers,
+    // only placed elsewhere.
+    var ph = PHONE.matches;
+    actRow.classList.toggle('act-col', !ph);
+    var answersEl = $('dlg-answers');
+    var sheet = $('more-body');
+    answersEl.textContent = '';
+    sheet.textContent = '';
+    moreMsg = null;
     var moves = MOVES[t.status] || {};
     if (t.status === 'in-progress' || t.status === 'review') {
-      actRow.appendChild(h('p', 'act-line', S.agentWorking));
-      actRow.appendChild(h('p', 'act-line', S.agentWillSee));
+      answersEl.appendChild(h('p', 'act-line', S.agentWorking));
+      answersEl.appendChild(h('p', 'act-line', S.agentWillSee));
     }
     var owner = t.status === 'owner';
     var note = h('textarea');
-    note.rows = owner ? 4 : 2;
+    note.rows = ph ? 1 : owner ? 4 : 2;
+    if (ph) {
+      note.setAttribute('aria-label', owner ? S.ownerNote : S.agentNote);
+      note.placeholder = owner ? S.ownerNote : S.agentNote;
+    }
     note.value = act.note;
-    note.addEventListener('input', function () { act.note = note.value; });
+    note.addEventListener('input', function () { act.note = note.value; if (ph) growNote(note); });
     noteEl = note;
     actChips = h('div', 'chips');
 
@@ -2759,6 +3220,7 @@ window.BOARD_DATA = null;
         if (act.answers[q] === sent.answers[q]) delete act.answers[q];
       });
       if (noteEl) noteEl.value = act.note;
+      if (noteEl && ph) growNote(noteEl);
       actAreas.forEach(function (a) { a.el.value = act.answers[a.q] || ''; });
       return true;
     }
@@ -2777,12 +3239,15 @@ window.BOARD_DATA = null;
       });
     }
 
-    Object.keys(moves).forEach(function (target, i) {
-      var b = h('button', 'act-btn' + (i === 0 ? ' primary' : ''), moves[target]);
+    // The first move is the main one; the phone shows only that one in its bar (the sheet "More" has them all).
+    var mainMove = null;
+    Object.keys(moves).filter(function (target, i) { return !ph || i === 0; }).forEach(function (target, i) {
+      var b = h('button', 'act-btn' + (i === 0 && !ph ? ' primary' : ''), moves[target]);
       b.type = 'button';
       b.addEventListener('click', function () { moveTo(target); });
       buttons.push(b);
-      box.appendChild(b);
+      if (i === 0) mainMove = b;
+      else box.appendChild(b);
     });
     var say = h('button', 'act-btn', questions.length ? S.saveAnswer : S.addComment);
     say.type = 'button';
@@ -2802,12 +3267,13 @@ window.BOARD_DATA = null;
       });
     });
     buttons.push(say);
-    box.appendChild(say);
     // A card that a session works on is not answered by a board turn.
+    var ask = null;
+    var model = null;
     if (t.status !== 'in-progress' && t.status !== 'review') {
-      var ask = h('button', 'act-btn', S.sendClaude);
+      ask = h('button', 'act-btn', S.sendClaude);
       ask.type = 'button';
-      var model = h('select');
+      model = h('select');
       CLAUDE_MODELS.forEach(function (m) { model.appendChild(new Option(m[1], m[0])); });
       model.value = claudeModel;
       model.addEventListener('change', function () { claudeModel = model.value; });
@@ -2825,11 +3291,10 @@ window.BOARD_DATA = null;
         });
       });
       buttons.push(ask, model);
-      box.appendChild(ask);
-      box.appendChild(field('narrow', S.modelLabel, model));
     }
+    var edit = null;
     if (EDITABLE.indexOf(t.status) !== -1) {
-      var edit = h('button', 'act-btn', S.edit);
+      edit = h('button', 'act-btn', S.edit);
       edit.type = 'button';
       edit.addEventListener('click', function () {
         var cur = byId[t.id] || t;
@@ -2839,12 +3304,12 @@ window.BOARD_DATA = null;
         buildEdit();
       });
       buttons.push(edit);
-      box.appendChild(edit);
     }
-    actRow.appendChild(box);
 
     // Every other target the owner may move the card to; the targets with a button above appear only there.
     var others = TARGETS.filter(function (s) { return s !== t.status && !moves[s]; });
+    var group = null;
+    var pickGo = null;
     if (others.length) {
       var pick = h('select');
       pick.appendChild(new Option(S.pickColumn, ''));
@@ -2859,17 +3324,23 @@ window.BOARD_DATA = null;
         moveTo(pick.value);
       });
       buttons.push(pick, go);
-      var group = h('div', 'act-move');
-      group.appendChild(field('narrow', S.moveToLabel, pick));
+      group = h('div', 'act-move');
+      if (ph) {
+        pick.setAttribute('aria-label', S.moveToLabel);
+        group.appendChild(pick);
+      } else {
+        group.appendChild(field('narrow', S.moveToLabel, pick));
+      }
       group.appendChild(go);
-      actRow.appendChild(group);
+      pickGo = group;
     }
     var orderUp = null;
     var orderDown = null;
+    var orderBox = null;
     if (orderable(t.status)) {
       var column = columnTickets(t.status).map(function (o) { return o.id; });
       var at = column.indexOf(t.id);
-      var orderBox = h('div', 'act-order');
+      orderBox = h('div', 'act-order');
       orderBox.setAttribute('role', 'group');
       orderBox.setAttribute('aria-label', S.orderGroup);
       orderBox.appendChild(h('span', 'act-order-label', fmt('orderLabel', { n: at + 1, total: column.length })));
@@ -2898,20 +3369,93 @@ window.BOARD_DATA = null;
       orderDown.addEventListener('click', function () { shift(1, 'down'); });
       orderBox.appendChild(orderUp);
       orderBox.appendChild(orderDown);
-      actRow.appendChild(orderBox);
+    }
+    if (!ph) {
+      // Top to bottom: the move to another column, saving the answer, the main move, then the rest, smaller.
+      if (group) actRow.appendChild(group);
+      actRow.appendChild(say);
+      if (mainMove) actRow.appendChild(mainMove);
+      if (ask) box.appendChild(ask);
+      if (model) box.appendChild(field('narrow', S.modelLabel, model));
+      if (edit) box.appendChild(edit);
+      box.classList.add('small');
+      if (box.childNodes.length) actRow.appendChild(box);
+      if (orderBox) actRow.appendChild(orderBox);
     }
     questions.forEach(function (q) {
       var area = h('textarea');
-      area.rows = 3;
+      area.rows = ph ? 2 : 3;
       area.placeholder = S.yourAnswer;
       area.value = act.answers[q] || '';
       area.addEventListener('input', function () { act.answers[q] = area.value; });
       actAreas.push({ q: q, el: area });
-      actRow.appendChild(field('wide', q, area));
+      answersEl.appendChild(field('wide', q, area));
     });
-    actRow.appendChild(field(owner ? 'big wide' : 'wide', owner ? S.ownerNote : S.agentNote, note));
-    actRow.appendChild(actChips);
+    if (!ph) {
+      answersEl.appendChild(field(owner ? 'big wide' : 'wide', owner ? S.ownerNote : S.agentNote, note));
+      answersEl.appendChild(actChips);
+    } else {
+      buildPhoneBar();
+    }
+    answersEl.hidden = !answersEl.childNodes.length;
+    paintLeft();
     drawActChips();
+    if (ph && act.note) growNote(note);
+
+    // The phone's bar and sheet (see the top of this function).
+    function buildPhoneBar() {
+      var send = questions.length || !ask ? say : ask;
+      send.setAttribute('data-phone', 'send');
+      send.classList.add('primary');
+      var more = h('button', 'act-btn', S.moreButton);
+      more.type = 'button';
+      more.setAttribute('data-phone', 'more');
+      more.setAttribute('aria-haspopup', 'dialog');
+      more.addEventListener('click', openMore);
+      var compose = h('div', 'ph-compose');
+      compose.appendChild(actChips);
+      compose.appendChild(note);
+      compose.appendChild(send);
+      compose.appendChild(more);
+      // Beside the main move of the card, the same select and button as on the computer (they drop out on a low screen).
+      if (mainMove) {
+        mainMove.setAttribute('data-phone', 'bar-move');
+        mainMove.classList.add('ph-extra', 'ph-go');
+        compose.appendChild(mainMove);
+      }
+      if (pickGo) {
+        pickGo.classList.add('ph-extra');
+        pickGo.setAttribute('data-phone', 'bar-pick');
+        compose.appendChild(pickGo);
+      }
+      actRow.appendChild(compose);
+      // The sheet closes before the action runs, so that focus goes where the action puts it.
+      function closing(b) { b.addEventListener('click', closeMore, true); return b; }
+      var alt = send === say ? ask : say;
+      if (alt) sheet.appendChild(closing(alt));
+      if (model) sheet.appendChild(field('wide', S.modelLabel, model));
+      if (edit) sheet.appendChild(closing(edit));
+      var group = h('div', 'more-group');
+      group.setAttribute('role', 'group');
+      group.setAttribute('aria-label', S.moveToLabel);
+      group.appendChild(h('p', 'more-label', S.moveToLabel));
+      TARGETS.filter(function (s) { return s !== t.status; }).forEach(function (s) {
+        var b = h('button', 'act-btn' + (s === Object.keys(moves)[0] ? ' primary' : ''), moves[s] || STATUS_LABEL[s]);
+        b.type = 'button';
+        b.setAttribute('data-phone', 'move');
+        b.setAttribute('data-status', s);
+        b.addEventListener('click', function () { moveTo(s); });
+        closing(b);
+        buttons.push(b);
+        group.appendChild(b);
+      });
+      sheet.appendChild(group);
+      if (orderBox) sheet.appendChild(orderBox);
+      moreMsg = h('p', 'more-msg', moreDlg.hidden ? '' : moreNote);
+      moreMsg.setAttribute('data-phone', 'more-msg');
+      moreMsg.setAttribute('role', 'status');
+      sheet.appendChild(moreMsg);
+    }
     if (act.orderFocus && orderUp) {
       var wanted = act.orderFocus === 'up' ? [orderUp, orderDown] : [orderDown, orderUp];
       var keep = wanted[0].disabled ? wanted[1] : wanted[0];
@@ -2942,6 +3486,7 @@ window.BOARD_DATA = null;
     var cancel = h('button', 'act-btn', S.cancel);
     cancel.type = 'button';
     var box = h('div', 'act-buttons');
+    box.setAttribute('data-phone', 'form-bar');
     box.appendChild(save);
     box.appendChild(cancel);
     form.appendChild(field('', S.titleLabel, title));
@@ -3341,7 +3886,18 @@ window.BOARD_DATA = null;
         }, function () { /* the board program is not reachable: the data poll shows that */ });
       });
     });
+    // Phone: the line is the switch and this button; the sentence (one line) and Stop open with it.
+    var more = h('button', 'ph-more');
+    more.type = 'button';
+    more.setAttribute('aria-label', S.workMore);
+    more.title = S.workMore;
+    more.setAttribute('data-phone', 'work-more');
+    more.setAttribute('aria-expanded', 'false');
+    more.addEventListener('click', function () {
+      more.setAttribute('aria-expanded', workLine.classList.toggle('open') ? 'true' : 'false');
+    });
     workLine.appendChild(workSw.label);
+    workLine.appendChild(more);
     workLine.appendChild(workText);
     workLine.appendChild(workStop);
   }
@@ -3393,7 +3949,7 @@ window.BOARD_DATA = null;
     var stop = false;
     if (work && work.enabled === true) {
       if (hasSwitch && workPending) { text = S.workSwitchWaits; show = true; }
-      else if (hasSwitch && !work.on) { text = S.workSwitchedOff; show = true; }
+      else if (hasSwitch && !work.on) { text = workOffText(work); show = true; }
       else if (view) { text = view.text; stop = !!view.stop; show = true; }
       else show = hasSwitch;
     }
@@ -3426,7 +3982,17 @@ window.BOARD_DATA = null;
   function buildBillingLine() {
     var facts = h('div', 'bl-facts');
     facts.setAttribute('role', 'status');
-    billUi = { weekly: h('p'), api: h('p'), via: h('p'), group: makeModeGroup('billing-mode') };
+    billUi = { weekly: h('p'), api: h('p'), via: h('p'), group: makeModeGroup('billing-mode'), head: h('span', 'ph-bill-text') };
+    // Phone: the weekly limit is the closed line; the button opens today's content.
+    var opener = h('button', 'ph-bill');
+    opener.type = 'button';
+    opener.setAttribute('data-phone', 'billing');
+    opener.setAttribute('aria-expanded', 'false');
+    opener.appendChild(billUi.head);
+    opener.addEventListener('click', function () {
+      opener.setAttribute('aria-expanded', billLine.classList.toggle('open') ? 'true' : 'false');
+    });
+    billLine.appendChild(opener);
     facts.appendChild(billUi.weekly);
     facts.appendChild(billUi.api);
     facts.appendChild(billUi.via);
@@ -3495,6 +4061,7 @@ window.BOARD_DATA = null;
     if (key === billKey) return;
     billKey = key;
     setFact(billUi.weekly, t.weekly, t.warn);
+    setFact(billUi.head, t.weekly, t.warn);
     setFact(billUi.api, t.api, false);
     setFact(billUi.via, t.via, false);
     if (!billSending) paintMode(billUi.group, b, billPending ? billPending.mode : null);
@@ -3701,8 +4268,53 @@ window.BOARD_DATA = null;
     rm.onQueued = reapply;
   }
 
+  // The comment box of the phone's bar grows with its text, up to four lines.
+  function growNote(el) {
+    var cs = getComputedStyle(el);
+    var max = (parseFloat(cs.lineHeight) || 24) * 4 + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + 2;
+    el.style.height = 'auto';
+    el.style.height = Math.min(el.scrollHeight + 2, max) + 'px';
+  }
+
+  function onPhoneChange() {
+    closeMore();
+    render();
+    if (data && dlg.open && openId && byId[openId]) {
+      detailSig = '';
+      act.key = '';
+      renderDetail(byId[openId], false);
+    }
+  }
+
+  // The sheet "More", the height of the cards follow the visual viewport (the keyboard and the address bar), the switch
+  // between the phone and the computer layout while the page is open.
+  function initPhone() {
+    $('more-close').addEventListener('click', closeMore);
+    new MutationObserver(mirrorMsg).observe(actMsg, { childList: true, characterData: true, subtree: true });
+    moreDlg.addEventListener('click', function (e) { if (e.target === moreDlg) closeMore(); });
+    // Escape closes the sheet first, the card only when no sheet is open.
+    dlg.addEventListener('cancel', function (e) { if (!moreDlg.hidden) { e.preventDefault(); closeMore(); } });
+    // The browser may close the card on Escape although `cancel` was prevented (no recent tap or key); the key itself is taken here.
+    dlg.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !moreDlg.hidden) { e.preventDefault(); closeMore(); }
+    });
+    var vv = window.visualViewport;
+    if (vv) {
+      var sync = function () {
+        var root = document.documentElement.style;
+        root.setProperty('--vvh', vv.height + 'px');
+        root.setProperty('--vvt', vv.offsetTop + 'px');
+      };
+      vv.addEventListener('resize', sync);
+      vv.addEventListener('scroll', sync);
+      sync();
+    }
+    PHONE.addEventListener('change', onPhoneChange);
+  }
+
   initFilters();
   initWrite();
+  initPhone();
   if (REMOTE) {
     initRemote();
     takeRemote(initial);
