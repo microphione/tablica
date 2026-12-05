@@ -462,6 +462,15 @@ dialog::backdrop { background: var(--backdrop); }
 .att-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 10px; }
 .thread-att { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
 .thread-att .att-thumb { width: 84px; height: 62px; }
+/* video and audio play in place: a whole row, the delete button beside the caption instead of over the controls */
+.att.media { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 8px; width: 100%; max-width: 100%; }
+.att.media .att-media { grid-column: 1 / -1; }
+.att.media .att-del { position: static; grid-column: 2; grid-row: 2; }
+.att.media .att-cap, .att.media .att-note { grid-column: 1; }
+.att-media { display: block; width: 100%; max-width: 100%; }
+video.att-media { max-height: 40vh; background: #000; border-radius: 6px; }
+.att-failed { margin: 0; padding: 8px 10px; font-size: 0.9rem; color: var(--muted); background: var(--tag-bg); border: 1px solid var(--border); border-radius: 6px; overflow-wrap: anywhere; }
+.thread-att .att-media { flex: 1 1 100%; }
 .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; flex: 0 0 100%; }
 .chips:empty { display: none; }
 .chips-label { font-size: 0.85rem; color: var(--muted); }
@@ -477,6 +486,7 @@ dialog::backdrop { background: var(--backdrop); }
   border-radius: 6px;
 }
 .chip img { width: 28px; height: 28px; flex: none; object-fit: cover; border-radius: 3px; }
+.chip.chip-media { padding-left: 8px; }
 .chip-name { min-width: 0; max-width: 14em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .chip-x {
   flex: none;
@@ -707,6 +717,7 @@ a.vw-btn { display: inline-flex; align-items: center; text-decoration: none; }
   .dlg-atts { order: 2; padding: 10px 14px; background: var(--surface); border-right: 0; }
   .dlg-atts .att-list { flex-wrap: nowrap; overflow-x: auto; margin: 0 -14px; padding: 0 14px 6px; scroll-snap-type: x proximity; scrollbar-width: thin; }
   .dlg-atts .att { flex: none; scroll-snap-align: start; }
+  .dlg-atts .att.media { width: min(80vw, 320px); }
   .dlg-atts .att-tools .hint { display: none; }
   .dlg-body { order: 3; flex: 1 0 auto; display: flex; flex-direction: column; padding: 14px 14px 20px; }
   .dlg-body > * { order: 5; }
@@ -840,7 +851,7 @@ a.vw-btn { display: inline-flex; align-items: center; text-decoration: none; }
     </div>
     <div class="att-tools">
       <button type="button" class="act-btn" id="n-file-btn" data-s="addImage"></button>
-      <input type="file" id="n-file" multiple accept="image/png,image/jpeg,image/gif,image/webp" hidden>
+      <input type="file" id="n-file" multiple hidden>
       <span class="hint" data-s="attachHint"></span>
     </div>
     <div class="chips" id="n-chips"></div>
@@ -870,7 +881,7 @@ a.vw-btn { display: inline-flex; align-items: center; text-decoration: none; }
 <script>
 window.BOARD_DATA = null;
 </script>
-<script>window.BOARD_REMOTE = {"repo":"microphione/tablice-dane","branch":"main","locale":"pl","strings":{"newButton":"+ Nowy pomysł","readOnlyHint":"Tylko podgląd. Żeby przesuwać karty, uruchom: node tools/board/serve.mjs","loading":"wczytywanie danych","dataFrom":"dane z {time}","noData":"brak danych","pollBroken":"Automatyczne odświeżanie nie działa w tej przeglądarce: odśwież stronę (F5), aby zobaczyć zmiany.","templateNote":"To jest szablon tablicy, bez danych. Tablica to plik {pageFile} w głównym folderze projektu.","templateBuild":"Uruchom w folderze projektu polecenie: {command}","searchPlaceholder":"Szukaj: numer, tytuł, opis, cel","searchLabel":"Szukaj","anyPriority":"Każdy priorytet","anyType":"Każdy rodzaj","clear":"Wyczyść","showDropped":"Pokaż odrzucone","close":"Zamknij","filtersToggle":"Filtry","filtersToggleCount":"Filtry ({count})","tabsLabel":"Kolumny","workMore":"Szczegóły","moreButton":"Więcej","moreSheetTitle":"Więcej działań","newestJump":"Najnowsze","cancel":"Anuluj","save":"Zapisz","titleLabel":"Tytuł","descriptionLabel":"Opis","typeLabel":"Rodzaj","priorityLabel":"Priorytet","you":"Ty","agent":"Agent","failedPrefix":"Nie udało się: {error}","failedSentence":"Nie udało się: {error}.","status":{"idea":"Pomysły","ready":"Gotowe do wzięcia","in-progress":"W toku","review":"Sprawdzanie","owner":"Czeka na Ciebie","done":"Zrobione","dropped":"Odrzucone"},"priority":{"high":"wysoki","medium":"średni","low":"niski"},"step":{"done":"zrobione","doing":"teraz","todo":"do zrobienia"},"countTitle":"Liczba zadań","emptyColumn":"Brak zadań","showAll":"Pokaż wszystkie ({count})","sortButton":"Sortuj po priorytecie","sortTitle":"Karty w tej kolumnie są ułożone ręcznie. Przywróć kolejność według priorytetu.","sortConfirm":"Wrócić do kolejności według priorytetu w kolumnie „{column}”? Ręczne ułożenie kart w tej kolumnie zostanie utracone.","stepsDoneTitle":"Zrobione kroki","cardNow":"Teraz: {text}","priorityTitle":"Priorytet: {label}","planBadge":"plan {plan}","planTitle":"Pozycja w planie","blockedBadge":"czeka na {ids}","blockedTitle":"Zadania, które muszą być skończone wcześniej","questionsBadge":"pytania: {count}","questionsTitle":"Otwarte pytania do Ciebie","threadBadge":"rozmowa: {count}","threadTitle":"Wpisy w rozmowie na tej karcie","claudeWriting":"Claude pisze","claudeWritingTitle":"Claude odpowiada teraz na wiadomość z tej karty","claudeWaiting":"czeka na Claude","claudeWaitingTitle":"Claude odpowie, gdy skończy poprzednie wiadomości","agentWaiting":"czeka na agenta","agentWaitingTitle":"Twój wpis jest najnowszy: agent jeszcze na niego nie odpowiedział","stateTitle":"Stan","attachmentsTitle":"Załączniki: {count}","conversation":"Rozmowa","questionPrefix":"Pytanie: ","questionsHeading":"Pytania","stepsHeading":"Kroki ({count})","fullTicket":"Pełne zgłoszenie (po angielsku)","goal":"Cel","context":"Kontekst","scope":"Zakres","outOfScope":"Poza zakresem","acceptance":"Kryteria odbioru","files":"Pliki","verification":"Weryfikacja","dependsOn":"Zależy od","dependents":"Od tego zależą","history":"Historia","ticketFile":"Plik zgłoszenia","noAttachments":"Brak załączników.","nowDecide":"Zdecyduj: przenieś kartę do Gotowe albo Zrobione, albo napisz komentarz.","nowReview":"Agent sprawdza wynik","nowWorking":"Teraz pracuje agent","nowReady":"Czeka na sesję","placeFirst":"Miejsce: pierwsza w kolejce","placeNth":"Miejsce: {n}. w kolejce","nowIdea":"Do decyzji","nowIdeaText":"Pomysł: przenieś do Gotowe, jeśli ma być zrobiony.","nowWait":"Czekasz na odpowiedź agenta na Twój komentarz.","agentWorking":"Nad tą kartą pracuje agent","agentWillSee":"Twój komentarz agent zobaczy przy najbliższym kroku pracy.","moveToReady":"Do gotowych","moveDrop":"Odrzuć","moveOwnerToReady":"Zrobione, oddaję do gotowych","moveBackToIdeas":"Cofnij do pomysłów","moveRestore":"Przywróć do pomysłów","saveAnswer":"Zapisz odpowiedź","addComment":"Dodaj komentarz","typeAnswer":"Wpisz odpowiedź albo uwagę","typeComment":"Wpisz komentarz","sendClaude":"Wyślij do Claude","typeClaude":"Wpisz wiadomość do Claude","modelLabel":"Model","models":{"sonnet":"Sonnet (tańszy)","opus":"Opus (mocniejszy)","fable":"Fable"},"edit":"Edytuj","pickColumn":"Wybierz kolumnę","moveButton":"Przenieś","moveToLabel":"Przenieś do…","pickFirst":"Wybierz, dokąd przenieść kartę","orderGroup":"Miejsce karty w kolumnie","orderLabel":"Miejsce w kolumnie: {n} z {total}","up":"Wyżej","down":"Niżej","upLabel":"Wyżej w kolumnie","downLabel":"Niżej w kolumnie","yourAnswer":"Twoja odpowiedź","ownerNote":"Twoja ocena lub poprawki","agentNote":"Komentarz dla agenta","claudeRunning":"Claude pisze… ({model})","stop":"Zatrzymaj","claudeQueued":"Claude odpowie na tę kartę po poprzednich wiadomościach (w kolejce: {place})","workRunning":"Sesja robocza trwa od {time}","workStopConfirm":"Zatrzymać trwającą sesję roboczą?","workStopFailed":"Nie udało się teraz zatrzymać sesji: tablica nie mogła potwierdzić, że to jej własna sesja. Spróbuj za minutę albo zatrzymaj ją w Claude Code.","workUntrusted":"Sesja robocza nie może jeszcze ruszyć: otwórz raz folder tego projektu w Claude Code i zaakceptuj pytanie o zaufanie.","workRetry":"Ostatnia próba uruchomienia sesji roboczej się nie udała ({why}). Zostanie ponowiona później.","workFailedHeld":"Ostatnie próby uruchomienia sesji roboczej się nie udały ({why}). Nic się nie uruchomi, dopóki nie przeniesiesz karty albo nie napiszesz na karcie.","workWhyLimit":"osiągnięto limit użycia","workWhyLogin":"Claude nie jest zalogowany","workWhyMissing":"nie znaleziono programu claude","workWhyFailed":"sesja zakończyła się błędem","workStalled":"Sesja robocza teraz nie rusza: ostatnia skończyła się bez przeniesienia żadnej karty. Nic się nie uruchomi, dopóki nie przeniesiesz karty albo nie napiszesz na karcie.","workStopped":"Sesja robocza teraz nie rusza: ostatnia została zatrzymana. Czeka na Ciebie: wyłączenie i ponowne włączenie pracy uruchomi ją od razu, tak samo jak przeniesiona karta albo Twoje słowo na karcie.","workRunningApi":"Sesja robocza trwa od {time} na kluczu API","workWrongCredential":"Sesja użyła niewłaściwego rozliczenia i została zatrzymana.","workLastKeyEmpty":"Ostatnia sesja przerwana: na kluczu API skończyły się środki.","workNow":"teraz","workNextTry":"Następna próba: {time}.","workRetryAt":"Ostatnia próba uruchomienia sesji roboczej się nie udała ({why}). Następna próba: {time}.","workFailedWait":"Ostatnie próby uruchomienia sesji roboczej się nie udały ({why}).","workStalledWait":"Sesja robocza teraz nie rusza: ostatnia skończyła się bez przeniesienia żadnej karty.","workSooner":"Wcześniej ruszy po przeniesieniu karty albo Twoim słowie na karcie, a wyłączenie i ponowne włączenie pracy uruchomi ją od razu.","workLeftOpen":"Ostatnia sesja robocza skończyła się i zostawiła te karty w toku lub w sprawdzaniu: {cards}.","workLeftAgents":"Ostatnia sesja robocza zostawiła otwarte te karty: {cards}. Jej agenci w tle zostali zatrzymani po przekroczeniu limitu czekania.","workLeftSilent":"Ostatnia sesja robocza zostawiła otwarte te karty: {cards}. Przez {minutes} min niczego nie zapisała, więc tablica ją zatrzymała.","workLeftCut":"Ostatnia sesja robocza zostawiła otwarte te karty: {cards}. Została przerwana z zewnątrz.","workAdopted":"Przejęła te karty, bo nikt się nimi nie zajmował: {cards}.","workStaleOff":"Te karty są w toku lub w sprawdzaniu, a nikt się nimi nie zajmuje: {cards}.","workReturned":"Te karty wróciły do gotowych niedokończone: {cards}.","workWhySilent":"przez {minutes} min niczego nie zapisała, więc tablica ją zatrzymała","workWhySilentNoMinutes":"niczego nie zapisała, więc tablica ją zatrzymała","waitKeyMissing":"Sesje tablicy nie ruszają: nie można odczytać pliku z kluczem API na tamtym komputerze.","waitKeyEmpty":"Sesje tablicy nie ruszają: na kluczu API skończyły się środki.","waitCreditLow":"Sesje tablicy nie ruszają: kredyt API jest poniżej rezerwy.","billWeekly":"Limit tygodniowy: zużyte {percent} %, odnowi się {reset}","billWeeklyNoReset":"Limit tygodniowy: zużyte {percent} %","billWeeklyNone":"Limit tygodniowy: jeszcze nie odczytany","billUnreadable":"nie udało się odczytać","billRead":"odczyt z {time}","billWarn":"Uwaga","billDays":["nd.","pon.","wt.","śr.","czw.","pt.","sob."],"billApi":"API: zostało około {left} $ z {credit} $","billUnknown":"Nieliczone przerwane sesje: {n}","billApiEmpty":"API: na kluczu skończyły się środki","billApiNoKey":"API: brak klucza na tym komputerze","billViaSub":"Sesje tablicy idą na abonament","billViaApi":"Sesje tablicy idą na klucz API","billMode":"Rozliczanie","billModeSub":"Abonament","billModeAuto":"Samoczynnie od {threshold} %","billModeApi":"Klucz API","billApiConfirm":"Sesje tablicy będą płatne z kredytu API, dopóki tego nie zmienisz.","workSwitchLabel":"Agenci pracują nad tym projektem","workSwitchOn":"Włączone","workSwitchOff":"Wyłączone","workSwitchedOff":"Wyłączone: tablica nie uruchamia sesji.","workSwitchWaits":"czeka na komputer","workSwitchConfirm":"To zatrzyma trwającą sesję.","aliveOk":"Komputer połączony","aliveStale":"Brak kontaktu od {time} (serwer tablicy nie działa albo komputer jest offline)","aliveNone":"Brak znaku życia (program tablicy na tamtym komputerze jest starszy)","ovNotAllowed":"Sesje robocze nie są dozwolone na tamtym komputerze","ovIdle":"Włączone, żadna sesja nie trwa","ovLastKnown":"Ostatnio znany stan: {state}","ovCounts":"Gotowe: {ready} · Czekają na Ciebie: {waiting}","ovOpen":"Otwórz tablicę","newTitle":"Nowy pomysł","newSubmit":"Dodaj pomysł","needTitleSummary":"wpisz tytuł i opis","cardAddedNote":"Karta {id} została dodana, ale {error}. Obrazy, które się nie wysłały, czekają pod polem wiadomości: wyślij je przyciskiem „Dodaj komentarz”.","hasQuestions":"Ta karta ma pytania. Odpowiedz pod nimi i oddaj kartę przyciskiem.","agentColumns":"W toku i Sprawdzanie ustawia agent, gdy naprawdę pracuje nad kartą.","attachmentsHeading":"Załączniki","addImage":"Dodaj obraz","attachHint":"albo wklej obraz (Ctrl+V), albo przeciągnij plik na to okno","dropHere":"Upuść obraz tutaj, aby go dodać","enlargeImage":"Powiększ obraz {file}","imageMissing":"Brak obrazu","deleteImageLabel":"Usuń obraz {file}","deleteImageTitle":"Usuń obraz","deleteImageConfirm":"Usunąć obraz „{file}”? Zniknie też z wpisów w rozmowie.","chipRemoveTitle":"Usuń ten obraz z wiadomości","actChipsLabel":"Do wysłania razem z wiadomością:","newChipsLabel":"Do dodania razem z kartą:","sentSuffix":" (wysłany)","imageWord":"obraz","fileWord":"plik","notImage":"„{name}” to nie obraz (wolno: PNG, JPEG, GIF, WEBP)","tooBig":"„{name}” jest za duży (najwyżej {max} MB)","skipped":"Pominięto: {list}.","waitUpload":"Poczekaj, poprzednie wysyłanie jeszcze trwa.","sending":"Wysyłam {n} z {total}…","uploadItem":"„{label}” ({why})","uploadOne":"obraz „{label}” nie został wysłany ({why})","uploadMany":"nie wysłano {failed} z {total} obrazów: {list}","readFailed":"nie udało się odczytać pliku","refuseType":"to nie jest obraz PNG, JPEG, GIF ani WEBP","refuseSize":"obraz jest większy niż {max} MB","refuseEmpty":"obraz jest pusty","refuseNote":"opis obrazu może mieć najwyżej {max} znaków","refuseBody":"obraz jest za duży do wysłania","viewerLabel":"Podgląd obrazu","viewerFail":"Nie udało się wczytać obrazu.","previous":"Poprzedni","next":"Następny","zoomFull":"Rozmiar 100%","zoomFit":"Dopasuj do okna","zoomedLabel":"Obraz w naturalnym rozmiarze, przewijany strzałkami","openNewTab":"Otwórz w nowej karcie","imageOf":"{n} z {total}","badAnswer":"nieprawidłowa odpowiedź programu","noConnection":"brak połączenia z programem tablicy","cannotClose":"Tej karty nie da się jeszcze zamknąć jako zrobionej: agent nie rozpisał jej celu ani kryteriów odbioru. Możesz ją oddać do gotowych albo odrzucić.","columnChanged":"Kolumna zmieniła się w międzyczasie. Odświeżyłem tablicę, ułóż karty jeszcze raz.","orderFailed":"Nie udało się zmienić kolejności: {error}","remoteTitle":"Zdalna tablica","remoteTokenPrompt":"Wklej token dostępu do GitHuba. Utwórz token typu „fine-grained”: tylko repozytorium {repo}, uprawnienie Contents: Read and write.","remoteTokenLabel":"Token GitHub","remoteLogin":"Zaloguj","remotePasteToken":"Wklej token.","remoteNoAccess":"Ten token nie ma dostępu do {repo} (GitHub odpowiedział {status}).","remoteCannotConnect":"Nie udało się połączyć z GitHubem. Sprawdź internet i spróbuj jeszcze raz.","remoteTokenExpired":"Token już nie działa (GitHub odpowiedział 401). Wklej nowy token.","remoteNoConnection":"Brak połączenia z GitHubem.","remoteNoConnectionShort":"brak połączenia z GitHubem","remoteRetry":"Spróbuj ponownie","remoteProjects":"Projekty","remoteLogout":"Wyloguj","remoteNoContents":"GitHub nie pokazał zawartości {repo} (HTTP {status}).","remotePickBoard":"Wybierz tablicę:","remoteNoData":"W folderze „{folder}” nie ma jeszcze danych tablicy (data.json). Komputer z tablicą wysyła je przy pierwszej synchronizacji.","remoteDataFailed":"GitHub nie oddał danych tablicy (HTTP {status}).","remoteBadShape":"Plik data.json w folderze „{folder}” ma nieznany kształt.","remoteNoBoards":"W repozytorium {repo} nie ma jeszcze żadnej tablicy.","remoteWriteRefused":"GitHub nie pozwolił zapisać w kolejce (HTTP {status}): token musi mieć uprawnienie Contents: Read and write do {repo}","remoteWriteFailed":"nie udało się zapisać w kolejce na GitHubie (HTTP {status})","waitingBadge":"czeka w kolejce","waitingTitle":"Ta zmiana czeka w kolejce na komputer z tablicą","opLabels":{"move":"przeniesienie","say":"komentarz","claude":"wiadomość do Claude","claude-stop":"zatrzymanie Claude","work-stop":"zatrzymanie sesji roboczej","work-switch":"przełącznik pracy","billing-mode":"zmiana rozliczania","edit":"edycja","new":"nowa karta","order":"kolejność","attach":"obraz","detach":"usunięcie obrazu"},"ageUnderMinute":"mniej niż minuty","ageMinutes":"{min} min","ageHours":"{hours} godz. {min} min","ageDays":"{days} dn.","waitHead":"W kolejce czeka zmian: {count}. Najstarsza od {age}. ","waitSoon":"Komputer z tablicą wprowadza zmiany co 20 sekund.","waitOff":"Komputer z tablicą chyba jest wyłączony: zmiany trafią na tablicę, gdy się włączy.","unknownError":"nieznany błąd","remoteNotApplied":"Komputer z tablicą nie wykonał zmiany. {errors}","remoteStampOffline":"{stamp} (brak połączenia z GitHubem)","remoteTag":"Zdalna tablica · {folder}","remoteStamp":"stan z {time}"}};</script>
+<script>window.BOARD_REMOTE = {"repo":"microphione/tablice-dane","branch":"main","locale":"pl","strings":{"newButton":"+ Nowy pomysł","readOnlyHint":"Tylko podgląd. Żeby przesuwać karty, uruchom: node tools/board/serve.mjs","loading":"wczytywanie danych","dataFrom":"dane z {time}","noData":"brak danych","pollBroken":"Automatyczne odświeżanie nie działa w tej przeglądarce: odśwież stronę (F5), aby zobaczyć zmiany.","templateNote":"To jest szablon tablicy, bez danych. Tablica to plik {pageFile} w głównym folderze projektu.","templateBuild":"Uruchom w folderze projektu polecenie: {command}","searchPlaceholder":"Szukaj: numer, tytuł, opis, cel","searchLabel":"Szukaj","anyPriority":"Każdy priorytet","anyType":"Każdy rodzaj","clear":"Wyczyść","showDropped":"Pokaż odrzucone","close":"Zamknij","filtersToggle":"Filtry","filtersToggleCount":"Filtry ({count})","tabsLabel":"Kolumny","workMore":"Szczegóły","moreButton":"Więcej","moreSheetTitle":"Więcej działań","newestJump":"Najnowsze","cancel":"Anuluj","save":"Zapisz","titleLabel":"Tytuł","descriptionLabel":"Opis","typeLabel":"Rodzaj","priorityLabel":"Priorytet","you":"Ty","agent":"Agent","failedPrefix":"Nie udało się: {error}","failedSentence":"Nie udało się: {error}.","status":{"idea":"Pomysły","ready":"Gotowe do wzięcia","in-progress":"W toku","review":"Sprawdzanie","owner":"Czeka na Ciebie","done":"Zrobione","dropped":"Odrzucone"},"priority":{"high":"wysoki","medium":"średni","low":"niski"},"step":{"done":"zrobione","doing":"teraz","todo":"do zrobienia"},"countTitle":"Liczba zadań","emptyColumn":"Brak zadań","showAll":"Pokaż wszystkie ({count})","sortButton":"Sortuj po priorytecie","sortTitle":"Karty w tej kolumnie są ułożone ręcznie. Przywróć kolejność według priorytetu.","sortConfirm":"Wrócić do kolejności według priorytetu w kolumnie „{column}”? Ręczne ułożenie kart w tej kolumnie zostanie utracone.","stepsDoneTitle":"Zrobione kroki","cardNow":"Teraz: {text}","priorityTitle":"Priorytet: {label}","planBadge":"plan {plan}","planTitle":"Pozycja w planie","blockedBadge":"czeka na {ids}","blockedTitle":"Zadania, które muszą być skończone wcześniej","questionsBadge":"pytania: {count}","questionsTitle":"Otwarte pytania do Ciebie","threadBadge":"rozmowa: {count}","threadTitle":"Wpisy w rozmowie na tej karcie","claudeWriting":"Claude pisze","claudeWritingTitle":"Claude odpowiada teraz na wiadomość z tej karty","claudeWaiting":"czeka na Claude","claudeWaitingTitle":"Claude odpowie, gdy skończy poprzednie wiadomości","agentWaiting":"czeka na agenta","agentWaitingTitle":"Twój wpis jest najnowszy: agent jeszcze na niego nie odpowiedział","stateTitle":"Stan","attachmentsTitle":"Załączniki: {count}","conversation":"Rozmowa","questionPrefix":"Pytanie: ","questionsHeading":"Pytania","stepsHeading":"Kroki ({count})","fullTicket":"Pełne zgłoszenie (po angielsku)","goal":"Cel","context":"Kontekst","scope":"Zakres","outOfScope":"Poza zakresem","acceptance":"Kryteria odbioru","files":"Pliki","verification":"Weryfikacja","dependsOn":"Zależy od","dependents":"Od tego zależą","history":"Historia","ticketFile":"Plik zgłoszenia","noAttachments":"Brak załączników.","nowDecide":"Zdecyduj: przenieś kartę do Gotowe albo Zrobione, albo napisz komentarz.","nowReview":"Agent sprawdza wynik","nowWorking":"Teraz pracuje agent","nowReady":"Czeka na sesję","placeFirst":"Miejsce: pierwsza w kolejce","placeNth":"Miejsce: {n}. w kolejce","nowIdea":"Do decyzji","nowIdeaText":"Pomysł: przenieś do Gotowe, jeśli ma być zrobiony.","nowWait":"Czekasz na odpowiedź agenta na Twój komentarz.","agentWorking":"Nad tą kartą pracuje agent","agentWillSee":"Twój komentarz agent zobaczy przy najbliższym kroku pracy.","moveToReady":"Do gotowych","moveDrop":"Odrzuć","moveOwnerToReady":"Zrobione, oddaję do gotowych","moveBackToIdeas":"Cofnij do pomysłów","moveRestore":"Przywróć do pomysłów","saveAnswer":"Zapisz odpowiedź","addComment":"Dodaj komentarz","typeAnswer":"Wpisz odpowiedź albo uwagę","typeComment":"Wpisz komentarz","sendClaude":"Wyślij do Claude","typeClaude":"Wpisz wiadomość do Claude","modelLabel":"Model","models":{"sonnet":"Sonnet (tańszy)","opus":"Opus (mocniejszy)","fable":"Fable"},"edit":"Edytuj","pickColumn":"Wybierz kolumnę","moveButton":"Przenieś","moveToLabel":"Przenieś do…","pickFirst":"Wybierz, dokąd przenieść kartę","orderGroup":"Miejsce karty w kolumnie","orderLabel":"Miejsce w kolumnie: {n} z {total}","up":"Wyżej","down":"Niżej","upLabel":"Wyżej w kolumnie","downLabel":"Niżej w kolumnie","yourAnswer":"Twoja odpowiedź","ownerNote":"Twoja ocena lub poprawki","agentNote":"Komentarz dla agenta","claudeRunning":"Claude pisze… ({model})","stop":"Zatrzymaj","claudeQueued":"Claude odpowie na tę kartę po poprzednich wiadomościach (w kolejce: {place})","workRunning":"Sesja robocza trwa od {time}","workStopConfirm":"Zatrzymać trwającą sesję roboczą?","workStopFailed":"Nie udało się teraz zatrzymać sesji: tablica nie mogła potwierdzić, że to jej własna sesja. Spróbuj za minutę albo zatrzymaj ją w Claude Code.","workUntrusted":"Sesja robocza nie może jeszcze ruszyć: otwórz raz folder tego projektu w Claude Code i zaakceptuj pytanie o zaufanie.","workRetry":"Ostatnia próba uruchomienia sesji roboczej się nie udała ({why}). Zostanie ponowiona później.","workFailedHeld":"Ostatnie próby uruchomienia sesji roboczej się nie udały ({why}). Nic się nie uruchomi, dopóki nie przeniesiesz karty albo nie napiszesz na karcie.","workWhyLimit":"osiągnięto limit użycia","workWhyLogin":"Claude nie jest zalogowany","workWhyMissing":"nie znaleziono programu claude","workWhyFailed":"sesja zakończyła się błędem","workStalled":"Sesja robocza teraz nie rusza: ostatnia skończyła się bez przeniesienia żadnej karty. Nic się nie uruchomi, dopóki nie przeniesiesz karty albo nie napiszesz na karcie.","workStopped":"Sesja robocza teraz nie rusza: ostatnia została zatrzymana. Czeka na Ciebie: wyłączenie i ponowne włączenie pracy uruchomi ją od razu, tak samo jak przeniesiona karta albo Twoje słowo na karcie.","workRunningApi":"Sesja robocza trwa od {time} na kluczu API","workWrongCredential":"Sesja użyła niewłaściwego rozliczenia i została zatrzymana.","workLastKeyEmpty":"Ostatnia sesja przerwana: na kluczu API skończyły się środki.","workNow":"teraz","workNextTry":"Następna próba: {time}.","workRetryAt":"Ostatnia próba uruchomienia sesji roboczej się nie udała ({why}). Następna próba: {time}.","workFailedWait":"Ostatnie próby uruchomienia sesji roboczej się nie udały ({why}).","workStalledWait":"Sesja robocza teraz nie rusza: ostatnia skończyła się bez przeniesienia żadnej karty.","workSooner":"Wcześniej ruszy po przeniesieniu karty albo Twoim słowie na karcie, a wyłączenie i ponowne włączenie pracy uruchomi ją od razu.","workLeftOpen":"Ostatnia sesja robocza skończyła się i zostawiła te karty w toku lub w sprawdzaniu: {cards}.","workLeftAgents":"Ostatnia sesja robocza zostawiła otwarte te karty: {cards}. Jej agenci w tle zostali zatrzymani po przekroczeniu limitu czekania.","workLeftSilent":"Ostatnia sesja robocza zostawiła otwarte te karty: {cards}. Przez {minutes} min niczego nie zapisała, więc tablica ją zatrzymała.","workLeftCut":"Ostatnia sesja robocza zostawiła otwarte te karty: {cards}. Została przerwana z zewnątrz.","workAdopted":"Przejęła te karty, bo nikt się nimi nie zajmował: {cards}.","workStaleOff":"Te karty są w toku lub w sprawdzaniu, a nikt się nimi nie zajmuje: {cards}.","workReturned":"Te karty wróciły do gotowych niedokończone: {cards}.","workWhySilent":"przez {minutes} min niczego nie zapisała, więc tablica ją zatrzymała","workWhySilentNoMinutes":"niczego nie zapisała, więc tablica ją zatrzymała","waitKeyMissing":"Sesje tablicy nie ruszają: nie można odczytać pliku z kluczem API na tamtym komputerze.","waitKeyEmpty":"Sesje tablicy nie ruszają: na kluczu API skończyły się środki.","waitCreditLow":"Sesje tablicy nie ruszają: kredyt API jest poniżej rezerwy.","billWeekly":"Limit tygodniowy: zużyte {percent} %, odnowi się {reset}","billWeeklyNoReset":"Limit tygodniowy: zużyte {percent} %","billWeeklyNone":"Limit tygodniowy: jeszcze nie odczytany","billUnreadable":"nie udało się odczytać","billRead":"odczyt z {time}","billWarn":"Uwaga","billDays":["nd.","pon.","wt.","śr.","czw.","pt.","sob."],"billApi":"API: zostało około {left} $ z {credit} $","billUnknown":"Nieliczone przerwane sesje: {n}","billApiEmpty":"API: na kluczu skończyły się środki","billApiNoKey":"API: brak klucza na tym komputerze","billViaSub":"Sesje tablicy idą na abonament","billViaApi":"Sesje tablicy idą na klucz API","billMode":"Rozliczanie","billModeSub":"Abonament","billModeAuto":"Samoczynnie od {threshold} %","billModeApi":"Klucz API","billApiConfirm":"Sesje tablicy będą płatne z kredytu API, dopóki tego nie zmienisz.","workSwitchLabel":"Agenci pracują nad tym projektem","workSwitchOn":"Włączone","workSwitchOff":"Wyłączone","workSwitchedOff":"Wyłączone: tablica nie uruchamia sesji.","workSwitchWaits":"czeka na komputer","workSwitchConfirm":"To zatrzyma trwającą sesję.","aliveOk":"Komputer połączony","aliveStale":"Brak kontaktu od {time} (serwer tablicy nie działa albo komputer jest offline)","aliveNone":"Brak znaku życia (program tablicy na tamtym komputerze jest starszy)","ovNotAllowed":"Sesje robocze nie są dozwolone na tamtym komputerze","ovIdle":"Włączone, żadna sesja nie trwa","ovLastKnown":"Ostatnio znany stan: {state}","ovCounts":"Gotowe: {ready} · Czekają na Ciebie: {waiting}","ovOpen":"Otwórz tablicę","newTitle":"Nowy pomysł","newSubmit":"Dodaj pomysł","needTitleSummary":"wpisz tytuł i opis","cardAddedNote":"Karta {id} została dodana, ale {error}. Pliki, które się nie wysłały, czekają pod polem wiadomości: wyślij je przyciskiem „Dodaj komentarz”.","hasQuestions":"Ta karta ma pytania. Odpowiedz pod nimi i oddaj kartę przyciskiem.","agentColumns":"W toku i Sprawdzanie ustawia agent, gdy naprawdę pracuje nad kartą.","attachmentsHeading":"Załączniki","addImage":"Dodaj plik","attachHint":"albo wklej obraz (Ctrl+V), albo przeciągnij plik (obraz, wideo, dźwięk) na to okno","dropHere":"Upuść plik tutaj, aby go dodać","enlargeImage":"Powiększ obraz {file}","imageMissing":"Brak obrazu","deleteImageLabel":"Usuń plik {file}","deleteImageTitle":"Usuń plik","deleteImageConfirm":"Usunąć plik „{file}”? Zniknie też z wpisów w rozmowie.","chipRemoveTitle":"Usuń ten plik z wiadomości","actChipsLabel":"Do wysłania razem z wiadomością:","newChipsLabel":"Do dodania razem z kartą:","sentSuffix":" (wysłany)","imageWord":"obraz","fileWord":"plik","notImage":"„{name}” nie może być załączony (wolno: PNG, JPEG, GIF, WEBP, MP4, WEBM, MP3, M4A, WAV, OGG)","tooBig":"„{name}” jest za duży (najwyżej {max} MB)","skipped":"Pominięto: {list}.","waitUpload":"Poczekaj, poprzednie wysyłanie jeszcze trwa.","sending":"Wysyłam {n} z {total}…","uploadItem":"„{label}” ({why})","uploadOne":"plik „{label}” nie został wysłany ({why})","uploadMany":"nie wysłano {failed} z {total} plików: {list}","readFailed":"nie udało się odczytać pliku","refuseType":"to nie jest obraz PNG, JPEG, GIF ani WEBP, ani plik MP4, WEBM, MP3, M4A, WAV czy OGG","refuseSize":"plik jest większy niż {max} MB","refuseEmpty":"plik jest pusty","refuseClosed":"wideo i dźwięk nie zostają na zamkniętej karcie","refuseNote":"opis obrazu może mieć najwyżej {max} znaków","refuseBody":"plik jest za duży do wysłania","viewerLabel":"Podgląd obrazu","viewerFail":"Nie udało się wczytać obrazu.","previous":"Poprzedni","next":"Następny","zoomFull":"Rozmiar 100%","zoomFit":"Dopasuj do okna","zoomedLabel":"Obraz w naturalnym rozmiarze, przewijany strzałkami","openNewTab":"Otwórz w nowej karcie","imageOf":"{n} z {total}","mediaFailed":"Ta przeglądarka nie odtworzy tego pliku.","mediaDownload":"Pobierz","mediaRemoveConfirm":"Pliki wideo/audio na tej karcie ({n}) zostaną usunięte na zawsze. Zamknąć kartę?","badAnswer":"nieprawidłowa odpowiedź programu","noConnection":"brak połączenia z programem tablicy","cannotClose":"Tej karty nie da się jeszcze zamknąć jako zrobionej: agent nie rozpisał jej celu ani kryteriów odbioru. Możesz ją oddać do gotowych albo odrzucić.","columnChanged":"Kolumna zmieniła się w międzyczasie. Odświeżyłem tablicę, ułóż karty jeszcze raz.","orderFailed":"Nie udało się zmienić kolejności: {error}","remoteTitle":"Zdalna tablica","remoteTokenPrompt":"Wklej token dostępu do GitHuba. Utwórz token typu „fine-grained”: tylko repozytorium {repo}, uprawnienie Contents: Read and write.","remoteTokenLabel":"Token GitHub","remoteLogin":"Zaloguj","remotePasteToken":"Wklej token.","remoteNoAccess":"Ten token nie ma dostępu do {repo} (GitHub odpowiedział {status}).","remoteCannotConnect":"Nie udało się połączyć z GitHubem. Sprawdź internet i spróbuj jeszcze raz.","remoteTokenExpired":"Token już nie działa (GitHub odpowiedział 401). Wklej nowy token.","remoteNoConnection":"Brak połączenia z GitHubem.","remoteNoConnectionShort":"brak połączenia z GitHubem","remoteRetry":"Spróbuj ponownie","remoteProjects":"Projekty","remoteLogout":"Wyloguj","remoteNoContents":"GitHub nie pokazał zawartości {repo} (HTTP {status}).","remotePickBoard":"Wybierz tablicę:","remoteNoData":"W folderze „{folder}” nie ma jeszcze danych tablicy (data.json). Komputer z tablicą wysyła je przy pierwszej synchronizacji.","remoteDataFailed":"GitHub nie oddał danych tablicy (HTTP {status}).","remoteBadShape":"Plik data.json w folderze „{folder}” ma nieznany kształt.","remoteNoBoards":"W repozytorium {repo} nie ma jeszcze żadnej tablicy.","remoteWriteRefused":"GitHub nie pozwolił zapisać w kolejce (HTTP {status}): token musi mieć uprawnienie Contents: Read and write do {repo}","remoteWriteFailed":"nie udało się zapisać w kolejce na GitHubie (HTTP {status})","waitingBadge":"czeka w kolejce","waitingTitle":"Ta zmiana czeka w kolejce na komputer z tablicą","opLabels":{"move":"przeniesienie","say":"komentarz","claude":"wiadomość do Claude","claude-stop":"zatrzymanie Claude","work-stop":"zatrzymanie sesji roboczej","work-switch":"przełącznik pracy","billing-mode":"zmiana rozliczania","edit":"edycja","new":"nowa karta","order":"kolejność","attach":"obraz","detach":"usunięcie obrazu"},"ageUnderMinute":"mniej niż minuty","ageMinutes":"{min} min","ageHours":"{hours} godz. {min} min","ageDays":"{days} dn.","waitHead":"W kolejce czeka zmian: {count}. Najstarsza od {age}. ","waitSoon":"Komputer z tablicą wprowadza zmiany co 20 sekund.","waitOff":"Komputer z tablicą chyba jest wyłączony: zmiany trafią na tablicę, gdy się włączy.","unknownError":"nieznany błąd","remoteNotApplied":"Komputer z tablicą nie wykonał zmiany. {errors}","remoteStampOffline":"{stamp} (brak połączenia z GitHubem)","remoteTag":"Zdalna tablica · {folder}","remoteStamp":"stan z {time}"}};</script>
 <script>
 (function () {
   'use strict';
@@ -916,7 +927,8 @@ window.BOARD_DATA = null;
   var API = 'https://api.github.com';
   var TOKEN_KEY = 'board-remote-token';
   var FOLDER_KEY = 'board-remote-folder';
-  var MIME = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp' };
+  // Equal to ATTACHMENT_TYPES of board.mjs (strings.test.mjs checks it): the type of a fetched attachment's blob.
+  var MIME = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', mp4: 'video/mp4', webm: 'video/webm', mp3: 'audio/mpeg', m4a: 'audio/mp4', wav: 'audio/wav', ogg: 'audio/ogg' };
   // token, folder: the login and the chosen board; etags: of the polled files; own: operations queued by this page
   // that data.json does not list yet; results: data.remote.results of the last state; inboxNames: files of the inbox;
   // alive: per folder the last answer for its alive.json, { tag, json } (json null: no such file).
@@ -1394,7 +1406,7 @@ window.BOARD_DATA = null;
     }, function () { return { ok: false, error: S.remoteNoConnectionShort }; });
   }
 
-  // A picture of the card as a blob: URL, loaded through the API with the token (an <img> cannot send it). Cached per path.
+  // A picture, video or audio file of the card as a blob: URL, loaded through the API with the token (an <img> cannot send it). Cached per path.
   function rmBlob(path) {
     if (!rmBlobs[path]) {
       rmBlobs[path] = rmApi(rmContents(rmFolderPath('attachments/' + path)), { headers: { 'Accept': 'application/vnd.github.raw' } })
@@ -1821,7 +1833,11 @@ window.BOARD_DATA = null;
   var newPics = [];
   var detailSig = '';
   var focusAtt = false;
+  // A file is taken by its extension; a pasted picture may have only its type. Phones send audio/x-m4a, audio/mp4
+  // or no type at all for m4a, so the type of a video or audio file is not asked. The server checks the bytes.
   var ATT_TYPES = ['image/png', 'image/jpeg', 'image/gif', 'image/webp'];
+  var ATT_EXT = ['png', 'jpg', 'jpeg', 'gif', 'webp', 'mp4', 'webm', 'mp3', 'm4a', 'wav', 'ogg'];
+  var ATT_ACCEPT = ATT_TYPES.join(',') + ',.mp4,.webm,.mp3,.m4a,.wav,.ogg';
   var ATT_MAX = 15 * 1024 * 1024;
   var openNote = '';
   var carry = null; // { id, pics }: new-card pictures that did not go up, for the message box of that card
@@ -2297,6 +2313,68 @@ window.BOARD_DATA = null;
     return t && t.attachments ? t.attachments.slice().reverse() : [];
   }
 
+  // The large view steps through the pictures only: video and audio play where they stand.
+  function attPics(id) {
+    return attList(id).filter(function (a) { return !mediaKind(a.file); });
+  }
+
+  function extOf(name) {
+    var m = /\.([A-Za-z0-9]+)$/.exec(name || '');
+    return m ? m[1].toLowerCase() : '';
+  }
+
+  function mediaKind(file) {
+    var ext = extOf(file);
+    if (ext === 'mp4' || ext === 'webm') return 'video';
+    return ['mp3', 'm4a', 'wav', 'ogg'].indexOf(ext) !== -1 ? 'audio' : null;
+  }
+
+  // Like a thumbnail, the file is loaded only once the player is in the page (loadImages). A redraw of the card keeps a
+  // loaded player (keepPlayers), so an entry that arrives while the owner listens does not restart it.
+  function player(t, file, key) {
+    var kind = mediaKind(file);
+    var el = h(kind, 'att-media');
+    el.controls = true;
+    el.preload = 'metadata';
+    if (kind === 'video') el.setAttribute('playsinline', '');
+    el.setAttribute('aria-label', file);
+    el.setAttribute('data-src', attUrl(t.id, file));
+    el.setAttribute('data-key', key);
+    el.addEventListener('error', function () { mediaFailed(el, file); });
+    return el;
+  }
+
+  // A file the browser cannot play (codec, a deleted file, a failed fetch) becomes a line with a download link.
+  function mediaFailed(el, file) {
+    if (!el.parentNode) return;
+    var line = h('p', 'att-media att-failed', S.mediaFailed + ' ');
+    line.setAttribute('data-key', el.getAttribute('data-key'));
+    line.setAttribute('data-src', el.getAttribute('data-src'));
+    var src = el.getAttribute('src');
+    if (src) {
+      var a = h('a', null, S.mediaDownload);
+      a.href = src;
+      a.download = file;
+      line.appendChild(a);
+    }
+    el.parentNode.replaceChild(line, el);
+  }
+
+  // The new tree of the open card takes over each loaded player of the live one (same key, same file), moved within
+  // this one task: a media element that is back in the page before the task ends plays on.
+  function keepPlayers(trees) {
+    var live = {};
+    Array.prototype.forEach.call(dlg.querySelectorAll('.att-media[data-key]'), function (el) {
+      if (el.hasAttribute('src') || el.classList.contains('att-failed')) live[el.getAttribute('data-key')] = el;
+    });
+    trees.forEach(function (tree) {
+      Array.prototype.forEach.call(tree.querySelectorAll('.att-media[data-key]'), function (el) {
+        var old = live[el.getAttribute('data-key')];
+        if (old && old.getAttribute('data-src') === el.getAttribute('data-src')) el.parentNode.replaceChild(old, el);
+      });
+    });
+  }
+
   // The image is loaded only when its thumbnail is in the page (loadImages): the detail is built off-screen on every poll.
   function thumb(t, file, key) {
     var b = h('button', 'att-thumb');
@@ -2316,7 +2394,8 @@ window.BOARD_DATA = null;
   }
 
   function loadImages(root) {
-    Array.prototype.forEach.call(root.querySelectorAll('img[data-src]'), function (img) {
+    var sel = 'img[data-src], video[data-src]:not([src]), audio[data-src]:not([src])';
+    Array.prototype.forEach.call(root.querySelectorAll(sel), function (img) {
       if (!REMOTE) {
         img.src = img.getAttribute('data-src');
         return;
@@ -2336,8 +2415,9 @@ window.BOARD_DATA = null;
     if (atts.length) {
       var ul = h('ul', 'att-list');
       atts.forEach(function (a) {
-        var li = h('li', 'att');
-        li.appendChild(thumb(t, a.file, 'att|' + a.file));
+        var media = mediaKind(a.file);
+        var li = h('li', media ? 'att media' : 'att');
+        li.appendChild(media ? player(t, a.file, 'att|' + a.file) : thumb(t, a.file, 'att|' + a.file));
         if (WRITE) {
           var del = h('button', 'att-del', '×');
           del.type = 'button';
@@ -2365,7 +2445,7 @@ window.BOARD_DATA = null;
       var input = h('input');
       input.type = 'file';
       input.multiple = true;
-      input.accept = ATT_TYPES.join(',');
+      input.accept = ATT_ACCEPT;
       input.hidden = true;
       input.className = 'att-file';
       input.addEventListener('change', function () {
@@ -2411,7 +2491,7 @@ window.BOARD_DATA = null;
   }
 
   function showViewer() {
-    var list = attList(viewer.id);
+    var list = attPics(viewer.id);
     var idx = -1;
     list.forEach(function (a, i) { if (a.file === viewer.file) idx = i; });
     if (idx < 0) {
@@ -2450,7 +2530,7 @@ window.BOARD_DATA = null;
   }
 
   function stepViewer(d) {
-    var list = attList(viewer.id);
+    var list = attPics(viewer.id);
     if (list.length < 2) return;
     var idx = 0;
     list.forEach(function (a, i) { if (a.file === viewer.file) idx = i; });
@@ -2523,7 +2603,10 @@ window.BOARD_DATA = null;
       li.appendChild(h('div', 'thread-text', e.text));
       if (e.attachments && e.attachments.length) {
         var pics = h('div', 'thread-att');
-        e.attachments.forEach(function (file) { pics.appendChild(thumb(t, file, 'th' + n + '|' + file)); });
+        e.attachments.forEach(function (file) {
+          var key = 'th' + n + '|' + file;
+          pics.appendChild(mediaKind(file) ? player(t, file, key) : thumb(t, file, key));
+        });
         li.appendChild(pics);
       }
       ul.appendChild(li);
@@ -2639,6 +2722,8 @@ window.BOARD_DATA = null;
       var scroller = PHONE.matches ? partsEl : dlgBody;
       var top = scroller.scrollTop;
       detailSig = attBox.innerHTML + scratch.innerHTML;
+      var focused = document.activeElement;
+      keepPlayers([attBox, scratch]);
       $('dlg-id').textContent = t.id;
       headBox.textContent = '';
       while (head.firstChild) headBox.appendChild(head.firstChild);
@@ -2649,6 +2734,8 @@ window.BOARD_DATA = null;
       while (attBox.firstChild) attsEl.appendChild(attBox.firstChild);
       loadImages(dlgBody);
       loadImages(attsEl);
+      // A kept player loses the keyboard focus while it is moved.
+      if (focused && focused.classList.contains('att-media') && focused.isConnected) focused.focus({ preventScroll: true });
       scroller.scrollTop = reset ? 0 : top;
       if (focusAtt) {
         focusAtt = false;
@@ -2771,6 +2858,8 @@ window.BOARD_DATA = null;
   $('dlg-close').addEventListener('click', function () { dlg.close(); });
   dlg.addEventListener('close', function () {
     closeMore();
+    // The closed card stays in the page until the next one opens: its players must not play on unseen.
+    Array.prototype.forEach.call(dlg.querySelectorAll('video, audio'), function (m) { m.pause(); });
     act.gen++;
     act.editing = null;
     act.note = '';
@@ -2820,8 +2909,9 @@ window.BOARD_DATA = null;
   // The refusals of /api/attach that the owner can meet, in the board's language; any other text stays as the server wrote it.
   var ATTACH_REFUSALS = [
     [/the file is not a PNG, JPEG, GIF or WEBP picture/, function () { return S.refuseType; }],
-    [/the picture is larger than (\d+) MB/, function (m) { return fmt('refuseSize', { max: m[1] }); }],
-    [/the picture is empty/, function () { return S.refuseEmpty; }],
+    [/the (?:picture|file) is larger than (\d+) MB/, function (m) { return fmt('refuseSize', { max: m[1] }); }],
+    [/the (?:picture|file) is empty/, function () { return S.refuseEmpty; }],
+    [/video and audio are not kept on a closed card/, function () { return S.refuseClosed; }],
     [/note: must be at most (\d+) characters/, function (m) { return fmt('refuseNote', { max: m[1] }); }],
     [/The body is too large/, function () { return S.refuseBody; }]
   ];
@@ -2864,6 +2954,16 @@ window.BOARD_DATA = null;
     return next();
   }
 
+  // Video and audio files of this page's own operations that the computer has not applied yet (remote page only).
+  function queuedMedia(id) {
+    var n = 0;
+    Object.keys(rm.own).forEach(function (opId) {
+      var o = rm.own[opId];
+      if (o.id === id && o.media && !rm.results[opId]) n += o.media.length;
+    });
+    return n;
+  }
+
   // Sends one request of the board program. Resolves with the answer, or null when another request is running.
   // opts.pics: the live list of pending pictures; the ones in it when the send starts are uploaded to the card first
   //   and then linked to the request as `attachments`. A picture added during the send waits for the next message.
@@ -2872,6 +2972,15 @@ window.BOARD_DATA = null;
   function send(path, body, msgEl, locked, opts) {
     if (inFlight) return Promise.resolve(null);
     opts = opts || {};
+    // Closing a card deletes its video and audio for good (also the pending ones, uploaded to it first, and in the
+    // remote page the ones of operations still queued): ask first. A chip that is already uploaded is in the card's list.
+    if (path === '/api/move' && (body.status === 'done' || body.status === 'dropped')) {
+      var closing = byId[body.id];
+      var n = (closing && closing.attachments || []).filter(function (a) { return mediaKind(a.file); }).length +
+        (opts.pics || []).filter(function (p) { return !p.sent && mediaKind(p.blob.name); }).length +
+        queuedMedia(body.id);
+      if (n && !confirm(fmt('mediaRemoveConfirm', { n: n }))) return Promise.resolve(null);
+    }
     var pics = (opts.pics || []).slice();
     inFlight = true;
     var was = document.activeElement;
@@ -2939,7 +3048,7 @@ window.BOARD_DATA = null;
     var out = { ok: [], bad: [] };
     files.forEach(function (f) {
       var name = f.name || S.fileWord;
-      if (ATT_TYPES.indexOf(f.type) === -1) out.bad.push(fmt('notImage', { name: name }));
+      if (ATT_EXT.indexOf(extOf(f.name)) === -1 && ATT_TYPES.indexOf(f.type) === -1) out.bad.push(fmt('notImage', { name: name }));
       else if (f.size > ATT_MAX) out.bad.push(fmt('tooBig', { name: name, max: ATT_MAX / 1048576 }));
       else out.ok.push(f);
     });
@@ -2958,11 +3067,14 @@ window.BOARD_DATA = null;
     if (!list.length) return;
     box.appendChild(h('span', 'chips-label', label));
     list.forEach(function (p, i) {
-      var chip = h('span', 'chip');
-      var img = h('img');
-      img.alt = '';
-      img.src = p.url;
-      chip.appendChild(img);
+      var media = mediaKind(p.blob.name);
+      var chip = h('span', media ? 'chip chip-media' : 'chip');
+      if (!media) {
+        var img = h('img');
+        img.alt = '';
+        img.src = p.url;
+        chip.appendChild(img);
+      }
       chip.appendChild(h('span', 'chip-name', p.label + (p.sent ? S.sentSuffix : '')));
       var x = h('button', 'chip-x', '×');
       x.type = 'button';
@@ -3084,6 +3196,7 @@ window.BOARD_DATA = null;
     acceptPictures($('new-dlg'), function (files) {
       addPending(newPics, files, drawNewChips, $('n-msg'));
     });
+    $('n-file').accept = ATT_ACCEPT;
     $('n-file-btn').addEventListener('click', function () { $('n-file').click(); });
     $('n-file').addEventListener('change', function () {
       var files = Array.prototype.slice.call(this.files);
@@ -4110,7 +4223,8 @@ window.BOARD_DATA = null;
     function nextPic() {
       if (i >= pics.length) return Promise.resolve(null);
       var p = pics[i++];
-      var file = opId + '.' + i + '.' + (PIC_EXT[p.blob.type] || 'png');
+      var own = extOf(p.blob.name);
+      var file = opId + '.' + i + '.' + (PIC_EXT[p.blob.type] || (ATT_EXT.indexOf(own) !== -1 ? own : 'png'));
       setMsg(msgEl, fmt('sending', { n: i, total: pics.length }), true);
       return readFile(p.blob).then(function (url) {
         return rmPut(file, url.slice(url.indexOf(',') + 1), 'inbox: picture of ' + op);
@@ -4131,6 +4245,9 @@ window.BOARD_DATA = null;
     }).then(function (res) {
       if (!res.ok) return res;
       rm.own[opId] = { op: op, id: body.id || '', status: body.status || '' };
+      // The film is only an inbox file until the computer attaches it: a later move to done must still ask about it.
+      var media = uploads.map(function (u) { return u.file; }).filter(mediaKind);
+      if (media.length) rm.own[opId].media = media;
       if (rm.onQueued) rm.onQueued();
       return { ok: true, queued: true, id: body.id, opId: opId };
     });
