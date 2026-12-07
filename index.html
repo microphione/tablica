@@ -650,8 +650,8 @@ a.vw-btn { display: inline-flex; align-items: center; text-decoration: none; }
   .toggle input { width: 24px; height: 24px; }
   .work-line { max-width: none; flex-wrap: wrap; gap: 0 8px; padding: 0 0 0 10px; }
   .work-line .sw { flex: 1 1 0; min-width: 0; min-height: 44px; }
-  .work-line .sw { flex-wrap: wrap; }
-  .work-line .sw > span:not(.sw-state) { flex: 1 1 130px; min-width: 130px; }
+  /* The switch stays one 44px row at 320px with the longer Polish words: the label gives way (smaller, up to three lines, then an ellipsis), the state word never wraps. */
+  .work-line .sw > span:not(.sw-state) { flex: 1 1 0; min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; font-size: 0.85em; line-height: 1.15; }
   .ph-more { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; min-height: 44px; padding: 0; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
   .ph-more::after { content: "\25BE"; }
   .work-line.open .ph-more::after { content: "\25B4"; }
