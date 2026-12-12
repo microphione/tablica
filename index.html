@@ -288,15 +288,28 @@ dialog::backdrop { background: var(--backdrop); }
 .dlg-body a { color: var(--accent); }
 .dlg-body .hist { list-style: none; padding: 0; }
 .dlg-body .hist li { display: flex; flex-wrap: wrap; gap: 2px 10px; }
-.dlg-body .thread { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-.dlg-body .thread li { margin: 0; }
-.thread-head { display: flex; flex-wrap: wrap; gap: 2px 10px; }
+/* the thread reads like a chat: the newest exchange on top (the owner's words as bubbles on the right, Claude's last
+   answer full width), everything older folded under buttons */
+.dlg-body .thread { display: flex; flex-direction: column; gap: 24px; }
+.exchange, .thread-folded { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.thread-folded[hidden] { display: none; }
+.thread-fold { display: flex; flex-direction: column; gap: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
+.thread-fold .thread-folded { gap: 24px; }
+.thread-fold .thread-folded > .exchange + .exchange { padding-top: 24px; border-top: 1px solid var(--border); }
+.thread-more { align-self: flex-start; min-height: 40px; padding: 6px 14px; font: inherit; font-size: 0.95rem; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; cursor: pointer; }
+.thread-more:hover { border-color: var(--accent); }
+.thread-more::before { content: "\25B8\00a0"; }
+.thread-more[aria-expanded="true"]::before { content: "\25BE\00a0"; }
+.msg { min-width: 0; }
+.msg.owner { align-self: flex-end; width: fit-content; max-width: min(70ch, 90%); padding: 8px 14px 10px; background: var(--accent-tint); border-radius: 16px 16px 4px 16px; }
+.msg.claude { align-self: stretch; }
+.thread-head { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-bottom: 2px; font-size: 0.9rem; }
 .thread-who { font-weight: 650; }
 .thread-who.claude { color: var(--accent); }
 .thread-date { color: var(--muted); font-variant-numeric: tabular-nums; }
-.thread-q { margin: 2px 0; padding: 2px 0 2px 8px; border-left: 3px solid var(--border); color: var(--muted); font-style: italic; overflow-wrap: anywhere; }
+.thread-q { margin: 2px 0; padding: 2px 0 2px 8px; font-size: 1rem; border-left: 3px solid var(--border); color: var(--muted); font-style: italic; overflow-wrap: anywhere; }
 .thread-q b { font-style: normal; font-weight: 650; }
-.thread-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.thread-text { max-width: 70ch; font-size: 1rem; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
 .hist-date { color: var(--muted); font-variant-numeric: tabular-nums; }
 .hist-status { font-weight: 600; }
 .path { overflow-wrap: anywhere; }
@@ -700,6 +713,7 @@ a.vw-btn { display: inline-flex; align-items: center; text-decoration: none; }
   .dlg-head .thread-chip { order: -1; }
   .dlg-close { min-width: 44px; min-height: 44px; }
   .thread-chip { min-height: 44px; font: inherit; font-size: 0.76rem; border: 0; cursor: pointer; }
+  .thread-more { min-height: 44px; }
   .dlg-parts { display: flex; flex-direction: column; flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain; }
   .dlg-left, .dlg-atts, .dlg-answers, .dlg-body, .dlg-act { flex: none; overflow: visible; }
   .dlg-left { order: 1; padding: 10px 14px 0; border-right: 0; }
@@ -877,7 +891,7 @@ a.vw-btn { display: inline-flex; align-items: center; text-decoration: none; }
 <script>
 window.BOARD_DATA = null;
 </script>
-<script>window.BOARD_REMOTE = {"repo":"microphione/tablice-dane","branch":"main","locale":"pl","strings":{"newButton":"+ Nowy pomysł","readOnlyHint":"Tylko podgląd. Żeby przesuwać karty, uruchom: node tools/board/serve.mjs","loading":"wczytywanie danych","dataFrom":"dane z {time}","noData":"brak danych","pollBroken":"Automatyczne odświeżanie nie działa w tej przeglądarce: odśwież stronę (F5), aby zobaczyć zmiany.","templateNote":"To jest szablon tablicy, bez danych. Tablica to plik {pageFile} w głównym folderze projektu.","templateBuild":"Uruchom w folderze projektu polecenie: {command}","searchPlaceholder":"Szukaj: numer, tytuł, opis, cel","searchLabel":"Szukaj","anyPriority":"Każdy priorytet","anyType":"Każdy rodzaj","clear":"Wyczyść","showDropped":"Pokaż odrzucone","close":"Zamknij","filtersToggle":"Filtry","filtersToggleCount":"Filtry ({count})","tabsLabel":"Kolumny","workMore":"Szczegóły","moreButton":"Więcej","moreSheetTitle":"Więcej działań","newestJump":"Najnowsze","cancel":"Anuluj","save":"Zapisz","titleLabel":"Tytuł","descriptionLabel":"Opis","typeLabel":"Rodzaj","priorityLabel":"Priorytet","you":"Ty","agent":"Agent","failedPrefix":"Nie udało się: {error}","failedSentence":"Nie udało się: {error}.","status":{"idea":"Pomysły","ready":"Gotowe do wzięcia","in-progress":"W toku","review":"Sprawdzanie","owner":"Czeka na Ciebie","done":"Zrobione","dropped":"Odrzucone"},"priority":{"high":"wysoki","medium":"średni","low":"niski"},"step":{"done":"zrobione","doing":"teraz","todo":"do zrobienia"},"countTitle":"Liczba zadań","emptyColumn":"Brak zadań","showAll":"Pokaż wszystkie ({count})","sortButton":"Sortuj po priorytecie","sortTitle":"Karty w tej kolumnie są ułożone ręcznie. Przywróć kolejność według priorytetu.","sortConfirm":"Wrócić do kolejności według priorytetu w kolumnie „{column}”? Ręczne ułożenie kart w tej kolumnie zostanie utracone.","stepsDoneTitle":"Zrobione kroki","cardNow":"Teraz: {text}","priorityTitle":"Priorytet: {label}","planBadge":"plan {plan}","planTitle":"Pozycja w planie","blockedBadge":"czeka na {ids}","blockedTitle":"Zadania, które muszą być skończone wcześniej","waitUntilBadge":"czeka do {when}","waitUntilTitle":"Żadna sesja nie weźmie tej karty przed tą chwilą","nowWaitUntil":"czeka do {when}","questionsBadge":"pytania: {count}","questionsTitle":"Otwarte pytania do Ciebie","threadBadge":"rozmowa: {count}","threadTitle":"Wpisy w rozmowie na tej karcie","claudeWriting":"Claude pisze","claudeWritingTitle":"Claude odpowiada teraz na wiadomość z tej karty","claudeWaiting":"czeka na Claude","claudeWaitingTitle":"Claude odpowie, gdy skończy poprzednie wiadomości","agentWaiting":"czeka na agenta","agentWaitingTitle":"Twój wpis jest najnowszy: agent jeszcze na niego nie odpowiedział","stateTitle":"Stan","attachmentsTitle":"Załączniki: {count}","conversation":"Rozmowa","questionPrefix":"Pytanie: ","questionsHeading":"Pytania","stepsHeading":"Kroki ({count})","fullTicket":"Pełne zgłoszenie (po angielsku)","goal":"Cel","context":"Kontekst","scope":"Zakres","outOfScope":"Poza zakresem","acceptance":"Kryteria odbioru","files":"Pliki","verification":"Weryfikacja","dependsOn":"Zależy od","dependents":"Od tego zależą","history":"Historia","ticketFile":"Plik zgłoszenia","noAttachments":"Brak załączników.","nowDecide":"Zdecyduj: przenieś kartę do Gotowe albo Zrobione, albo napisz komentarz.","nowReview":"Agent sprawdza wynik","nowWorking":"Teraz pracuje agent","nowReady":"Czeka na sesję","placeFirst":"Miejsce: pierwsza w kolejce","placeNth":"Miejsce: {n}. w kolejce","nowIdea":"Do decyzji","nowIdeaText":"Pomysł: przenieś do Gotowe, jeśli ma być zrobiony.","nowWait":"Czekasz na odpowiedź agenta na Twój komentarz.","agentWorking":"Nad tą kartą pracuje agent","agentWillSee":"Twój komentarz agent zobaczy przy najbliższym kroku pracy.","moveToReady":"Do gotowych","moveDrop":"Odrzuć","moveOwnerToReady":"Zrobione, oddaję do gotowych","moveBackToIdeas":"Cofnij do pomysłów","moveRestore":"Przywróć do pomysłów","saveAnswer":"Zapisz odpowiedź","addComment":"Dodaj komentarz","typeAnswer":"Wpisz odpowiedź albo uwagę","typeComment":"Wpisz komentarz","sendClaude":"Wyślij do Claude","typeClaude":"Wpisz wiadomość do Claude","edit":"Edytuj","pickColumn":"Wybierz kolumnę","moveButton":"Przenieś","moveToLabel":"Przenieś do…","pickFirst":"Wybierz, dokąd przenieść kartę","placeLabel":"Miejsce w kolumnie","placeOption":"{n} z {total}","yourAnswer":"Twoja odpowiedź","ownerNote":"Twoja ocena lub poprawki","agentNote":"Komentarz dla agenta","claudeRunning":"Claude pisze… ({model})","stop":"Zatrzymaj","claudeQueued":"Claude odpowie na tę kartę po poprzednich wiadomościach (w kolejce: {place})","workRunning":"Sesja robocza trwa od {time}","workStopConfirm":"Zatrzymać trwającą sesję roboczą?","workStopFailed":"Nie udało się teraz zatrzymać sesji: tablica nie mogła potwierdzić, że to jej własna sesja. Spróbuj za minutę albo zatrzymaj ją w Claude Code.","workUntrusted":"Sesja robocza nie może jeszcze ruszyć: otwórz raz folder tego projektu w Claude Code i zaakceptuj pytanie o zaufanie.","workRetry":"Ostatnia próba uruchomienia sesji roboczej się nie udała ({why}). Zostanie ponowiona później.","workFailedHeld":"Ostatnie próby uruchomienia sesji roboczej się nie udały ({why}). Nic się nie uruchomi, dopóki nie przeniesiesz karty albo nie napiszesz na karcie.","workWhyLimit":"osiągnięto limit użycia","workWhyLogin":"Claude nie jest zalogowany","workWhyMissing":"nie znaleziono programu claude","workWhyFailed":"sesja zakończyła się błędem","workStalled":"Sesja robocza teraz nie rusza: ostatnia skończyła się bez przeniesienia żadnej karty. Nic się nie uruchomi, dopóki nie przeniesiesz karty albo nie napiszesz na karcie.","workStopped":"Sesja robocza teraz nie rusza: ostatnia została zatrzymana. Czeka na Ciebie: wyłączenie i ponowne włączenie pracy uruchomi ją od razu, tak samo jak przeniesiona karta albo Twoje słowo na karcie.","workRunningApi":"Sesja robocza trwa od {time} na kluczu API","workWrongCredential":"Sesja użyła niewłaściwego rozliczenia i została zatrzymana.","workLastKeyEmpty":"Ostatnia sesja przerwana: na kluczu API skończyły się środki.","workNow":"teraz","workNextTry":"Następna próba: {time}.","workRetryAt":"Ostatnia próba uruchomienia sesji roboczej się nie udała ({why}). Następna próba: {time}.","workFailedWait":"Ostatnie próby uruchomienia sesji roboczej się nie udały ({why}).","workStalledWait":"Sesja robocza teraz nie rusza: ostatnia skończyła się bez przeniesienia żadnej karty.","workSooner":"Wcześniej ruszy po przeniesieniu karty albo Twoim słowie na karcie, a wyłączenie i ponowne włączenie pracy uruchomi ją od razu.","workLeftOpen":"Ostatnia sesja robocza skończyła się i zostawiła te karty w toku lub w sprawdzaniu: {cards}.","workLeftAgents":"Ostatnia sesja robocza zostawiła otwarte te karty: {cards}. Jej agenci w tle zostali zatrzymani po przekroczeniu limitu czekania.","workLeftSilent":"Ostatnia sesja robocza zostawiła otwarte te karty: {cards}. Przez {minutes} min niczego nie zapisała, więc tablica ją zatrzymała.","workLeftCut":"Ostatnia sesja robocza zostawiła otwarte te karty: {cards}. Została przerwana z zewnątrz.","workAdopted":"Przejęła te karty, bo nikt się nimi nie zajmował: {cards}.","workStaleOff":"Te karty są w toku lub w sprawdzaniu, a nikt się nimi nie zajmuje: {cards}.","workReturned":"Te karty wróciły do gotowych niedokończone: {cards}.","workWhySilent":"przez {minutes} min niczego nie zapisała, więc tablica ją zatrzymała","workWhySilentNoMinutes":"niczego nie zapisała, więc tablica ją zatrzymała","waitKeyMissing":"Sesje tablicy nie ruszają: nie można odczytać pliku z kluczem API na tamtym komputerze.","waitKeyEmpty":"Sesje tablicy nie ruszają: na kluczu API skończyły się środki.","waitCreditLow":"Sesje tablicy nie ruszają: kredyt API jest poniżej rezerwy.","billWeekly":"Limit tygodniowy: zużyte {percent} %, odnowi się {reset}","billWeeklyNoReset":"Limit tygodniowy: zużyte {percent} %","billWeeklyNone":"Limit tygodniowy: jeszcze nie odczytany","billUnreadable":"nie udało się odczytać","billRead":"odczyt z {time}","billWarn":"Uwaga","billDays":["nd.","pon.","wt.","śr.","czw.","pt.","sob."],"billApi":"API: zostało około {left} $ z {credit} $","billUnknown":"Nieliczone przerwane sesje: {n}","billApiEmpty":"API: na kluczu skończyły się środki","billApiNoKey":"API: brak klucza na tym komputerze","billViaSub":"Sesje tablicy idą na abonament","billViaApi":"Sesje tablicy idą na klucz API","billMode":"Rozliczanie","billModeSub":"Abonament","billModeAuto":"Samoczynnie od {threshold} %","billModeApi":"Klucz API","billApiConfirm":"Sesje tablicy będą płatne z kredytu API, dopóki tego nie zmienisz.","workSwitchLabel":"Agenci pracują nad tym projektem","workSwitchOn":"Włączone","workSwitchOff":"Wyłączone","workSwitchedOff":"Wyłączone: tablica nie uruchamia sesji.","workSwitchWaits":"czeka na komputer","workSwitchConfirm":"To zatrzyma trwającą sesję.","aliveOk":"Komputer połączony","aliveStale":"Brak kontaktu od {time} (serwer tablicy nie działa albo komputer jest offline)","aliveNone":"Brak znaku życia (program tablicy na tamtym komputerze jest starszy)","ovNotAllowed":"Sesje robocze nie są dozwolone na tamtym komputerze","ovIdle":"Włączone, żadna sesja nie trwa","ovLastKnown":"Ostatnio znany stan: {state}","ovCounts":"Gotowe: {ready} · Czekają na Ciebie: {waiting}","ovOpen":"Otwórz tablicę","newTitle":"Nowy pomysł","newSubmit":"Dodaj pomysł","needTitleSummary":"wpisz tytuł i opis","cardAddedNote":"Karta {id} została dodana, ale {error}. Pliki, które się nie wysłały, czekają pod polem wiadomości: wyślij je przyciskiem „Dodaj komentarz”.","hasQuestions":"Ta karta ma pytania. Odpowiedz pod nimi i oddaj kartę przyciskiem.","agentColumns":"W toku i Sprawdzanie ustawia agent, gdy naprawdę pracuje nad kartą.","attachmentsHeading":"Załączniki","addImage":"Dodaj plik","attachHint":"albo wklej obraz (Ctrl+V), albo przeciągnij plik (obraz, wideo, dźwięk) na to okno","dropHere":"Upuść plik tutaj, aby go dodać","enlargeImage":"Powiększ obraz {file}","imageMissing":"Brak obrazu","deleteImageLabel":"Usuń plik {file}","deleteImageTitle":"Usuń plik","deleteImageConfirm":"Usunąć plik „{file}”? Zniknie też z wpisów w rozmowie.","chipRemoveTitle":"Usuń ten plik z wiadomości","actChipsLabel":"Do wysłania razem z wiadomością:","newChipsLabel":"Do dodania razem z kartą:","sentSuffix":" (wysłany)","imageWord":"obraz","fileWord":"plik","notImage":"„{name}” nie może być załączony (wolno: PNG, JPEG, GIF, WEBP, MP4, WEBM, MP3, M4A, WAV, OGG)","tooBig":"„{name}” jest za duży (najwyżej {max} MB)","skipped":"Pominięto: {list}.","waitUpload":"Poczekaj, poprzednie wysyłanie jeszcze trwa.","sending":"Wysyłam {n} z {total}…","uploadItem":"„{label}” ({why})","uploadOne":"plik „{label}” nie został wysłany ({why})","uploadMany":"nie wysłano {failed} z {total} plików: {list}","readFailed":"nie udało się odczytać pliku","refuseType":"to nie jest obraz PNG, JPEG, GIF ani WEBP, ani plik MP4, WEBM, MP3, M4A, WAV czy OGG","refuseSize":"plik jest większy niż {max} MB","refuseEmpty":"plik jest pusty","refuseClosed":"wideo i dźwięk nie zostają na zamkniętej karcie","refuseNote":"opis obrazu może mieć najwyżej {max} znaków","refuseBody":"plik jest za duży do wysłania","viewerLabel":"Podgląd obrazu","viewerFail":"Nie udało się wczytać obrazu.","previous":"Poprzedni","next":"Następny","zoomFull":"Rozmiar 100%","zoomFit":"Dopasuj do okna","zoomedLabel":"Obraz w naturalnym rozmiarze, przewijany strzałkami","openNewTab":"Otwórz w nowej karcie","imageOf":"{n} z {total}","mediaFailed":"Ta przeglądarka nie odtworzy tego pliku.","mediaDownload":"Pobierz","mediaRemoveConfirm":"Pliki wideo/audio na tej karcie ({n}) zostaną usunięte na zawsze. Zamknąć kartę?","badAnswer":"nieprawidłowa odpowiedź programu","noConnection":"brak połączenia z programem tablicy","cannotClose":"Tej karty nie da się jeszcze zamknąć jako zrobionej: agent nie rozpisał jej celu ani kryteriów odbioru. Możesz ją oddać do gotowych albo odrzucić.","columnChanged":"Kolumna zmieniła się w międzyczasie. Odświeżyłem tablicę, ułóż karty jeszcze raz.","orderFailed":"Nie udało się zmienić kolejności: {error}","remoteTitle":"Zdalna tablica","remoteTokenPrompt":"Wklej token dostępu do GitHuba. Utwórz token typu „fine-grained”: tylko repozytorium {repo}, uprawnienie Contents: Read and write.","remoteTokenLabel":"Token GitHub","remoteLogin":"Zaloguj","remotePasteToken":"Wklej token.","remoteNoAccess":"Ten token nie ma dostępu do {repo} (GitHub odpowiedział {status}).","remoteCannotConnect":"Nie udało się połączyć z GitHubem. Sprawdź internet i spróbuj jeszcze raz.","remoteTokenExpired":"Token już nie działa (GitHub odpowiedział 401). Wklej nowy token.","remoteNoConnection":"Brak połączenia z GitHubem.","remoteNoConnectionShort":"brak połączenia z GitHubem","remoteRetry":"Spróbuj ponownie","remoteProjects":"Projekty","remoteLogout":"Wyloguj","remoteNoContents":"GitHub nie pokazał zawartości {repo} (HTTP {status}).","remotePickBoard":"Wybierz tablicę:","remoteNoData":"W folderze „{folder}” nie ma jeszcze danych tablicy (data.json). Komputer z tablicą wysyła je przy pierwszej synchronizacji.","remoteDataFailed":"GitHub nie oddał danych tablicy (HTTP {status}).","remoteBadShape":"Plik data.json w folderze „{folder}” ma nieznany kształt.","remoteNoBoards":"W repozytorium {repo} nie ma jeszcze żadnej tablicy.","remoteWriteRefused":"GitHub nie pozwolił zapisać w kolejce (HTTP {status}): token musi mieć uprawnienie Contents: Read and write do {repo}","remoteWriteFailed":"nie udało się zapisać w kolejce na GitHubie (HTTP {status})","waitingBadge":"czeka w kolejce","waitingTitle":"Ta zmiana czeka w kolejce na komputer z tablicą","opLabels":{"move":"przeniesienie","say":"komentarz","claude":"wiadomość do Claude","claude-stop":"zatrzymanie Claude","work-stop":"zatrzymanie sesji roboczej","work-switch":"przełącznik pracy","billing-mode":"zmiana rozliczania","edit":"edycja","new":"nowa karta","order":"kolejność","attach":"obraz","detach":"usunięcie obrazu"},"ageUnderMinute":"mniej niż minuty","ageMinutes":"{min} min","ageHours":"{hours} godz. {min} min","ageDays":"{days} dn.","waitHead":"W kolejce czeka zmian: {count}. Najstarsza od {age}. ","waitSoon":"Komputer z tablicą wprowadza zmiany co 20 sekund.","waitOff":"Komputer z tablicą chyba jest wyłączony: zmiany trafią na tablicę, gdy się włączy.","unknownError":"nieznany błąd","remoteNotApplied":"Komputer z tablicą nie wykonał zmiany. {errors}","remoteStampOffline":"{stamp} (brak połączenia z GitHubem)","remoteTag":"Zdalna tablica · {folder}","remoteStamp":"stan z {time}"}};</script>
+<script>window.BOARD_REMOTE = {"repo":"microphione/tablice-dane","branch":"main","locale":"pl","strings":{"newButton":"+ Nowy pomysł","readOnlyHint":"Tylko podgląd. Żeby przesuwać karty, uruchom: node tools/board/serve.mjs","loading":"wczytywanie danych","dataFrom":"dane z {time}","noData":"brak danych","pollBroken":"Automatyczne odświeżanie nie działa w tej przeglądarce: odśwież stronę (F5), aby zobaczyć zmiany.","templateNote":"To jest szablon tablicy, bez danych. Tablica to plik {pageFile} w głównym folderze projektu.","templateBuild":"Uruchom w folderze projektu polecenie: {command}","searchPlaceholder":"Szukaj: numer, tytuł, opis, cel","searchLabel":"Szukaj","anyPriority":"Każdy priorytet","anyType":"Każdy rodzaj","clear":"Wyczyść","showDropped":"Pokaż odrzucone","close":"Zamknij","filtersToggle":"Filtry","filtersToggleCount":"Filtry ({count})","tabsLabel":"Kolumny","workMore":"Szczegóły","moreButton":"Więcej","moreSheetTitle":"Więcej działań","newestJump":"Najnowsze","cancel":"Anuluj","save":"Zapisz","titleLabel":"Tytuł","descriptionLabel":"Opis","typeLabel":"Rodzaj","priorityLabel":"Priorytet","you":"Ty","agent":"Agent","failedPrefix":"Nie udało się: {error}","failedSentence":"Nie udało się: {error}.","status":{"idea":"Pomysły","ready":"Gotowe do wzięcia","in-progress":"W toku","review":"Sprawdzanie","owner":"Czeka na Ciebie","done":"Zrobione","dropped":"Odrzucone"},"priority":{"high":"wysoki","medium":"średni","low":"niski"},"step":{"done":"zrobione","doing":"teraz","todo":"do zrobienia"},"countTitle":"Liczba zadań","emptyColumn":"Brak zadań","showAll":"Pokaż wszystkie ({count})","sortButton":"Sortuj po priorytecie","sortTitle":"Karty w tej kolumnie są ułożone ręcznie. Przywróć kolejność według priorytetu.","sortConfirm":"Wrócić do kolejności według priorytetu w kolumnie „{column}”? Ręczne ułożenie kart w tej kolumnie zostanie utracone.","stepsDoneTitle":"Zrobione kroki","cardNow":"Teraz: {text}","priorityTitle":"Priorytet: {label}","planBadge":"plan {plan}","planTitle":"Pozycja w planie","blockedBadge":"czeka na {ids}","blockedTitle":"Zadania, które muszą być skończone wcześniej","waitUntilBadge":"czeka do {when}","waitUntilTitle":"Żadna sesja nie weźmie tej karty przed tą chwilą","nowWaitUntil":"czeka do {when}","questionsBadge":"pytania: {count}","questionsTitle":"Otwarte pytania do Ciebie","threadBadge":"rozmowa: {count}","threadTitle":"Wpisy w rozmowie na tej karcie","threadEarlier":"Wcześniejsze wiadomości: {count}","threadEarlierOne":"1 wcześniejsza wiadomość","threadOlder":"Wcześniejsza rozmowa ({count})","claudeWriting":"Claude pisze","claudeWritingTitle":"Claude odpowiada teraz na wiadomość z tej karty","claudeWaiting":"czeka na Claude","claudeWaitingTitle":"Claude odpowie, gdy skończy poprzednie wiadomości","agentWaiting":"czeka na agenta","agentWaitingTitle":"Twój wpis jest najnowszy: agent jeszcze na niego nie odpowiedział","stateTitle":"Stan","attachmentsTitle":"Załączniki: {count}","conversation":"Rozmowa","questionPrefix":"Pytanie: ","questionsHeading":"Pytania","stepsHeading":"Kroki ({count})","fullTicket":"Pełne zgłoszenie (po angielsku)","goal":"Cel","context":"Kontekst","scope":"Zakres","outOfScope":"Poza zakresem","acceptance":"Kryteria odbioru","files":"Pliki","verification":"Weryfikacja","dependsOn":"Zależy od","dependents":"Od tego zależą","history":"Historia","ticketFile":"Plik zgłoszenia","noAttachments":"Brak załączników.","nowDecide":"Zdecyduj: przenieś kartę do Gotowe albo Zrobione, albo napisz komentarz.","nowReview":"Agent sprawdza wynik","nowWorking":"Teraz pracuje agent","nowReady":"Czeka na sesję","placeFirst":"Miejsce: pierwsza w kolejce","placeNth":"Miejsce: {n}. w kolejce","nowIdea":"Do decyzji","nowIdeaText":"Pomysł: przenieś do Gotowe, jeśli ma być zrobiony.","nowWait":"Czekasz na odpowiedź agenta na Twój komentarz.","agentWorking":"Nad tą kartą pracuje agent","agentWillSee":"Twój komentarz agent zobaczy przy najbliższym kroku pracy.","moveToReady":"Do gotowych","moveDrop":"Odrzuć","moveOwnerToReady":"Zrobione, oddaję do gotowych","moveBackToIdeas":"Cofnij do pomysłów","moveRestore":"Przywróć do pomysłów","saveAnswer":"Zapisz odpowiedź","addComment":"Dodaj komentarz","typeAnswer":"Wpisz odpowiedź albo uwagę","typeComment":"Wpisz komentarz","sendClaude":"Wyślij do Claude","typeClaude":"Wpisz wiadomość do Claude","edit":"Edytuj","pickColumn":"Wybierz kolumnę","moveButton":"Przenieś","moveToLabel":"Przenieś do…","pickFirst":"Wybierz, dokąd przenieść kartę","placeLabel":"Miejsce w kolumnie","placeOption":"{n} z {total}","yourAnswer":"Twoja odpowiedź","ownerNote":"Twoja ocena lub poprawki","agentNote":"Komentarz dla agenta","claudeRunning":"Claude pisze… ({model})","stop":"Zatrzymaj","claudeQueued":"Claude odpowie na tę kartę po poprzednich wiadomościach (w kolejce: {place})","workRunning":"Sesja robocza trwa od {time}","workStopConfirm":"Zatrzymać trwającą sesję roboczą?","workStopFailed":"Nie udało się teraz zatrzymać sesji: tablica nie mogła potwierdzić, że to jej własna sesja. Spróbuj za minutę albo zatrzymaj ją w Claude Code.","workUntrusted":"Sesja robocza nie może jeszcze ruszyć: otwórz raz folder tego projektu w Claude Code i zaakceptuj pytanie o zaufanie.","workRetry":"Ostatnia próba uruchomienia sesji roboczej się nie udała ({why}). Zostanie ponowiona później.","workFailedHeld":"Ostatnie próby uruchomienia sesji roboczej się nie udały ({why}). Nic się nie uruchomi, dopóki nie przeniesiesz karty albo nie napiszesz na karcie.","workWhyLimit":"osiągnięto limit użycia","workWhyLogin":"Claude nie jest zalogowany","workWhyMissing":"nie znaleziono programu claude","workWhyFailed":"sesja zakończyła się błędem","workStalled":"Sesja robocza teraz nie rusza: ostatnia skończyła się bez przeniesienia żadnej karty. Nic się nie uruchomi, dopóki nie przeniesiesz karty albo nie napiszesz na karcie.","workStopped":"Sesja robocza teraz nie rusza: ostatnia została zatrzymana. Czeka na Ciebie: wyłączenie i ponowne włączenie pracy uruchomi ją od razu, tak samo jak przeniesiona karta albo Twoje słowo na karcie.","workRunningApi":"Sesja robocza trwa od {time} na kluczu API","workWrongCredential":"Sesja użyła niewłaściwego rozliczenia i została zatrzymana.","workLastKeyEmpty":"Ostatnia sesja przerwana: na kluczu API skończyły się środki.","workNow":"teraz","workNextTry":"Następna próba: {time}.","workRetryAt":"Ostatnia próba uruchomienia sesji roboczej się nie udała ({why}). Następna próba: {time}.","workFailedWait":"Ostatnie próby uruchomienia sesji roboczej się nie udały ({why}).","workStalledWait":"Sesja robocza teraz nie rusza: ostatnia skończyła się bez przeniesienia żadnej karty.","workSooner":"Wcześniej ruszy po przeniesieniu karty albo Twoim słowie na karcie, a wyłączenie i ponowne włączenie pracy uruchomi ją od razu.","workLeftOpen":"Ostatnia sesja robocza skończyła się i zostawiła te karty w toku lub w sprawdzaniu: {cards}.","workLeftAgents":"Ostatnia sesja robocza zostawiła otwarte te karty: {cards}. Jej agenci w tle zostali zatrzymani po przekroczeniu limitu czekania.","workLeftSilent":"Ostatnia sesja robocza zostawiła otwarte te karty: {cards}. Przez {minutes} min niczego nie zapisała, więc tablica ją zatrzymała.","workLeftCut":"Ostatnia sesja robocza zostawiła otwarte te karty: {cards}. Została przerwana z zewnątrz.","workAdopted":"Przejęła te karty, bo nikt się nimi nie zajmował: {cards}.","workStaleOff":"Te karty są w toku lub w sprawdzaniu, a nikt się nimi nie zajmuje: {cards}.","workReturned":"Te karty wróciły do gotowych niedokończone: {cards}.","workWhySilent":"przez {minutes} min niczego nie zapisała, więc tablica ją zatrzymała","workWhySilentNoMinutes":"niczego nie zapisała, więc tablica ją zatrzymała","waitKeyMissing":"Sesje tablicy nie ruszają: nie można odczytać pliku z kluczem API na tamtym komputerze.","waitKeyEmpty":"Sesje tablicy nie ruszają: na kluczu API skończyły się środki.","waitCreditLow":"Sesje tablicy nie ruszają: kredyt API jest poniżej rezerwy.","billWeekly":"Limit tygodniowy: zużyte {percent} %, odnowi się {reset}","billWeeklyNoReset":"Limit tygodniowy: zużyte {percent} %","billWeeklyNone":"Limit tygodniowy: jeszcze nie odczytany","billUnreadable":"nie udało się odczytać","billRead":"odczyt z {time}","billWarn":"Uwaga","billDays":["nd.","pon.","wt.","śr.","czw.","pt.","sob."],"billApi":"API: zostało około {left} $ z {credit} $","billUnknown":"Nieliczone przerwane sesje: {n}","billApiEmpty":"API: na kluczu skończyły się środki","billApiNoKey":"API: brak klucza na tym komputerze","billViaSub":"Sesje tablicy idą na abonament","billViaApi":"Sesje tablicy idą na klucz API","billMode":"Rozliczanie","billModeSub":"Abonament","billModeAuto":"Samoczynnie od {threshold} %","billModeApi":"Klucz API","billApiConfirm":"Sesje tablicy będą płatne z kredytu API, dopóki tego nie zmienisz.","workSwitchLabel":"Agenci pracują nad tym projektem","workSwitchOn":"Włączone","workSwitchOff":"Wyłączone","workSwitchedOff":"Wyłączone: tablica nie uruchamia sesji.","workSwitchWaits":"czeka na komputer","workSwitchConfirm":"To zatrzyma trwającą sesję.","aliveOk":"Komputer połączony","aliveStale":"Brak kontaktu od {time} (serwer tablicy nie działa albo komputer jest offline)","aliveNone":"Brak znaku życia (program tablicy na tamtym komputerze jest starszy)","ovNotAllowed":"Sesje robocze nie są dozwolone na tamtym komputerze","ovIdle":"Włączone, żadna sesja nie trwa","ovLastKnown":"Ostatnio znany stan: {state}","ovCounts":"Gotowe: {ready} · Czekają na Ciebie: {waiting}","ovOpen":"Otwórz tablicę","newTitle":"Nowy pomysł","newSubmit":"Dodaj pomysł","needTitleSummary":"wpisz tytuł i opis","cardAddedNote":"Karta {id} została dodana, ale {error}. Pliki, które się nie wysłały, czekają pod polem wiadomości: wyślij je przyciskiem „Dodaj komentarz”.","hasQuestions":"Ta karta ma pytania. Odpowiedz pod nimi i oddaj kartę przyciskiem.","agentColumns":"W toku i Sprawdzanie ustawia agent, gdy naprawdę pracuje nad kartą.","attachmentsHeading":"Załączniki","addImage":"Dodaj plik","attachHint":"albo wklej obraz (Ctrl+V), albo przeciągnij plik (obraz, wideo, dźwięk) na to okno","dropHere":"Upuść plik tutaj, aby go dodać","enlargeImage":"Powiększ obraz {file}","imageMissing":"Brak obrazu","deleteImageLabel":"Usuń plik {file}","deleteImageTitle":"Usuń plik","deleteImageConfirm":"Usunąć plik „{file}”? Zniknie też z wpisów w rozmowie.","chipRemoveTitle":"Usuń ten plik z wiadomości","actChipsLabel":"Do wysłania razem z wiadomością:","newChipsLabel":"Do dodania razem z kartą:","sentSuffix":" (wysłany)","imageWord":"obraz","fileWord":"plik","notImage":"„{name}” nie może być załączony (wolno: PNG, JPEG, GIF, WEBP, MP4, WEBM, MP3, M4A, WAV, OGG)","tooBig":"„{name}” jest za duży (najwyżej {max} MB)","skipped":"Pominięto: {list}.","waitUpload":"Poczekaj, poprzednie wysyłanie jeszcze trwa.","sending":"Wysyłam {n} z {total}…","uploadItem":"„{label}” ({why})","uploadOne":"plik „{label}” nie został wysłany ({why})","uploadMany":"nie wysłano {failed} z {total} plików: {list}","readFailed":"nie udało się odczytać pliku","refuseType":"to nie jest obraz PNG, JPEG, GIF ani WEBP, ani plik MP4, WEBM, MP3, M4A, WAV czy OGG","refuseSize":"plik jest większy niż {max} MB","refuseEmpty":"plik jest pusty","refuseClosed":"wideo i dźwięk nie zostają na zamkniętej karcie","refuseNote":"opis obrazu może mieć najwyżej {max} znaków","refuseBody":"plik jest za duży do wysłania","viewerLabel":"Podgląd obrazu","viewerFail":"Nie udało się wczytać obrazu.","previous":"Poprzedni","next":"Następny","zoomFull":"Rozmiar 100%","zoomFit":"Dopasuj do okna","zoomedLabel":"Obraz w naturalnym rozmiarze, przewijany strzałkami","openNewTab":"Otwórz w nowej karcie","imageOf":"{n} z {total}","mediaFailed":"Ta przeglądarka nie odtworzy tego pliku.","mediaDownload":"Pobierz","mediaRemoveConfirm":"Pliki wideo/audio na tej karcie ({n}) zostaną usunięte na zawsze. Zamknąć kartę?","badAnswer":"nieprawidłowa odpowiedź programu","noConnection":"brak połączenia z programem tablicy","cannotClose":"Tej karty nie da się jeszcze zamknąć jako zrobionej: agent nie rozpisał jej celu ani kryteriów odbioru. Możesz ją oddać do gotowych albo odrzucić.","columnChanged":"Kolumna zmieniła się w międzyczasie. Odświeżyłem tablicę, ułóż karty jeszcze raz.","orderFailed":"Nie udało się zmienić kolejności: {error}","remoteTitle":"Zdalna tablica","remoteTokenPrompt":"Wklej token dostępu do GitHuba. Utwórz token typu „fine-grained”: tylko repozytorium {repo}, uprawnienie Contents: Read and write.","remoteTokenLabel":"Token GitHub","remoteLogin":"Zaloguj","remotePasteToken":"Wklej token.","remoteNoAccess":"Ten token nie ma dostępu do {repo} (GitHub odpowiedział {status}).","remoteCannotConnect":"Nie udało się połączyć z GitHubem. Sprawdź internet i spróbuj jeszcze raz.","remoteTokenExpired":"Token już nie działa (GitHub odpowiedział 401). Wklej nowy token.","remoteNoConnection":"Brak połączenia z GitHubem.","remoteNoConnectionShort":"brak połączenia z GitHubem","remoteRetry":"Spróbuj ponownie","remoteProjects":"Projekty","remoteLogout":"Wyloguj","remoteNoContents":"GitHub nie pokazał zawartości {repo} (HTTP {status}).","remotePickBoard":"Wybierz tablicę:","remoteNoData":"W folderze „{folder}” nie ma jeszcze danych tablicy (data.json). Komputer z tablicą wysyła je przy pierwszej synchronizacji.","remoteDataFailed":"GitHub nie oddał danych tablicy (HTTP {status}).","remoteBadShape":"Plik data.json w folderze „{folder}” ma nieznany kształt.","remoteNoBoards":"W repozytorium {repo} nie ma jeszcze żadnej tablicy.","remoteWriteRefused":"GitHub nie pozwolił zapisać w kolejce (HTTP {status}): token musi mieć uprawnienie Contents: Read and write do {repo}","remoteWriteFailed":"nie udało się zapisać w kolejce na GitHubie (HTTP {status})","waitingBadge":"czeka w kolejce","waitingTitle":"Ta zmiana czeka w kolejce na komputer z tablicą","opLabels":{"move":"przeniesienie","say":"komentarz","claude":"wiadomość do Claude","claude-stop":"zatrzymanie Claude","work-stop":"zatrzymanie sesji roboczej","work-switch":"przełącznik pracy","billing-mode":"zmiana rozliczania","edit":"edycja","new":"nowa karta","order":"kolejność","attach":"obraz","detach":"usunięcie obrazu"},"ageUnderMinute":"mniej niż minuty","ageMinutes":"{min} min","ageHours":"{hours} godz. {min} min","ageDays":"{days} dn.","waitHead":"W kolejce czeka zmian: {count}. Najstarsza od {age}. ","waitSoon":"Komputer z tablicą wprowadza zmiany co 20 sekund.","waitOff":"Komputer z tablicą chyba jest wyłączony: zmiany trafią na tablicę, gdy się włączy.","unknownError":"nieznany błąd","remoteNotApplied":"Komputer z tablicą nie wykonał zmiany. {errors}","remoteStampOffline":"{stamp} (brak połączenia z GitHubem)","remoteTag":"Zdalna tablica · {folder}","remoteStamp":"stan z {time}"}};</script>
 <script>
 (function () {
   'use strict';
@@ -2584,38 +2598,119 @@ window.BOARD_DATA = null;
     else if (dlg.open) $('dlg-close').focus();
   });
 
-  function threadList(entries, t) {
-    var ul = h('ul', 'thread');
-    // Newest first; the key of a picture keeps the entry's place in the file.
-    // On the phone the thread reads like a chat: oldest first, the newest entry last, next to the box that answers it.
-    var order = entries.map(function (e, n) { return { e: e, n: n }; });
-    if (!PHONE.matches) order.reverse();
-    order.forEach(function (x) {
-      var e = x.e;
-      var n = x.n;
-      var li = h('li');
-      var head = h('div', 'thread-head');
-      head.appendChild(h('span', 'thread-who' + (e.from === 'claude' ? ' claude' : ''), e.from === 'owner' ? S.you : S.agent));
-      head.appendChild(h('span', 'thread-date', e.date));
-      li.appendChild(head);
-      if (e.question) {
-        var q = h('div', 'thread-q');
-        q.appendChild(h('b', null, S.questionPrefix));
-        q.appendChild(document.createTextNode(e.question));
-        li.appendChild(q);
+  // The thread as exchanges, oldest first: a run of the owner's entries and the claude entries that follow it. Claude
+  // entries before the owner's first one are an exchange of their own. Each entry keeps its place n in the file.
+  function exchanges(entries) {
+    var out = [];
+    entries.forEach(function (e, n) {
+      var cur = out[out.length - 1];
+      if (!cur || (e.from === 'owner' && cur.claude.length)) {
+        cur = { owner: [], claude: [] };
+        out.push(cur);
       }
-      li.appendChild(h('div', 'thread-text', e.text));
-      if (e.attachments && e.attachments.length) {
-        var pics = h('div', 'thread-att');
-        e.attachments.forEach(function (file) {
-          var key = 'th' + n + '|' + file;
-          pics.appendChild(mediaKind(file) ? player(t, file, key) : thumb(t, file, key));
-        });
-        li.appendChild(pics);
-      }
-      ul.appendChild(li);
+      cur[e.from === 'owner' ? 'owner' : 'claude'].push({ e: e, n: n });
     });
-    return ul;
+    return out;
+  }
+
+  function threadEntry(x, t) {
+    var e = x.e;
+    var div = h('div', 'msg ' + (e.from === 'owner' ? 'owner' : 'claude'));
+    var head = h('div', 'thread-head');
+    head.appendChild(h('span', 'thread-who' + (e.from === 'claude' ? ' claude' : ''), e.from === 'owner' ? S.you : S.agent));
+    head.appendChild(h('span', 'thread-date', e.date));
+    div.appendChild(head);
+    if (e.question) {
+      var q = h('div', 'thread-q');
+      q.appendChild(h('b', null, S.questionPrefix));
+      q.appendChild(document.createTextNode(e.question));
+      div.appendChild(q);
+    }
+    div.appendChild(h('div', 'thread-text', e.text));
+    if (e.attachments && e.attachments.length) {
+      var pics = h('div', 'thread-att');
+      e.attachments.forEach(function (file) {
+        // the key of a picture keeps the entry's place in the file
+        var key = 'th' + x.n + '|' + file;
+        pics.appendChild(mediaKind(file) ? player(t, file, key) : thumb(t, file, key));
+      });
+      div.appendChild(pics);
+    }
+    return div;
+  }
+
+  // The folds of the open card that the owner has opened, by key ('older', 'earlier:' + the file place of the
+  // exchange's first claude entry). They are opened again when a poll redraws the same card; another card or a
+  // closed dialog starts with none.
+  var openFolds = {};
+
+  // A button and, after it, what it opens. The folded part is built when it is opened first (its pictures load then).
+  function threadFold(parent, key, label, build) {
+    var btn = h('button', 'thread-more', label);
+    btn.type = 'button';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('data-fold', key);
+    var body = h('div', 'thread-folded');
+    body.hidden = true;
+    btn.openFold = function (open) {
+      if (open && !body.firstChild) {
+        build(body);
+        loadImages(body);
+      }
+      btn.setAttribute('aria-expanded', String(open));
+      body.hidden = !open;
+      if (open) openFolds[key] = true;
+      else delete openFolds[key];
+      queueNewest();
+    };
+    btn.addEventListener('click', function () { btn.openFold(btn.getAttribute('aria-expanded') !== 'true'); });
+    parent.appendChild(btn);
+    parent.appendChild(body);
+  }
+
+  // After a redraw: the folds the owner had opened are open again (an inner one exists only once its outer one is built).
+  function reopenFolds() {
+    var again = true;
+    while (again) {
+      again = false;
+      Array.prototype.forEach.call(dlgBody.querySelectorAll('button[data-fold]'), function (btn) {
+        if (openFolds[btn.getAttribute('data-fold')] && btn.getAttribute('aria-expanded') !== 'true') {
+          btn.openFold(true);
+          again = true;
+        }
+      });
+    }
+  }
+
+  // The owner's entries, then Claude's last one; Claude's earlier ones are folded between them.
+  function exchangeEl(ex, t) {
+    var box = h('div', 'exchange');
+    ex.owner.forEach(function (x) { box.appendChild(threadEntry(x, t)); });
+    var earlier = ex.claude.slice(0, -1);
+    if (earlier.length) {
+      threadFold(box, 'earlier:' + earlier[0].n, earlier.length === 1 ? S.threadEarlierOne : fmt('threadEarlier', { count: earlier.length }), function (body) {
+        earlier.forEach(function (x) { body.appendChild(threadEntry(x, t)); });
+      });
+    }
+    if (ex.claude.length) box.appendChild(threadEntry(ex.claude[ex.claude.length - 1], t));
+    return box;
+  }
+
+  function threadList(entries, t) {
+    var box = h('div', 'thread');
+    var older = exchanges(entries);
+    var newest = exchangeEl(older.pop(), t);
+    // the entry the owner looks for: the last one of the newest exchange
+    newest.lastElementChild.classList.add('newest');
+    box.appendChild(newest);
+    if (older.length) {
+      var more = h('div', 'thread-fold');
+      threadFold(more, 'older', fmt('threadOlder', { count: older.length }), function (body) {
+        older.reverse().forEach(function (ex) { body.appendChild(exchangeEl(ex, t)); });
+      });
+      box.appendChild(more);
+    }
+    return box;
   }
 
   function detailContent(t) {
@@ -2708,6 +2803,7 @@ window.BOARD_DATA = null;
   }
 
   function renderDetail(t, reset) {
+    if (reset) openFolds = {};
     renderNow(t);
     renderActions(t, reset);
     renderClaudeLine(t);
@@ -2733,6 +2829,7 @@ window.BOARD_DATA = null;
       while (head.firstChild) headBox.appendChild(head.firstChild);
       dlgBody.textContent = '';
       while (scratch.firstChild) dlgBody.appendChild(scratch.firstChild);
+      reopenFolds();
       attsEl.textContent = '';
       attsEl.hidden = !attBox.firstChild;
       while (attBox.firstChild) attsEl.appendChild(attBox.firstChild);
@@ -2740,6 +2837,11 @@ window.BOARD_DATA = null;
       loadImages(attsEl);
       // A kept player loses the keyboard focus while it is moved.
       if (focused && focused.classList.contains('att-media') && focused.isConnected) focused.focus({ preventScroll: true });
+      // The same for a fold button: the new one with the same key takes the focus.
+      if (focused && focused.getAttribute && focused.getAttribute('data-fold') && !focused.isConnected) {
+        var fb = Array.prototype.filter.call(dlgBody.querySelectorAll('button[data-fold]'), function (b) { return b.getAttribute('data-fold') === focused.getAttribute('data-fold'); })[0];
+        if (fb) fb.focus({ preventScroll: true });
+      }
       scroller.scrollTop = reset ? 0 : top;
       if (focusAtt) {
         focusAtt = false;
@@ -2783,10 +2885,9 @@ window.BOARD_DATA = null;
     moreFrom = null;
   }
 
-  // Phone: the newest entry of the thread is the last one; the bar covers the bottom of the scroll area.
+  // Phone: the entry to look at is the last one of the newest exchange; the bar covers the bottom of the scroll area.
   function newestEntry() {
-    var items = dlgBody.querySelectorAll('.thread > li');
-    return items.length ? items[PHONE.matches ? items.length - 1 : 0] : null;
+    return dlgBody.querySelector('.thread .newest');
   }
 
   function barHeight() { return actEl.hidden ? 0 : actEl.offsetHeight; }
@@ -2864,6 +2965,7 @@ window.BOARD_DATA = null;
     closeMore();
     // The closed card stays in the page until the next one opens: its players must not play on unseen.
     Array.prototype.forEach.call(dlg.querySelectorAll('video, audio'), function (m) { m.pause(); });
+    openFolds = {};
     act.gen++;
     act.editing = null;
     act.note = '';
