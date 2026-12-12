@@ -1821,6 +1821,10 @@ window.BOARD_DATA = null;
   // gen counts the times the message box was reset (another card opened, card closed): an answer that arrives
   // for a send of an earlier generation must not touch what the owner types now.
   var act = { editing: null, note: '', answers: {}, key: '', refocus: false, orderFocus: '', pics: [], gen: 0 };
+  // The owner moved on to another field: no later redraw takes the focus back to the place select.
+  document.addEventListener('focusin', function (e) {
+    if (!(e.target.hasAttribute && e.target.hasAttribute('data-place'))) act.orderFocus = '';
+  });
   var actAreas = [];
   var noteEl = null;
   var actChips = null;
@@ -2748,7 +2752,7 @@ window.BOARD_DATA = null;
 
   // The sheet "More" lies over the card (inside its dialog); the card behind it is inert while the sheet is open.
   var moreFrom = null;
-  // What the bar's message said while the sheet is open (a refused tap on "higher" or "lower" is told there, under
+  // What the bar's message said while the sheet is open (a refused place choice is told there, under
   // the sheet, where the owner cannot see it) and the line in the sheet that shows it.
   var moreNote = '';
   var moreMsg = null;
@@ -3224,6 +3228,7 @@ window.BOARD_DATA = null;
       act.note = '';
       act.answers = {};
       act.key = '';
+      act.orderFocus = '';
       clearPics(act.pics);
       dlgBody.classList.remove('editing');
       actMsg.textContent = '';
