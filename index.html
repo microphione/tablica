@@ -213,6 +213,9 @@ body {
 .badge.md { background: var(--md-bg); color: var(--md-fg); }
 .badge.lo { background: var(--lo-bg); color: var(--lo-fg); }
 .badge.blocked { border: 1px solid var(--md-fg); background: transparent; }
+.badge.age { background: transparent; color: var(--muted); }
+.step-since { margin-left: 6px; color: var(--muted); font-size: 0.8rem; font-weight: 400; }
+.link-why { margin-left: 6px; color: var(--muted); font-size: 0.85rem; }
 .badge.ask { background: var(--accent-tint); color: var(--text); }
 .badge.busy { background: var(--accent); color: var(--surface); font-weight: 650; }
 .card-fail { margin: 0 0 8px; font-size: 0.85rem; font-weight: 600; color: var(--hi-fg); overflow-wrap: anywhere; }
@@ -388,6 +391,17 @@ dialog::backdrop { background: var(--backdrop); }
 .dlg-body.editing > h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .dlg-body.editing > .pl-summary { display: none; }
 #new-dlg { width: min(560px, 94vw); }
+#pace-dlg { width: min(640px, 94vw); }
+.pace { display: flex; flex-direction: column; gap: 14px; padding: 14px 20px 18px; }
+.pace h2 { margin: 0; font-size: 1.2rem; }
+.pace h3 { margin: 0 0 6px; font-size: 0.95rem; }
+.pace p, .pace ul { margin: 0; }
+.pace ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.pace-bars { display: flex; align-items: flex-end; gap: 4px; height: 96px; }
+.pace-day { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.pace-bar { display: block; width: 100%; min-height: 2px; background: var(--accent); border-radius: 2px; }
+.pace-d { color: var(--muted); font-size: 0.72rem; }
+.pace-note { color: var(--muted); font-size: 0.9rem; }
 .new-form { display: flex; flex-direction: column; gap: 10px; padding: 14px 20px 18px; }
 .new-form h2 { margin: 0; font-size: 1.2rem; }
 .new-form .act-row { align-items: flex-start; }
@@ -396,6 +410,7 @@ dialog::backdrop { background: var(--backdrop); }
 .board.dragging .col.drop-over { background: var(--accent-tint); }
 /* manual order: the line between two cards where the dragged card lands */
 .cards li { position: relative; }
+.cards li.group-label { margin-top: 4px; padding: 6px 2px 0; border-top: 1px dashed var(--border); color: var(--muted); font-size: 0.8rem; }
 .cards li.mark-before::before, .cards li.mark-after::after {
   content: '';
   position: absolute;
@@ -648,6 +663,7 @@ a.vw-btn { display: inline-flex; align-items: center; text-decoration: none; }
   body { display: block; font-size: 16px; }
   .top { padding: 8px 16px 0; gap: 4px 12px; }
   .top .head-btn { margin-left: auto; }
+  .top .head-btn ~ .head-btn { margin-left: 0; }
   .stamp { flex: 0 0 100%; margin: 0; font-size: 0.75rem; }
   .head-btn, .act-btn { min-height: 44px; padding: 8px 14px; }
   .filters { padding: 4px 16px 8px; gap: 8px; }
@@ -787,6 +803,7 @@ a.vw-btn { display: inline-flex; align-items: center; text-decoration: none; }
 <header class="top">
   <h1 id="page-title"></h1>
   <button type="button" class="head-btn" id="new-btn" data-s="newButton" hidden></button>
+  <button type="button" class="head-btn" id="pace-btn" data-s="paceButton" hidden></button>
   <span class="hint" id="hint" data-s="readOnlyHint" hidden></span>
   <span class="stamp" id="stamp" aria-live="off" data-s="loading"></span>
 </header>
@@ -873,6 +890,16 @@ a.vw-btn { display: inline-flex; align-items: center; text-decoration: none; }
   </form>
 </dialog>
 
+<dialog id="pace-dlg" aria-labelledby="pace-title">
+  <div class="pace" id="pace-body">
+    <h2 id="pace-title"></h2>
+    <div id="pace-content"></div>
+    <div class="act-buttons">
+      <button type="button" class="act-btn" id="pace-close" data-s="close"></button>
+    </div>
+  </div>
+</dialog>
+
 <dialog id="viewer" data-s-label="viewerLabel">
   <div class="vw-stage" id="vw-stage">
     <img class="vw-img" id="vw-img" alt="">
@@ -891,7 +918,7 @@ a.vw-btn { display: inline-flex; align-items: center; text-decoration: none; }
 <script>
 window.BOARD_DATA = null;
 </script>
-<script>window.BOARD_REMOTE = {"repo":"microphione/tablice-dane","branch":"main","locale":"pl","strings":{"newButton":"+ Nowy pomysł","readOnlyHint":"Tylko podgląd. Żeby przesuwać karty, uruchom: node tools/board/serve.mjs","loading":"wczytywanie danych","dataFrom":"dane z {time}","noData":"brak danych","pollBroken":"Automatyczne odświeżanie nie działa w tej przeglądarce: odśwież stronę (F5), aby zobaczyć zmiany.","templateNote":"To jest szablon tablicy, bez danych. Tablica to plik {pageFile} w głównym folderze projektu.","templateBuild":"Uruchom w folderze projektu polecenie: {command}","searchPlaceholder":"Szukaj: numer, tytuł, opis, cel","searchLabel":"Szukaj","anyPriority":"Każdy priorytet","anyType":"Każdy rodzaj","clear":"Wyczyść","showDropped":"Pokaż odrzucone","close":"Zamknij","filtersToggle":"Filtry","filtersToggleCount":"Filtry ({count})","tabsLabel":"Kolumny","workMore":"Szczegóły","moreButton":"Więcej","moreSheetTitle":"Więcej działań","newestJump":"Najnowsze","cancel":"Anuluj","save":"Zapisz","titleLabel":"Tytuł","descriptionLabel":"Opis","typeLabel":"Rodzaj","priorityLabel":"Priorytet","you":"Ty","agent":"Agent","failedPrefix":"Nie udało się: {error}","failedSentence":"Nie udało się: {error}.","status":{"idea":"Pomysły","ready":"Gotowe do wzięcia","in-progress":"W toku","review":"Sprawdzanie","owner":"Czeka na Ciebie","done":"Zrobione","dropped":"Odrzucone"},"priority":{"high":"wysoki","medium":"średni","low":"niski"},"step":{"done":"zrobione","doing":"teraz","todo":"do zrobienia"},"countTitle":"Liczba zadań","emptyColumn":"Brak zadań","showAll":"Pokaż wszystkie ({count})","sortButton":"Sortuj po priorytecie","sortTitle":"Karty w tej kolumnie są ułożone ręcznie. Przywróć kolejność według priorytetu.","sortConfirm":"Wrócić do kolejności według priorytetu w kolumnie „{column}”? Ręczne ułożenie kart w tej kolumnie zostanie utracone.","stepsDoneTitle":"Zrobione kroki","cardNow":"Teraz: {text}","priorityTitle":"Priorytet: {label}","planBadge":"plan {plan}","planTitle":"Pozycja w planie","blockedBadge":"czeka na {ids}","blockedTitle":"Zadania, które muszą być skończone wcześniej","waitUntilBadge":"czeka do {when}","waitUntilTitle":"Żadna sesja nie weźmie tej karty przed tą chwilą","nowWaitUntil":"czeka do {when}","questionsBadge":"pytania: {count}","questionsTitle":"Otwarte pytania do Ciebie","threadBadge":"rozmowa: {count}","threadTitle":"Wpisy w rozmowie na tej karcie","threadEarlier":"Wcześniejsze wiadomości: {count}","threadEarlierOne":"1 wcześniejsza wiadomość","threadOlder":"Wcześniejsza rozmowa ({count})","claudeWriting":"Claude pisze","claudeWritingTitle":"Claude odpowiada teraz na wiadomość z tej karty","claudeWaiting":"czeka na Claude","claudeWaitingTitle":"Claude odpowie, gdy skończy poprzednie wiadomości","agentWaiting":"czeka na agenta","agentWaitingTitle":"Twój wpis jest najnowszy: agent jeszcze na niego nie odpowiedział","stateTitle":"Stan","attachmentsTitle":"Załączniki: {count}","conversation":"Rozmowa","questionPrefix":"Pytanie: ","questionsHeading":"Pytania","stepsHeading":"Kroki ({count})","fullTicket":"Pełne zgłoszenie (po angielsku)","goal":"Cel","context":"Kontekst","scope":"Zakres","outOfScope":"Poza zakresem","acceptance":"Kryteria odbioru","files":"Pliki","verification":"Weryfikacja","dependsOn":"Zależy od","dependents":"Od tego zależą","history":"Historia","ticketFile":"Plik zgłoszenia","noAttachments":"Brak załączników.","nowDecide":"Zdecyduj: przenieś kartę do Gotowe albo Zrobione, albo napisz komentarz.","nowReview":"Agent sprawdza wynik","nowWorking":"Teraz pracuje agent","nowReady":"Czeka na sesję","placeFirst":"Miejsce: pierwsza w kolejce","placeNth":"Miejsce: {n}. w kolejce","nowIdea":"Do decyzji","nowIdeaText":"Pomysł: przenieś do Gotowe, jeśli ma być zrobiony.","nowWait":"Czekasz na odpowiedź agenta na Twój komentarz.","agentWorking":"Nad tą kartą pracuje agent","agentWillSee":"Twój komentarz agent zobaczy przy najbliższym kroku pracy.","moveToReady":"Do gotowych","moveDrop":"Odrzuć","moveOwnerToReady":"Zrobione, oddaję do gotowych","moveBackToIdeas":"Cofnij do pomysłów","moveRestore":"Przywróć do pomysłów","saveAnswer":"Zapisz odpowiedź","addComment":"Dodaj komentarz","typeAnswer":"Wpisz odpowiedź albo uwagę","typeComment":"Wpisz komentarz","sendClaude":"Wyślij do Claude","typeClaude":"Wpisz wiadomość do Claude","edit":"Edytuj","pickColumn":"Wybierz kolumnę","moveButton":"Przenieś","moveToLabel":"Przenieś do…","pickFirst":"Wybierz, dokąd przenieść kartę","placeLabel":"Miejsce w kolumnie","placeOption":"{n} z {total}","yourAnswer":"Twoja odpowiedź","ownerNote":"Twoja ocena lub poprawki","agentNote":"Komentarz dla agenta","claudeRunning":"Claude pisze… ({model})","stop":"Zatrzymaj","claudeQueued":"Claude odpowie na tę kartę po poprzednich wiadomościach (w kolejce: {place})","workRunning":"Sesja robocza trwa od {time}","workStopConfirm":"Zatrzymać trwającą sesję roboczą?","workStopFailed":"Nie udało się teraz zatrzymać sesji: tablica nie mogła potwierdzić, że to jej własna sesja. Spróbuj za minutę albo zatrzymaj ją w Claude Code.","workUntrusted":"Sesja robocza nie może jeszcze ruszyć: otwórz raz folder tego projektu w Claude Code i zaakceptuj pytanie o zaufanie.","workRetry":"Ostatnia próba uruchomienia sesji roboczej się nie udała ({why}). Zostanie ponowiona później.","workFailedHeld":"Ostatnie próby uruchomienia sesji roboczej się nie udały ({why}). Nic się nie uruchomi, dopóki nie przeniesiesz karty albo nie napiszesz na karcie.","workWhyLimit":"osiągnięto limit użycia","workWhyLogin":"Claude nie jest zalogowany","workWhyMissing":"nie znaleziono programu claude","workWhyFailed":"sesja zakończyła się błędem","workStalled":"Sesja robocza teraz nie rusza: ostatnia skończyła się bez przeniesienia żadnej karty. Nic się nie uruchomi, dopóki nie przeniesiesz karty albo nie napiszesz na karcie.","workStopped":"Sesja robocza teraz nie rusza: ostatnia została zatrzymana. Czeka na Ciebie: wyłączenie i ponowne włączenie pracy uruchomi ją od razu, tak samo jak przeniesiona karta albo Twoje słowo na karcie.","workRunningApi":"Sesja robocza trwa od {time} na kluczu API","workWrongCredential":"Sesja użyła niewłaściwego rozliczenia i została zatrzymana.","workLastKeyEmpty":"Ostatnia sesja przerwana: na kluczu API skończyły się środki.","workNow":"teraz","workNextTry":"Następna próba: {time}.","workRetryAt":"Ostatnia próba uruchomienia sesji roboczej się nie udała ({why}). Następna próba: {time}.","workFailedWait":"Ostatnie próby uruchomienia sesji roboczej się nie udały ({why}).","workStalledWait":"Sesja robocza teraz nie rusza: ostatnia skończyła się bez przeniesienia żadnej karty.","workSooner":"Wcześniej ruszy po przeniesieniu karty albo Twoim słowie na karcie, a wyłączenie i ponowne włączenie pracy uruchomi ją od razu.","workLeftOpen":"Ostatnia sesja robocza skończyła się i zostawiła te karty w toku lub w sprawdzaniu: {cards}.","workLeftAgents":"Ostatnia sesja robocza zostawiła otwarte te karty: {cards}. Jej agenci w tle zostali zatrzymani po przekroczeniu limitu czekania.","workLeftSilent":"Ostatnia sesja robocza zostawiła otwarte te karty: {cards}. Przez {minutes} min niczego nie zapisała, więc tablica ją zatrzymała.","workLeftCut":"Ostatnia sesja robocza zostawiła otwarte te karty: {cards}. Została przerwana z zewnątrz.","workAdopted":"Przejęła te karty, bo nikt się nimi nie zajmował: {cards}.","workStaleOff":"Te karty są w toku lub w sprawdzaniu, a nikt się nimi nie zajmuje: {cards}.","workReturned":"Te karty wróciły do gotowych niedokończone: {cards}.","workWhySilent":"przez {minutes} min niczego nie zapisała, więc tablica ją zatrzymała","workWhySilentNoMinutes":"niczego nie zapisała, więc tablica ją zatrzymała","waitKeyMissing":"Sesje tablicy nie ruszają: nie można odczytać pliku z kluczem API na tamtym komputerze.","waitKeyEmpty":"Sesje tablicy nie ruszają: na kluczu API skończyły się środki.","waitCreditLow":"Sesje tablicy nie ruszają: kredyt API jest poniżej rezerwy.","billWeekly":"Limit tygodniowy: zużyte {percent} %, odnowi się {reset}","billWeeklyNoReset":"Limit tygodniowy: zużyte {percent} %","billWeeklyNone":"Limit tygodniowy: jeszcze nie odczytany","billUnreadable":"nie udało się odczytać","billRead":"odczyt z {time}","billWarn":"Uwaga","billDays":["nd.","pon.","wt.","śr.","czw.","pt.","sob."],"billApi":"API: zostało około {left} $ z {credit} $","billUnknown":"Nieliczone przerwane sesje: {n}","billApiEmpty":"API: na kluczu skończyły się środki","billApiNoKey":"API: brak klucza na tym komputerze","billViaSub":"Sesje tablicy idą na abonament","billViaApi":"Sesje tablicy idą na klucz API","billMode":"Rozliczanie","billModeSub":"Abonament","billModeAuto":"Samoczynnie od {threshold} %","billModeApi":"Klucz API","billApiConfirm":"Sesje tablicy będą płatne z kredytu API, dopóki tego nie zmienisz.","workSwitchLabel":"Agenci pracują nad tym projektem","workSwitchOn":"Włączone","workSwitchOff":"Wyłączone","workSwitchedOff":"Wyłączone: tablica nie uruchamia sesji.","workSwitchWaits":"czeka na komputer","workSwitchConfirm":"To zatrzyma trwającą sesję.","aliveOk":"Komputer połączony","aliveStale":"Brak kontaktu od {time} (serwer tablicy nie działa albo komputer jest offline)","aliveNone":"Brak znaku życia (program tablicy na tamtym komputerze jest starszy)","ovNotAllowed":"Sesje robocze nie są dozwolone na tamtym komputerze","ovIdle":"Włączone, żadna sesja nie trwa","ovLastKnown":"Ostatnio znany stan: {state}","ovCounts":"Gotowe: {ready} · Czekają na Ciebie: {waiting}","ovOpen":"Otwórz tablicę","newTitle":"Nowy pomysł","newSubmit":"Dodaj pomysł","needTitleSummary":"wpisz tytuł i opis","cardAddedNote":"Karta {id} została dodana, ale {error}. Pliki, które się nie wysłały, czekają pod polem wiadomości: wyślij je przyciskiem „Dodaj komentarz”.","hasQuestions":"Ta karta ma pytania. Odpowiedz pod nimi i oddaj kartę przyciskiem.","agentColumns":"W toku i Sprawdzanie ustawia agent, gdy naprawdę pracuje nad kartą.","attachmentsHeading":"Załączniki","addImage":"Dodaj plik","attachHint":"albo wklej obraz (Ctrl+V), albo przeciągnij plik (obraz, wideo, dźwięk) na to okno","dropHere":"Upuść plik tutaj, aby go dodać","enlargeImage":"Powiększ obraz {file}","imageMissing":"Brak obrazu","deleteImageLabel":"Usuń plik {file}","deleteImageTitle":"Usuń plik","deleteImageConfirm":"Usunąć plik „{file}”? Zniknie też z wpisów w rozmowie.","chipRemoveTitle":"Usuń ten plik z wiadomości","actChipsLabel":"Do wysłania razem z wiadomością:","newChipsLabel":"Do dodania razem z kartą:","sentSuffix":" (wysłany)","imageWord":"obraz","fileWord":"plik","notImage":"„{name}” nie może być załączony (wolno: PNG, JPEG, GIF, WEBP, MP4, WEBM, MP3, M4A, WAV, OGG)","tooBig":"„{name}” jest za duży (najwyżej {max} MB)","skipped":"Pominięto: {list}.","waitUpload":"Poczekaj, poprzednie wysyłanie jeszcze trwa.","sending":"Wysyłam {n} z {total}…","uploadItem":"„{label}” ({why})","uploadOne":"plik „{label}” nie został wysłany ({why})","uploadMany":"nie wysłano {failed} z {total} plików: {list}","readFailed":"nie udało się odczytać pliku","refuseType":"to nie jest obraz PNG, JPEG, GIF ani WEBP, ani plik MP4, WEBM, MP3, M4A, WAV czy OGG","refuseSize":"plik jest większy niż {max} MB","refuseEmpty":"plik jest pusty","refuseClosed":"wideo i dźwięk nie zostają na zamkniętej karcie","refuseNote":"opis obrazu może mieć najwyżej {max} znaków","refuseBody":"plik jest za duży do wysłania","viewerLabel":"Podgląd obrazu","viewerFail":"Nie udało się wczytać obrazu.","previous":"Poprzedni","next":"Następny","zoomFull":"Rozmiar 100%","zoomFit":"Dopasuj do okna","zoomedLabel":"Obraz w naturalnym rozmiarze, przewijany strzałkami","openNewTab":"Otwórz w nowej karcie","imageOf":"{n} z {total}","mediaFailed":"Ta przeglądarka nie odtworzy tego pliku.","mediaDownload":"Pobierz","mediaRemoveConfirm":"Pliki wideo/audio na tej karcie ({n}) zostaną usunięte na zawsze. Zamknąć kartę?","badAnswer":"nieprawidłowa odpowiedź programu","noConnection":"brak połączenia z programem tablicy","cannotClose":"Tej karty nie da się jeszcze zamknąć jako zrobionej: agent nie rozpisał jej celu ani kryteriów odbioru. Możesz ją oddać do gotowych albo odrzucić.","columnChanged":"Kolumna zmieniła się w międzyczasie. Odświeżyłem tablicę, ułóż karty jeszcze raz.","orderFailed":"Nie udało się zmienić kolejności: {error}","remoteTitle":"Zdalna tablica","remoteTokenPrompt":"Wklej token dostępu do GitHuba. Utwórz token typu „fine-grained”: tylko repozytorium {repo}, uprawnienie Contents: Read and write.","remoteTokenLabel":"Token GitHub","remoteLogin":"Zaloguj","remotePasteToken":"Wklej token.","remoteNoAccess":"Ten token nie ma dostępu do {repo} (GitHub odpowiedział {status}).","remoteCannotConnect":"Nie udało się połączyć z GitHubem. Sprawdź internet i spróbuj jeszcze raz.","remoteTokenExpired":"Token już nie działa (GitHub odpowiedział 401). Wklej nowy token.","remoteNoConnection":"Brak połączenia z GitHubem.","remoteNoConnectionShort":"brak połączenia z GitHubem","remoteRetry":"Spróbuj ponownie","remoteProjects":"Projekty","remoteLogout":"Wyloguj","remoteNoContents":"GitHub nie pokazał zawartości {repo} (HTTP {status}).","remotePickBoard":"Wybierz tablicę:","remoteNoData":"W folderze „{folder}” nie ma jeszcze danych tablicy (data.json). Komputer z tablicą wysyła je przy pierwszej synchronizacji.","remoteDataFailed":"GitHub nie oddał danych tablicy (HTTP {status}).","remoteBadShape":"Plik data.json w folderze „{folder}” ma nieznany kształt.","remoteNoBoards":"W repozytorium {repo} nie ma jeszcze żadnej tablicy.","remoteWriteRefused":"GitHub nie pozwolił zapisać w kolejce (HTTP {status}): token musi mieć uprawnienie Contents: Read and write do {repo}","remoteWriteFailed":"nie udało się zapisać w kolejce na GitHubie (HTTP {status})","waitingBadge":"czeka w kolejce","waitingTitle":"Ta zmiana czeka w kolejce na komputer z tablicą","opLabels":{"move":"przeniesienie","say":"komentarz","claude":"wiadomość do Claude","claude-stop":"zatrzymanie Claude","work-stop":"zatrzymanie sesji roboczej","work-switch":"przełącznik pracy","billing-mode":"zmiana rozliczania","edit":"edycja","new":"nowa karta","order":"kolejność","attach":"obraz","detach":"usunięcie obrazu"},"ageUnderMinute":"mniej niż minuty","ageMinutes":"{min} min","ageHours":"{hours} godz. {min} min","ageDays":"{days} dn.","waitHead":"W kolejce czeka zmian: {count}. Najstarsza od {age}. ","waitSoon":"Komputer z tablicą wprowadza zmiany co 20 sekund.","waitOff":"Komputer z tablicą chyba jest wyłączony: zmiany trafią na tablicę, gdy się włączy.","unknownError":"nieznany błąd","remoteNotApplied":"Komputer z tablicą nie wykonał zmiany. {errors}","remoteStampOffline":"{stamp} (brak połączenia z GitHubem)","remoteTag":"Zdalna tablica · {folder}","remoteStamp":"stan z {time}"}};</script>
+<script>window.BOARD_REMOTE = {"repo":"microphione/tablice-dane","branch":"main","locale":"pl","strings":{"newButton":"+ Nowy pomysł","readOnlyHint":"Tylko podgląd. Żeby przesuwać karty, uruchom: node tools/board/serve.mjs","loading":"wczytywanie danych","dataFrom":"dane z {time}","noData":"brak danych","pollBroken":"Automatyczne odświeżanie nie działa w tej przeglądarce: odśwież stronę (F5), aby zobaczyć zmiany.","templateNote":"To jest szablon tablicy, bez danych. Tablica to plik {pageFile} w głównym folderze projektu.","templateBuild":"Uruchom w folderze projektu polecenie: {command}","searchPlaceholder":"Szukaj: numer, tytuł, opis, cel","searchLabel":"Szukaj","anyPriority":"Każdy priorytet","anyType":"Każdy rodzaj","clear":"Wyczyść","showDropped":"Pokaż odrzucone","close":"Zamknij","filtersToggle":"Filtry","filtersToggleCount":"Filtry ({count})","tabsLabel":"Kolumny","workMore":"Szczegóły","moreButton":"Więcej","moreSheetTitle":"Więcej działań","newestJump":"Najnowsze","cancel":"Anuluj","save":"Zapisz","titleLabel":"Tytuł","descriptionLabel":"Opis","typeLabel":"Rodzaj","priorityLabel":"Priorytet","you":"Ty","agent":"Agent","failedPrefix":"Nie udało się: {error}","failedSentence":"Nie udało się: {error}.","status":{"idea":"Pomysły","ready":"Gotowe do wzięcia","in-progress":"W toku","review":"Sprawdzanie","owner":"Czeka na Ciebie","done":"Zrobione","dropped":"Odrzucone"},"priority":{"high":"wysoki","medium":"średni","low":"niski"},"step":{"done":"zrobione","doing":"teraz","todo":"do zrobienia"},"countTitle":"Liczba zadań","emptyColumn":"Brak zadań","showAll":"Pokaż wszystkie ({count})","sortButton":"Sortuj po priorytecie","sortTitle":"Karty w tej kolumnie są ułożone ręcznie. Przywróć kolejność według priorytetu.","sortConfirm":"Wrócić do kolejności według priorytetu w kolumnie „{column}”? Ręczne ułożenie kart w tej kolumnie zostanie utracone.","stepsDoneTitle":"Zrobione kroki","cardNow":"Teraz: {text}","priorityTitle":"Priorytet: {label}","planBadge":"plan {plan}","planTitle":"Pozycja w planie","blockedBadge":"czeka na {ids}","blockedTitle":"Zadania, które muszą być skończone wcześniej","waitUntilBadge":"czeka do {when}","waitUntilTitle":"Żadna sesja nie weźmie tej karty przed tą chwilą","nowWaitUntil":"czeka do {when}","questionsBadge":"pytania: {count}","questionsTitle":"Otwarte pytania do Ciebie","threadBadge":"rozmowa: {count}","threadTitle":"Wpisy w rozmowie na tej karcie","threadEarlier":"Wcześniejsze wiadomości: {count}","threadEarlierOne":"1 wcześniejsza wiadomość","threadOlder":"Wcześniejsza rozmowa ({count})","claudeWriting":"Claude pisze","claudeWritingTitle":"Claude odpowiada teraz na wiadomość z tej karty","claudeWaiting":"czeka na Claude","claudeWaitingTitle":"Claude odpowie, gdy skończy poprzednie wiadomości","agentWaiting":"czeka na agenta","agentWaitingTitle":"Twój wpis jest najnowszy: agent jeszcze na niego nie odpowiedział","stateTitle":"Stan","attachmentsTitle":"Załączniki: {count}","conversation":"Rozmowa","questionPrefix":"Pytanie: ","questionsHeading":"Pytania","stepsHeading":"Kroki ({count})","fullTicket":"Pełne zgłoszenie (po angielsku)","goal":"Cel","context":"Kontekst","scope":"Zakres","outOfScope":"Poza zakresem","acceptance":"Kryteria odbioru","files":"Pliki","verification":"Weryfikacja","dependsOn":"Zależy od","dependents":"Od tego zależą","history":"Historia","ticketFile":"Plik zgłoszenia","noAttachments":"Brak załączników.","nowDecide":"Zdecyduj: przenieś kartę do Gotowe albo Zrobione, albo napisz komentarz.","nowReview":"Agent sprawdza wynik","nowWorking":"Teraz pracuje agent","nowReady":"Czeka na sesję","placeFirst":"Miejsce: pierwsza w kolejce","placeNth":"Miejsce: {n}. w kolejce","nowIdea":"Do decyzji","nowIdeaText":"Pomysł: przenieś do Gotowe, jeśli ma być zrobiony.","nowWait":"Czekasz na odpowiedź agenta na Twój komentarz.","agentWorking":"Nad tą kartą pracuje agent","agentWillSee":"Twój komentarz agent zobaczy przy najbliższym kroku pracy.","moveToReady":"Do gotowych","moveDrop":"Odrzuć","moveOwnerToReady":"Zrobione, oddaję do gotowych","moveBackToIdeas":"Cofnij do pomysłów","moveRestore":"Przywróć do pomysłów","saveAnswer":"Zapisz odpowiedź","addComment":"Dodaj komentarz","typeAnswer":"Wpisz odpowiedź albo uwagę","typeComment":"Wpisz komentarz","sendClaude":"Wyślij do Claude","typeClaude":"Wpisz wiadomość do Claude","edit":"Edytuj","pickColumn":"Wybierz kolumnę","moveButton":"Przenieś","moveToLabel":"Przenieś do…","pickFirst":"Wybierz, dokąd przenieść kartę","placeLabel":"Miejsce w kolumnie","placeOption":"{n} z {total}","yourAnswer":"Twoja odpowiedź","ownerNote":"Twoja ocena lub poprawki","agentNote":"Komentarz dla agenta","claudeRunning":"Claude pisze… ({model})","stop":"Zatrzymaj","claudeQueued":"Claude odpowie na tę kartę po poprzednich wiadomościach (w kolejce: {place})","workRunning":"Sesja robocza trwa od {time}","workStopConfirm":"Zatrzymać trwającą sesję roboczą?","workStopFailed":"Nie udało się teraz zatrzymać sesji: tablica nie mogła potwierdzić, że to jej własna sesja. Spróbuj za minutę albo zatrzymaj ją w Claude Code.","workUntrusted":"Sesja robocza nie może jeszcze ruszyć: otwórz raz folder tego projektu w Claude Code i zaakceptuj pytanie o zaufanie.","workRetry":"Ostatnia próba uruchomienia sesji roboczej się nie udała ({why}). Zostanie ponowiona później.","workFailedHeld":"Ostatnie próby uruchomienia sesji roboczej się nie udały ({why}). Nic się nie uruchomi, dopóki nie przeniesiesz karty albo nie napiszesz na karcie.","workWhyLimit":"osiągnięto limit użycia","workWhyLogin":"Claude nie jest zalogowany","workWhyMissing":"nie znaleziono programu claude","workWhyFailed":"sesja zakończyła się błędem","workStalled":"Sesja robocza teraz nie rusza: ostatnia skończyła się bez przeniesienia żadnej karty. Nic się nie uruchomi, dopóki nie przeniesiesz karty albo nie napiszesz na karcie.","workStopped":"Sesja robocza teraz nie rusza: ostatnia została zatrzymana. Czeka na Ciebie: wyłączenie i ponowne włączenie pracy uruchomi ją od razu, tak samo jak przeniesiona karta albo Twoje słowo na karcie.","workUpdating":"Trwa aktualizacja tablicy. Sesja robocza teraz nie rusza; ruszy ponownie po aktualizacji.","workWoundDown":"Sesja dokończyła krok przed aktualizacją tablicy; następna sesja podejmie kartę.","workRunningApi":"Sesja robocza trwa od {time} na kluczu API","workWrongCredential":"Sesja użyła niewłaściwego rozliczenia i została zatrzymana.","workLastKeyEmpty":"Ostatnia sesja przerwana: na kluczu API skończyły się środki.","workNow":"teraz","workNextTry":"Następna próba: {time}.","workRetryAt":"Ostatnia próba uruchomienia sesji roboczej się nie udała ({why}). Następna próba: {time}.","workFailedWait":"Ostatnie próby uruchomienia sesji roboczej się nie udały ({why}).","workStalledWait":"Sesja robocza teraz nie rusza: ostatnia skończyła się bez przeniesienia żadnej karty.","workSooner":"Wcześniej ruszy po przeniesieniu karty albo Twoim słowie na karcie, a wyłączenie i ponowne włączenie pracy uruchomi ją od razu.","workLeftOpen":"Ostatnia sesja robocza skończyła się i zostawiła te karty w toku lub w sprawdzaniu: {cards}.","workLeftAgents":"Ostatnia sesja robocza zostawiła otwarte te karty: {cards}. Jej agenci w tle zostali zatrzymani po przekroczeniu limitu czekania.","workLeftSilent":"Ostatnia sesja robocza zostawiła otwarte te karty: {cards}. Przez {minutes} min niczego nie zapisała, więc tablica ją zatrzymała.","workLeftCut":"Ostatnia sesja robocza zostawiła otwarte te karty: {cards}. Została przerwana z zewnątrz.","workAdopted":"Przejęła te karty, bo nikt się nimi nie zajmował: {cards}.","workStaleOff":"Te karty są w toku lub w sprawdzaniu, a nikt się nimi nie zajmuje: {cards}.","workReturned":"Te karty wróciły do gotowych niedokończone: {cards}.","workWhySilent":"przez {minutes} min niczego nie zapisała, więc tablica ją zatrzymała","workWhySilentNoMinutes":"niczego nie zapisała, więc tablica ją zatrzymała","waitKeyMissing":"Sesje tablicy nie ruszają: nie można odczytać pliku z kluczem API na tamtym komputerze.","waitKeyEmpty":"Sesje tablicy nie ruszają: na kluczu API skończyły się środki.","waitCreditLow":"Sesje tablicy nie ruszają: kredyt API jest poniżej rezerwy.","billWeekly":"Limit tygodniowy: zużyte {percent} %, odnowi się {reset}","billWeeklyNoReset":"Limit tygodniowy: zużyte {percent} %","billWeeklyNone":"Limit tygodniowy: jeszcze nie odczytany","billUnreadable":"nie udało się odczytać","billRead":"odczyt z {time}","billWarn":"Uwaga","billDays":["nd.","pon.","wt.","śr.","czw.","pt.","sob."],"billApi":"API: zostało około {left} $ z {credit} $","billUnknown":"Nieliczone przerwane sesje: {n}","billApiEmpty":"API: na kluczu skończyły się środki","billApiNoKey":"API: brak klucza na tym komputerze","billViaSub":"Sesje tablicy idą na abonament","billViaApi":"Sesje tablicy idą na klucz API","billMode":"Rozliczanie","billModeSub":"Abonament","billModeAuto":"Samoczynnie od {threshold} %","billModeApi":"Klucz API","billApiConfirm":"Sesje tablicy będą płatne z kredytu API, dopóki tego nie zmienisz.","workSwitchLabel":"Agenci pracują nad tym projektem","workSwitchOn":"Włączone","workSwitchOff":"Wyłączone","workSwitchedOff":"Wyłączone: tablica nie uruchamia sesji.","workSwitchWaits":"czeka na komputer","workSwitchConfirm":"To zatrzyma trwającą sesję.","aliveOk":"Komputer połączony","aliveStale":"Brak kontaktu od {time} (serwer tablicy nie działa albo komputer jest offline)","aliveNone":"Brak znaku życia (program tablicy na tamtym komputerze jest starszy)","ovNotAllowed":"Sesje robocze nie są dozwolone na tamtym komputerze","ovIdle":"Włączone, żadna sesja nie trwa","ovLastKnown":"Ostatnio znany stan: {state}","ovCounts":"Gotowe: {ready} · Czekają na Ciebie: {waiting}","ovOpen":"Otwórz tablicę","newTitle":"Nowy pomysł","newSubmit":"Dodaj pomysł","needTitleSummary":"wpisz tytuł i opis","cardAddedNote":"Karta {id} została dodana, ale {error}. Pliki, które się nie wysłały, czekają pod polem wiadomości: wyślij je przyciskiem „Dodaj komentarz”.","hasQuestions":"Ta karta ma pytania. Odpowiedz pod nimi i oddaj kartę przyciskiem.","agentColumns":"W toku i Sprawdzanie ustawia agent, gdy naprawdę pracuje nad kartą.","attachmentsHeading":"Załączniki","addImage":"Dodaj plik","attachHint":"albo wklej obraz (Ctrl+V), albo przeciągnij plik (obraz, wideo, dźwięk) na to okno","dropHere":"Upuść plik tutaj, aby go dodać","enlargeImage":"Powiększ obraz {file}","imageMissing":"Brak obrazu","deleteImageLabel":"Usuń plik {file}","deleteImageTitle":"Usuń plik","deleteImageConfirm":"Usunąć plik „{file}”? Zniknie też z wpisów w rozmowie.","chipRemoveTitle":"Usuń ten plik z wiadomości","actChipsLabel":"Do wysłania razem z wiadomością:","newChipsLabel":"Do dodania razem z kartą:","sentSuffix":" (wysłany)","imageWord":"obraz","fileWord":"plik","notImage":"„{name}” nie może być załączony (wolno: PNG, JPEG, GIF, WEBP, MP4, WEBM, MP3, M4A, WAV, OGG)","tooBig":"„{name}” jest za duży (najwyżej {max} MB)","skipped":"Pominięto: {list}.","waitUpload":"Poczekaj, poprzednie wysyłanie jeszcze trwa.","sending":"Wysyłam {n} z {total}…","uploadItem":"„{label}” ({why})","uploadOne":"plik „{label}” nie został wysłany ({why})","uploadMany":"nie wysłano {failed} z {total} plików: {list}","readFailed":"nie udało się odczytać pliku","refuseType":"to nie jest obraz PNG, JPEG, GIF ani WEBP, ani plik MP4, WEBM, MP3, M4A, WAV czy OGG","refuseSize":"plik jest większy niż {max} MB","refuseEmpty":"plik jest pusty","refuseClosed":"wideo i dźwięk nie zostają na zamkniętej karcie","refuseNote":"opis obrazu może mieć najwyżej {max} znaków","refuseBody":"plik jest za duży do wysłania","viewerLabel":"Podgląd obrazu","viewerFail":"Nie udało się wczytać obrazu.","previous":"Poprzedni","next":"Następny","zoomFull":"Rozmiar 100%","zoomFit":"Dopasuj do okna","zoomedLabel":"Obraz w naturalnym rozmiarze, przewijany strzałkami","openNewTab":"Otwórz w nowej karcie","imageOf":"{n} z {total}","mediaFailed":"Ta przeglądarka nie odtworzy tego pliku.","mediaDownload":"Pobierz","mediaRemoveConfirm":"Pliki wideo/audio na tej karcie ({n}) zostaną usunięte na zawsze. Zamknąć kartę?","badAnswer":"nieprawidłowa odpowiedź programu","noConnection":"brak połączenia z programem tablicy","cannotClose":"Tej karty nie da się jeszcze zamknąć jako zrobionej: agent nie rozpisał jej celu ani kryteriów odbioru. Możesz ją oddać do gotowych albo odrzucić.","columnChanged":"Kolumna zmieniła się w międzyczasie. Odświeżyłem tablicę, ułóż karty jeszcze raz.","orderFailed":"Nie udało się zmienić kolejności: {error}","remoteTitle":"Zdalna tablica","remoteTokenPrompt":"Wklej token dostępu do GitHuba. Utwórz token typu „fine-grained”: tylko repozytorium {repo}, uprawnienie Contents: Read and write.","remoteTokenLabel":"Token GitHub","remoteLogin":"Zaloguj","remotePasteToken":"Wklej token.","remoteNoAccess":"Ten token nie ma dostępu do {repo} (GitHub odpowiedział {status}).","remoteCannotConnect":"Nie udało się połączyć z GitHubem. Sprawdź internet i spróbuj jeszcze raz.","remoteTokenExpired":"Token już nie działa (GitHub odpowiedział 401). Wklej nowy token.","remoteNoConnection":"Brak połączenia z GitHubem.","remoteNoConnectionShort":"brak połączenia z GitHubem","remoteRetry":"Spróbuj ponownie","remoteProjects":"Projekty","remoteLogout":"Wyloguj","remoteNoContents":"GitHub nie pokazał zawartości {repo} (HTTP {status}).","remotePickBoard":"Wybierz tablicę:","remoteNoData":"W folderze „{folder}” nie ma jeszcze danych tablicy (data.json). Komputer z tablicą wysyła je przy pierwszej synchronizacji.","remoteDataFailed":"GitHub nie oddał danych tablicy (HTTP {status}).","remoteBadShape":"Plik data.json w folderze „{folder}” ma nieznany kształt.","remoteNoBoards":"W repozytorium {repo} nie ma jeszcze żadnej tablicy.","remoteWriteRefused":"GitHub nie pozwolił zapisać w kolejce (HTTP {status}): token musi mieć uprawnienie Contents: Read and write do {repo}","remoteWriteFailed":"nie udało się zapisać w kolejce na GitHubie (HTTP {status})","waitingBadge":"czeka w kolejce","waitingTitle":"Ta zmiana czeka w kolejce na komputer z tablicą","opLabels":{"move":"przeniesienie","say":"komentarz","claude":"wiadomość do Claude","claude-stop":"zatrzymanie Claude","work-stop":"zatrzymanie sesji roboczej","work-switch":"przełącznik pracy","billing-mode":"zmiana rozliczania","edit":"edycja","new":"nowa karta","order":"kolejność","attach":"obraz","detach":"usunięcie obrazu"},"reasonFree":"wolna, czeka na sesję","reasonPrepare":"do przygotowania: {what}","reasonPrepareTitle":"Sesja robocza dopisze to, czego brakuje, zanim weźmie kartę","missing":{"files":"pliki","steps":"kroki","goal":"cel","acceptance":"kryteria odbioru"},"reasonFiles":"dzieli pliki z kartą w toku: {ids}","reasonFilesVia":"dzieli pliki tylko przez zbyt szeroki wpis: {ids}","viaLine":"przez zbyt szeroki wpis karty {id}","viaMore":"+{n}","idleBadge":"nikt jej nie wziął od {days} dn.","idleTitle":"Nikt nie wziął tej wolnej karty od kilku dni","wideBadge":"zbyt szeroki wpis plików","linkNoReasonBadge":"brak powodu zależności od {ids}","columnAgeHours":"stoi już {n} godz.","columnAgeDays":"stoi już {n} dn.","columnAgeApprox":"stoi już około {n} dn.","columnAgeMinutes":"stoi już {n} min","columnAgeToday":"od dziś","narrowFiles":"zawęzić pliki","columnAgeApproxTitle":"Ten ruch nie ma godziny, więc wiek liczy się w pełnych dniach","linkBehaviour":"działanie","linkFiles":"zależność plików","linkNoReason":"brak powodu zależności","stepSince":"od {time}","waitingDivider":"Czekające: do wzięcia, gdy skończy się oczekiwanie","orderKeptWaiting":"{id} czeka, więc zostaje pod kartami do wzięcia teraz. Miejsce, które jej dałeś, liczy się, gdy oczekiwanie się skończy.","orderKeptFree":"{id} można wziąć od razu, więc zostaje nad czekającymi kartami, na końcu kart do wzięcia teraz.","paceButton":"Szybkość pracy","paceTitle":"Szybkość pracy z ostatnich {days} dni","paceDone":"Karty ukończone każdego dnia","paceMedian":"Mediana czasu od rozpoczęcia do ukończenia: {time}","paceHours":"{n} godz.","paceShares":"Udział czasu w każdej kolumnie","paceShare":"{column}: {percent} %","paceApprox":"{n} kart ma wpisy bez godziny; ich udział jest przybliżony.","paceLeftOut":"Pominięto {n} bez godziny.","paceNoTime":"Brak jeszcze danych z godziną: pominięto {n} ukończonych kart.","paceNone":"W tych {days} dniach nie ukończono żadnej karty.","ageUnderMinute":"mniej niż minuty","ageMinutes":"{min} min","ageHours":"{hours} godz. {min} min","ageDays":"{days} dn.","waitHead":"W kolejce czeka zmian: {count}. Najstarsza od {age}. ","waitSoon":"Komputer z tablicą wprowadza zmiany co 20 sekund.","waitOff":"Komputer z tablicą chyba jest wyłączony: zmiany trafią na tablicę, gdy się włączy.","unknownError":"nieznany błąd","remoteNotApplied":"Komputer z tablicą nie wykonał zmiany. {errors}","remoteStampOffline":"{stamp} (brak połączenia z GitHubem)","remoteTag":"Zdalna tablica · {folder}","remoteStamp":"stan z {time}"}};</script>
 <script>
 (function () {
   'use strict';
@@ -1562,11 +1589,14 @@ window.BOARD_DATA = null;
     var why = Object.prototype.hasOwnProperty.call(whys, reason) ? whys[reason] : undefined;
     var code = work.waiting;
     if (code === 'untrusted') return { text: S.workUntrusted };
+    if (code === 'updating') return { text: S.workUpdating };
     if (code === 'api-key-missing') return { text: S.waitKeyMissing };
     if (code === 'api-key-empty') return { text: S.waitKeyEmpty };
     if (code === 'api-credit-low') return { text: S.waitCreditLow };
     if (failed && reason === 'wrong-credential' && (code === 'retry-wait' || code === 'stalled')) return { text: S.workWrongCredential };
     if (reason === 'api-key-empty') return { text: S.workLastKeyEmpty };
+    // A session a board update asked to stop is neither a failure nor an unfinished end: the next one takes its card at once.
+    if (reason === 'wound-down' && ['ready', 'orphan', 'stalled', 'retry-wait', 'unfinished-wait'].indexOf(code) !== -1) return { text: S.workWoundDown };
     // An unfinished end: the last session left cards open. The wait of the board is "unfinished-wait"; "ready" and
     // "orphan" are what the last check said before the session that has just ended.
     var unfinished = reason === 'left-open' || reason === 'agents-stopped' || reason === 'cut' || (reason === 'silent' && last.unfinished === true);
@@ -1965,6 +1995,78 @@ window.BOARD_DATA = null;
   function columnTickets(status) {
     return data.tickets.filter(function (t) { return t.status === status; }).sort(byColumnOrder);
   }
+
+  // A ready card whose reason at `now` is a wait: a date, another card or shared files (a card to prepare waits for nothing).
+  // A card of a build without the queue fields has no reason and is never waiting.
+  function waitsNow(t, now) {
+    var reason = reasonNow(t, now);
+    return reason === 'date' || reason === 'card' || reason === 'files';
+  }
+  // The column as it is drawn. Ready: the cards that can be taken first, the waiting ones after them, each group in the hand
+  // order (the page's copy of readyOrder in queue.mjs). Every other column: the hand order, which is what /api/order gets.
+  function shownTickets(status, now) {
+    var all = columnTickets(status);
+    if (status !== 'ready') return all;
+    var at = now === undefined ? Date.now() : now;
+    return all.filter(function (t) { return !waitsNow(t, at); }).concat(all.filter(function (t) { return waitsNow(t, at); }));
+  }
+  function idOf(t) { return t.id; }
+  // Where the label above the waiting cards goes in a drawn ready column: the place of its first waiting card when a card
+  // that can be taken stands above it, else -1 (no waiting card, or only waiting cards).
+  function waitingLabelAt(list, now) {
+    for (var i = 0; i < list.length; i++) if (waitsNow(list[i], now)) return i > 0 ? i : -1;
+    return -1;
+  }
+
+  // The hand order of a column after card `id` is placed at the shown place `to` (0-based, the place it has once it is
+  // there). The other cards keep their relative hand order, and a card stays in its own group, free cards first, waiting
+  // cards after them: `to` is clamped into the region of its group and the card goes directly before the next card of its
+  // own group, or directly after the last one. A waiting card put among the free cards goes directly before the free card it
+  // was put before (first of all at the top); it still shows with the waiting cards. Waiting cards are never the
+  // neighbours of a free card, so one that is hand-ranked first does not pull a free card to the top.
+  // Returns { ids: the new hand order, or null when it does not change, kept: '' | 'waiting' | 'free' } where kept says
+  // that the card did not stay where it was put: 'waiting' (a waiting card put among the free ones, it shows below them)
+  // or 'free' (a free card put among the waiting ones, it goes to the end of the free ones).
+  function handOrderAfterMove(handIds, shownIds, waitingIds, id, to) {
+    if (handIds.indexOf(id) === -1) return { ids: null, kept: '' };
+    var waits = function (x) { return waitingIds.indexOf(x) !== -1; };
+    var free = shownIds.filter(function (x) { return !waits(x); });
+    var waiting = shownIds.filter(waits);
+    var mine = waits(id);
+    var rest = mine ? waiting.filter(function (x) { return x !== id; }) : free.filter(function (x) { return x !== id; });
+    var place = Math.max(0, to);
+    var kept = '';
+    var ids = handIds.filter(function (x) { return x !== id; });
+    var at;
+    if (mine && place < free.length) {
+      kept = 'waiting';
+      at = place === 0 ? 0 : ids.indexOf(free[place]);
+    } else {
+      if (mine) place -= free.length;
+      else if (place > free.length - 1 && waiting.length) kept = 'free';
+      place = Math.min(place, rest.length);
+      // Put where it already stands in its group: its hand place is left alone (it may rank before a card of the other group).
+      if (!rest.length || place === (mine ? waiting : free).indexOf(id)) return { ids: null, kept: kept };
+      at =place < rest.length ? ids.indexOf(rest[place]) : ids.indexOf(rest[rest.length - 1]) + 1;
+    }
+    ids.splice(at, 0, id);
+    return { ids: ids.join(',') === handIds.join(',') ? null : ids, kept: kept };
+  }
+
+  // handOrderAfterMove on the column as the page holds it now.
+  function moveInColumn(status, id, to) {
+    var now = Date.now();
+    var shown = shownTickets(status, now);
+    var waiting = shown.filter(function (t) { return waitsNow(t, now); }).map(idOf);
+    return handOrderAfterMove(columnTickets(status).map(idOf), shown.map(idOf), waiting, id, to);
+  }
+
+  // What the board says when a card did not stay where it was put (see `kept` of handOrderAfterMove); '' when it did.
+  function keptText(kept, id) {
+    if (kept === 'waiting') return fmt('orderKeptWaiting', { id: id });
+    if (kept === 'free') return fmt('orderKeptFree', { id: id });
+    return '';
+  }
   function byNewestThenId(a, b) {
     return (a.updated < b.updated ? 1 : a.updated > b.updated ? -1 : 0) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
   }
@@ -2033,6 +2135,8 @@ window.BOARD_DATA = null;
         body.appendChild(h('span', 'visually-hidden', (STEP_WORD[s.status] || s.status) + ': '));
       }
       body.appendChild(document.createTextNode(s.text));
+      var since = stepSince(s, Date.now());
+      if (since) body.appendChild(h('span', 'step-since', since));
       li.appendChild(body);
       ul.appendChild(li);
     });
@@ -2048,14 +2152,174 @@ window.BOARD_DATA = null;
     return t.status === 'ready' && t.waitEndsAt && Date.parse(t.waitEndsAt) > Date.now() ? t.waitUntil : null;
   }
 
+  /* ---------- derived data of the build: queue state, age in the column, times, pace (the page only formats it) ---------- */
+
+  function listOf(value) { return Array.isArray(value) ? value : []; }
+
+  // The queue state of a ready card, or null (another card, or a build without queue).
+  function queueOf(t) {
+    return t.status === 'ready' && t.queue && typeof t.queue === 'object' && t.queue.reason ? t.queue : null;
+  }
+
+  // Why a ready card waits at `now` (ms): queue.then once queue.until has passed, else queue.reason; null without a queue.
+  function reasonNow(t, now) {
+    var q = queueOf(t);
+    if (!q) return null;
+    return q.reason === 'date' && Date.parse(q.until) <= now ? q.then : q.reason;
+  }
+
+  // The badges a ready card gets from its queue state, in the order they are drawn: [{ cls, text, title }].
+  // Empty without a queue (the caller then draws the older blocked and wait badges).
+  function queueMarks(t, now) {
+    var q = queueOf(t);
+    var marks = [];
+    if (!q) return marks;
+    var reason = reasonNow(t, now);
+    var base = q.reason === 'date' ? q.then : q.reason;
+    if (Date.parse(q.until) > now) marks.push({ cls: 'blocked', text: fmt('waitUntilBadge', { when: t.waitUntil }), title: S.waitUntilTitle });
+    if (listOf(q.cards).length) marks.push({ cls: 'blocked', text: fmt('blockedBadge', { ids: q.cards.join(', ') }), title: S.blockedTitle });
+    if (base === 'files' && listOf(q.files).length) {
+      var ids = [];
+      q.files.forEach(function (f) { if (ids.indexOf(f.card) === -1) ids.push(f.card); });
+      var entries = q.files.map(function (f) { return f.mine + ' (' + f.card + ': ' + f.theirs + ')'; });
+      var via = listOf(q.via);
+      // via only changes the wording: the wait comes through an over-wide entry of an open card (the entry goes in the title, as text)
+      var viaIds = [];
+      var viaEntries = {};
+      via.forEach(function (v) {
+        if (viaIds.indexOf(v.card) === -1) { viaIds.push(v.card); viaEntries[v.card] = []; }
+        viaEntries[v.card].push(v.entry);
+      });
+      marks.push({
+        cls: 'blocked',
+        text: q.viaOnly && via.length ? fmt('reasonFilesVia', { ids: viaIds.join(', ') }) : fmt('reasonFiles', { ids: ids.join(', ') }),
+        title: entries.join('\n'),
+      });
+      viaIds.slice(0, 2).forEach(function (id) {
+        marks.push({ cls: 'blocked', text: fmt('viaLine', { id: id }), title: viaEntries[id].join('\n') });
+      });
+      if (viaIds.length > 2) marks.push({ cls: 'blocked', text: fmt('viaMore', { n: viaIds.length - 2 }), title: viaIds.slice(2).map(function (id) { return id + ': ' + viaEntries[id].join(', '); }).join('\n') });
+    }
+    // an over-wide files entry is a preparation need too: the session-start block lists such a card as to prepare
+    var what = listOf(q.missing).map(function (name) { return S.missing[name] || name; });
+    if (listOf(q.wide).length) what.push(S.narrowFiles);
+    if (reason === 'free' && !what.length) marks.push({ cls: '', text: S.reasonFree });
+    if (what.length) {
+      marks.push({ cls: '', text: fmt('reasonPrepare', { what: what.join(', ') }), title: S.reasonPrepareTitle });
+    }
+    if (reason === 'free' && Date.parse(q.idleAt) <= now) {
+      var days = Math.max(1, Math.floor((now - Date.parse(q.untouched)) / 86400000) || 0);
+      marks.push({ cls: 'ask', text: fmt('idleBadge', { days: days }), title: S.idleTitle });
+    }
+    if (listOf(q.wide).length) {
+      var wide = q.wide.map(function (w) { return w.card ? w.entry + ' (' + w.card + ')' : w.entry; });
+      marks.push({ cls: 'blocked', text: S.wideBadge, title: wide.join('\n') });
+    }
+    if (listOf(q.unexplained).length) marks.push({ cls: '', text: fmt('linkNoReasonBadge', { ids: q.unexplained.join(', ') }) });
+    return marks;
+  }
+
+  // The age chip of an open card from the build's `column` ({ since, exact }): minutes below an hour, hours below two days,
+  // else whole days; a move without a time of day says "since today" for today, else about so many days. null for a closed card, a queued move or no data.
+  function columnAge(t, now) {
+    var c = t.column;
+    if (!c || t.waiting || t.status === 'done' || t.status === 'dropped' || typeof c.since !== 'string') return null;
+    var since = Date.parse(c.since);
+    if (isNaN(since)) return null;
+    var hours = Math.max(0, Math.floor((now - since) / 3600000));
+    var days = Math.floor(hours / 24);
+    if (c.exact === false) {
+      if (new Date(since).toDateString() === new Date(now).toDateString()) return { text: S.columnAgeToday, title: S.columnAgeApproxTitle };
+      return { text: fmt('columnAgeApprox', { n: days }), title: S.columnAgeApproxTitle };
+    }
+    if (hours < 1) return { text: fmt('columnAgeMinutes', { n: Math.max(0, Math.floor((now - since) / 60000)) }), title: '' };
+    return { text: hours < 48 ? fmt('columnAgeHours', { n: hours }) : fmt('columnAgeDays', { n: days }), title: '' };
+  }
+
+  // "HH:MM" local time of an ISO instant; '' when it does not read.
+  function hhmm(iso) {
+    var d = typeof iso === 'string' ? new Date(iso) : null;
+    return d && !isNaN(d.getTime()) ? pad(d.getHours()) + ':' + pad(d.getMinutes()) : '';
+  }
+
+  // The date of a history entry, with its local time when the entry carries `at`.
+  function historyStamp(e) {
+    var time = hhmm(e.at);
+    return time ? e.date + ' ' + time : e.date;
+  }
+
+  // "since ..." of a step that is `doing` and carries `at` ("HH:MM" today, "dd.mm HH:MM" on another day); '' for any other step.
+  function stepSince(s, now) {
+    var time = s && s.status === 'doing' ? hhmm(s.at) : '';
+    if (!time) return '';
+    var at = new Date(s.at);
+    var today = at.toDateString() === new Date(now).toDateString();
+    return fmt('stepSince', { time: today ? time : pad(at.getDate()) + '.' + pad(at.getMonth() + 1) + ' ' + time });
+  }
+
+  // What a link of a card says about its reason: { text, title } from dependsWhy (the kind, the written reason as title),
+  // or "no reason" when the build lists the link as unexplained; null otherwise.
+  function linkReason(t, id) {
+    var why = t.dependsWhy && typeof t.dependsWhy === 'object' ? t.dependsWhy[id] : null;
+    if (typeof why === 'string') {
+      var kind = why.indexOf('behaviour: ') === 0 ? S.linkBehaviour : why.indexOf('files: ') === 0 ? S.linkFiles : '';
+      return kind ? { text: kind, title: why.slice(why.indexOf(': ') + 2) } : null;
+    }
+    return t.queue && listOf(t.queue.unexplained).indexOf(id) !== -1 ? { text: S.linkNoReason, title: '' } : null;
+  }
+
+  function numberText(n) {
+    return Number(n).toLocaleString(CONFIG.locale, { maximumFractionDigits: 1, useGrouping: false });
+  }
+
+  // The texts and numbers of the pace dialog from data.pace; null when the build sends none (an older build).
+  function paceView(p) {
+    if (!p || !Array.isArray(p.done)) return null;
+    var bars = p.done.map(function (d) { return { date: d.date, label: String(d.date).slice(8), count: d.count }; });
+    var total = bars.reduce(function (sum, b) { return sum + b.count; }, 0);
+    var max = bars.reduce(function (m, b) { return Math.max(m, b.count); }, 0);
+    var hours = p.hours || {};
+    var all = ['ready', 'in-progress', 'review', 'owner'].reduce(function (sum, k) { return sum + (hours[k] > 0 ? hours[k] : 0); }, 0);
+    var shares = all > 0 ? ['ready', 'in-progress', 'review', 'owner'].map(function (k) {
+      return { status: k, percent: Math.round(100 * (hours[k] > 0 ? hours[k] : 0) / all) };
+    }) : [];
+    shares.forEach(function (s) { s.text = fmt('paceShare', { column: STATUS_LABEL[s.status] || s.status, percent: s.percent }); });
+    // the median counts only cycles with a time of day at both ends; the build says how many it left out
+    var leftOut = p.cycle && p.cycle.leftOut > 0 ? p.cycle.leftOut : 0;
+    var median = '';
+    if (p.cycle && typeof p.cycle.medianHours === 'number') {
+      median = fmt('paceMedian', { time: fmt('paceHours', { n: numberText(p.cycle.medianHours) }) });
+      if (leftOut) median += ' ' + fmt('paceLeftOut', { n: leftOut });
+    } else if (leftOut) {
+      median = fmt('paceNoTime', { n: leftOut });
+    }
+    return {
+      title: fmt('paceTitle', { days: p.days || bars.length }),
+      bars: bars,
+      max: max,
+      none: total === 0 ? fmt('paceNone', { days: p.days || bars.length }) : '',
+      median: median,
+      shares: shares,
+      approx: p.approximate > 0 ? fmt('paceApprox', { n: p.approximate }) : '',
+    };
+  }
+
   function metaBadges(t, box, inDialog) {
     if (t.waiting) box.appendChild(badge('wait', S.waitingBadge, S.waitingTitle));
     box.appendChild(badge('', stageText(t), CONFIG.stageBadgeTitle));
     box.appendChild(priorityBadge(t));
     box.appendChild(badge('', TYPE[t.type] || t.type, S.typeLabel));
     if (t.plan) box.appendChild(badge('', fmt('planBadge', { plan: t.plan }), S.planTitle));
-    if (t.blockedBy && t.blockedBy.length) box.appendChild(badge('blocked', fmt('blockedBadge', { ids: t.blockedBy.join(', ') }), S.blockedTitle));
-    if (waitLeft(t)) box.appendChild(badge('blocked', fmt('waitUntilBadge', { when: waitLeft(t) }), S.waitUntilTitle));
+    var now = Date.now();
+    var marks = queueMarks(t, now);
+    if (marks.length) {
+      marks.forEach(function (m) { box.appendChild(badge(m.cls, m.text, m.title)); });
+    } else {
+      if (t.blockedBy && t.blockedBy.length) box.appendChild(badge('blocked', fmt('blockedBadge', { ids: t.blockedBy.join(', ') }), S.blockedTitle));
+      if (waitLeft(t)) box.appendChild(badge('blocked', fmt('waitUntilBadge', { when: waitLeft(t) }), S.waitUntilTitle));
+    }
+    var age = columnAge(t, now);
+    if (age) box.appendChild(badge('age', age.text, age.title));
     if (t.questions && t.questions.length) box.appendChild(badge('ask', fmt('questionsBadge', { count: t.questions.length }), S.questionsTitle));
     if (t.thread && t.thread.length) {
       var chip = badge('', fmt('threadBadge', { count: t.thread.length }), S.threadTitle);
@@ -2093,7 +2357,8 @@ window.BOARD_DATA = null;
       if (t.status === 'in-progress') {
         a.appendChild(stepsList(t));
       } else if (doingStep(t)) {
-        a.appendChild(h('p', 'card-now', fmt('cardNow', { text: doingStep(t).text })));
+        var since = stepSince(doingStep(t), Date.now());
+        a.appendChild(h('p', 'card-now', fmt('cardNow', { text: doingStep(t).text }) + (since ? ' (' + since + ')' : '')));
       }
     }
     var box = h('div', 'badges');
@@ -2156,13 +2421,20 @@ window.BOARD_DATA = null;
       tickets.sort(byNewestThenId);
       if (!showAllDone) shown = tickets.slice(0, DONE_LIMIT);
     } else {
-      tickets.sort(byColumnOrder);
+      var at = Date.now();
+      var places = shownTickets(status, at).map(idOf);
+      tickets.sort(function (a, b) { return places.indexOf(a.id) - places.indexOf(b.id); });
     }
     if (!tickets.length) {
       scroll.appendChild(h('p', 'empty', S.emptyColumn));
     } else {
       var ul = h('ul', 'cards');
-      shown.forEach(function (t) { ul.appendChild(card(t)); });
+      // The label above the waiting cards of the ready column, when cards that can be taken stand above them.
+      var labelAt = status === 'ready' ? waitingLabelAt(shown, at) : -1;
+      shown.forEach(function (t, i) {
+        if (i === labelAt) ul.appendChild(h('li', 'group-label', S.waitingDivider));
+        ul.appendChild(card(t));
+      });
       scroll.appendChild(ul);
     }
     if (shown.length < tickets.length) {
@@ -2297,10 +2569,12 @@ window.BOARD_DATA = null;
     return l;
   }
 
-  function ticketLinks(ids) {
+  // `owner`: the card whose links these are, to name the reason of each (dependsOn); none for the cards that depend on it.
+  function ticketLinks(ids, owner) {
     var l = h('ul');
     ids.forEach(function (id) {
       var li = h('li');
+      var why = owner ? linkReason(owner, id) : null;
       var other = byId[id];
       if (other) {
         var a = h('a', null, id);
@@ -2309,6 +2583,11 @@ window.BOARD_DATA = null;
         li.appendChild(document.createTextNode(': ' + other.title + ' (' + STATUS_LABEL[other.status] + ')'));
       } else {
         li.textContent = id;
+      }
+      if (why) {
+        var note = h('span', 'link-why', '[' + why.text + ']');
+        if (why.title) note.title = why.title;
+        li.appendChild(note);
       }
       l.appendChild(li);
     });
@@ -2733,7 +3012,7 @@ window.BOARD_DATA = null;
     if (t.acceptance && t.acceptance.length) frag.appendChild(section(S.acceptance, list(t.acceptance, 'ol')));
     if (t.files && t.files.length) frag.appendChild(section(S.files, list(t.files)));
     if (t.verification) frag.appendChild(section(S.verification, h('p', null, t.verification)));
-    if (t.dependsOn && t.dependsOn.length) frag.appendChild(section(S.dependsOn, ticketLinks(t.dependsOn)));
+    if (t.dependsOn && t.dependsOn.length) frag.appendChild(section(S.dependsOn, ticketLinks(t.dependsOn, t)));
     var dependents = data.tickets.filter(function (o) { return o.dependsOn && o.dependsOn.indexOf(t.id) !== -1; })
       .map(function (o) { return o.id; });
     if (dependents.length) frag.appendChild(section(S.dependents, ticketLinks(dependents)));
@@ -2744,7 +3023,7 @@ window.BOARD_DATA = null;
     var hist = h('ul', 'hist');
     entries.forEach(function (e) {
       var li = h('li');
-      li.appendChild(h('span', 'hist-date', e.date));
+      li.appendChild(h('span', 'hist-date', historyStamp(e)));
       li.appendChild(h('span', 'hist-status', STATUS_LABEL[e.status] || e.status));
       if (e.note) li.appendChild(h('span', null, e.note));
       hist.appendChild(li);
@@ -2774,10 +3053,13 @@ window.BOARD_DATA = null;
       head = s === 'review' ? S.nowReview : S.nowWorking;
       var all = stepsOf(t);
       var cur = all.filter(function (x) { return x.status === 'doing'; })[0] || all.filter(function (x) { return x.status === 'todo'; })[0];
-      if (cur) text = cur.text;
+      if (cur) {
+        var curSince = stepSince(cur, Date.now());
+        text = cur.text + (curSince ? ' (' + curSince + ')' : '');
+      }
     } else if (s === 'ready') {
       head = S.nowReady;
-      var place = columnTickets('ready').map(function (o) { return o.id; }).indexOf(t.id) + 1;
+      var place = shownTickets('ready').map(idOf).indexOf(t.id) + 1;
       text = waitLeft(t) ? fmt('nowWaitUntil', { when: waitLeft(t) }) : place === 1 ? S.placeFirst : fmt('placeNth', { n: place });
     } else if (s === 'idea') {
       head = S.nowIdea;
@@ -3338,7 +3620,7 @@ window.BOARD_DATA = null;
     if (act.editing) return;
     // The questions are part of the key: the fields are rebuilt when one of them is answered elsewhere.
     var key = t.id + '|' + t.status + '|' + JSON.stringify(t.questions || []) +
-      (orderable(t.status) ? '|' + columnTickets(t.status).map(function (o) { return o.id; }).join(',') : '');
+      (orderable(t.status) ? '|' + shownTickets(t.status).map(function (o) { return o.id + (waitsNow(o, Date.now()) ? '*' : ''); }).join(',') : '');
     if (key === act.key) return;
     act.key = key;
     buildActions(t);
@@ -3552,26 +3834,35 @@ window.BOARD_DATA = null;
     var orderSel = null;
     var orderBox = null;
     if (orderable(t.status)) {
-      var column = columnTickets(t.status);
+      var column = shownTickets(t.status);
+      // A free card is offered the places of the free cards; a waiting card all places (above the free ones it keeps its
+      // hand place and still shows with the waiting cards).
+      var offered = column.length;
+      if (!waitsNow(t, Date.now())) offered = column.filter(function (o) { return !waitsNow(o, Date.now()); }).length;
       orderSel = h('select');
       orderSel.setAttribute('data-place', '');
-      column.forEach(function (o, i) { orderSel.appendChild(new Option(fmt('placeOption', { n: i + 1, total: column.length }), String(i))); });
-      orderSel.value = String(column.map(function (o) { return o.id; }).indexOf(t.id));
+      column.slice(0, offered).forEach(function (o, i) { orderSel.appendChild(new Option(fmt('placeOption', { n: i + 1, total: column.length }), String(i))); });
+      orderSel.value = String(column.map(idOf).indexOf(t.id));
       orderSel.addEventListener('change', function () {
         // The column as it is now, not as it was when the select was drawn.
         var cur = byId[t.id] || t;
-        var ids = columnTickets(cur.status).map(function (o) { return o.id; });
-        var to = Number(orderSel.value);
-        if (ids.indexOf(t.id) < 0) return;
-        ids.splice(ids.indexOf(t.id), 1);
-        ids.splice(to, 0, t.id);
+        var moved = moveInColumn(cur.status, t.id, Number(orderSel.value));
+        var note = keptText(moved.kept, t.id);
+        if (!moved.ids) {
+          setMsg(actMsg, note, true);
+          orderSel.value = String(shownTickets(cur.status).map(idOf).indexOf(t.id));
+          return;
+        }
         // The order the column will have: every redraw until the one that shows it puts the focus back on the select.
-        act.orderFocus = ids.join(',');
-        sendOrder({ status: cur.status, ids: ids }, actMsg, [orderSel]).then(function (answer) {
-          if (answer && answer.ok) return;
+        act.orderFocus = moved.ids.join(',');
+        sendOrder({ status: cur.status, ids: moved.ids }, actMsg, [orderSel]).then(function (answer) {
+          if (answer && answer.ok) {
+            setMsg(actMsg, note, true);
+            return;
+          }
           act.orderFocus = '';
           // Nothing changed on disk, so no redraw follows: the select goes back to the real place itself.
-          orderSel.value = String(columnTickets(cur.status).map(function (o) { return o.id; }).indexOf(t.id));
+          orderSel.value = String(shownTickets(cur.status).map(idOf).indexOf(t.id));
         });
       });
       orderBox = field(ph ? 'wide' : 'narrow', S.placeLabel, orderSel);
@@ -3816,6 +4107,9 @@ window.BOARD_DATA = null;
       var r = over.getBoundingClientRect();
       return { card: over, after: e.clientY > r.top + r.height / 2 };
     }
+    // The label of the waiting cards: the place right above the first of them.
+    var label = el.closest('.group-label');
+    if (label && label.nextElementSibling) return { card: label.nextElementSibling.querySelector('.card'), after: false };
     return el.closest('.col-head') ? { card: cards[0], after: false } : { card: cards[cards.length - 1], after: true };
   }
 
@@ -3825,15 +4119,14 @@ window.BOARD_DATA = null;
     place.card.parentElement.classList.add(place.after ? 'mark-after' : 'mark-before');
   }
 
-  // The new order of the whole column (also the cards the filters hide) after the drop, or null when nothing changes.
+  // The new hand order of the whole column (also the cards the filters hide) after the drop, and whether the card kept the
+  // place it was dropped at: moveInColumn's { ids, kept } (ids null when nothing changes), or null for a drop on itself.
   function orderAfterDrop(place) {
-    var ids = columnTickets(dragging.status).map(function (o) { return o.id; });
-    var before = ids.join(',');
+    var shown = shownTickets(dragging.status).map(idOf);
     var target = place.card.getAttribute('data-id');
-    if (target === dragging.id || ids.indexOf(dragging.id) === -1) return null;
-    ids.splice(ids.indexOf(dragging.id), 1);
-    ids.splice(ids.indexOf(target) + (place.after ? 1 : 0), 0, dragging.id);
-    return ids.join(',') === before ? null : ids;
+    if (target === dragging.id || shown.indexOf(dragging.id) === -1) return null;
+    shown.splice(shown.indexOf(dragging.id), 1);
+    return moveInColumn(dragging.status, dragging.id, shown.indexOf(target) + (place.after ? 1 : 0));
   }
 
   function dropStatus(e) {
@@ -3902,10 +4195,17 @@ window.BOARD_DATA = null;
       var place = sortPlace(e);
       if (place) {
         e.preventDefault();
-        var ids = orderAfterDrop(place);
+        var moved = orderAfterDrop(place);
         var column = dragging.status;
+        var note = moved ? keptText(moved.kept, dragging.id) : '';
         endDrag();
-        if (ids) sendOrder({ status: column, ids: ids }, boardMsg, []);
+        if (moved && moved.ids) {
+          sendOrder({ status: column, ids: moved.ids }, boardMsg, []).then(function (answer) {
+            if (answer && answer.ok) boardMsg.textContent = note;
+          });
+        } else if (note) {
+          boardMsg.textContent = note;
+        }
         return;
       }
       var status = dropStatus(e);
@@ -3928,6 +4228,61 @@ window.BOARD_DATA = null;
       send('/api/move', { id: id, status: status }, boardMsg, []);
     });
     boardEl.addEventListener('dragend', endDrag);
+  }
+
+  /* ---------- the pace dialog: what the build's data.pace says (cards done per day, median time, share per column) ---------- */
+
+  var paceDlg = $('pace-dlg');
+
+  function drawPace() {
+    var view = paceView(data && data.pace);
+    var box = $('pace-content');
+    box.textContent = '';
+    if (!view) return;
+    $('pace-title').textContent = view.title;
+    var done = h('section');
+    done.appendChild(h('h3', null, S.paceDone));
+    if (view.none) {
+      done.appendChild(h('p', null, view.none));
+    } else {
+      var bars = h('div', 'pace-bars');
+      view.bars.forEach(function (b) {
+        var day = h('span', 'pace-day');
+        day.title = b.date;
+        day.appendChild(h('span', null, String(b.count)));
+        var bar = h('span', 'pace-bar');
+        bar.style.height = Math.round(60 * b.count / view.max) + 'px';
+        day.appendChild(bar);
+        day.appendChild(h('span', 'pace-d', b.label));
+        bars.appendChild(day);
+      });
+      done.appendChild(bars);
+    }
+    box.appendChild(done);
+    if (view.median) box.appendChild(h('p', null, view.median));
+    if (view.shares.length) {
+      var shares = h('section');
+      shares.appendChild(h('h3', null, S.paceShares));
+      var ul = h('ul');
+      view.shares.forEach(function (s) { ul.appendChild(h('li', null, s.text)); });
+      shares.appendChild(ul);
+      box.appendChild(shares);
+    }
+    if (view.approx) box.appendChild(h('p', 'pace-note', view.approx));
+  }
+
+  // The button shows only when the build sends pace (an older build does not); an open dialog follows new data.
+  function showPace() {
+    $('pace-btn').hidden = !paceView(data && data.pace);
+    if (paceDlg.open) drawPace();
+  }
+
+  function initPace() {
+    $('pace-btn').addEventListener('click', function () {
+      drawPace();
+      paceDlg.showModal();
+    });
+    $('pace-close').addEventListener('click', function () { paceDlg.close(); });
   }
 
   function initWrite() {
@@ -3958,8 +4313,11 @@ window.BOARD_DATA = null;
     var now = Date.now();
     var next = Infinity;
     (data ? data.tickets : []).forEach(function (t) {
-      var end = t.status === 'ready' && t.waitEndsAt ? Date.parse(t.waitEndsAt) : NaN;
-      if (end > now && end < next) next = end;
+      var q = queueOf(t);
+      // The end of a date wait and the idle instant: a mark that the clock makes true or false appears without new data.
+      [t.status === 'ready' && t.waitEndsAt ? Date.parse(t.waitEndsAt) : NaN, q ? Date.parse(q.until) : NaN, q ? Date.parse(q.idleAt) : NaN].forEach(function (end) {
+        if (end > now && end < next) next = end;
+      });
     });
     if (next === Infinity) return;
     waitTimer = setTimeout(waitRedraw, Math.min(next - now + 500, 24 * 3600 * 1000));
@@ -4012,6 +4370,7 @@ window.BOARD_DATA = null;
     stampEl.textContent = stampText(d.generatedAt);
     render();
     scheduleWaitRedraw();
+    showPace();
 
     if (first) {
       openFromHash();
@@ -4542,6 +4901,7 @@ window.BOARD_DATA = null;
 
   initFilters();
   initWrite();
+  initPace();
   initPhone();
   if (REMOTE) {
     initRemote();
