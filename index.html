@@ -652,6 +652,12 @@ a.vw-btn { display: inline-flex; align-items: center; text-decoration: none; }
 .bl-opt input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--accent); cursor: inherit; }
 .bl-opt input:disabled { cursor: default; }
 .bl-wait { font-weight: 600; }
+/* the "Create as" choice of the new-card dialog: the billing line's look on the desktop, without its phone rules */
+.nk-mode { min-width: 0; margin: 0; padding: 0; border: 0; }
+.nk-mode legend { padding: 0; font-weight: 600; }
+.nk-opts { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; }
+.nk-opt { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; cursor: pointer; }
+.nk-opt input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--accent); cursor: inherit; }
 /* the overview of projects (the remote picker) */
 .rm-box.ov { width: min(44rem, 100%); margin-block: auto; }
 .ov-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
@@ -886,11 +892,11 @@ a.vw-btn { display: inline-flex; align-items: center; text-decoration: none; }
       <label class="act-field narrow"><span id="n-stage-label"></span> <select id="n-stage"></select></label>
       <label class="act-field narrow"><span data-s="priorityLabel"></span> <select id="n-priority"></select></label>
     </div>
-    <fieldset class="bl-mode">
+    <fieldset class="nk-mode" id="n-kind" hidden>
       <legend data-s="newKindLabel"></legend>
-      <div class="bl-opts">
-        <label class="bl-opt"><input type="radio" name="n-kind" id="n-kind-task" checked> <span data-s="newKindTask"></span></label>
-        <label class="bl-opt"><input type="radio" name="n-kind" id="n-kind-board"> <span data-s="newKindBoard"></span></label>
+      <div class="nk-opts">
+        <label class="nk-opt"><input type="radio" name="n-kind" id="n-kind-task" checked> <span data-s="newKindTask"></span></label>
+        <label class="nk-opt"><input type="radio" name="n-kind" id="n-kind-board"> <span data-s="newKindBoard"></span></label>
       </div>
     </fieldset>
     <div class="att-tools">
@@ -953,6 +959,8 @@ window.BOARD_DATA = null;
 
   // The texts of the board's language: from the shell until the first data.json is loaded, then from the data's config.
   var S = REMOTE ? REMOTE.strings : null;
+  // The shell's own texts stay the base of every board: data written by an older program lacks the newer keys.
+  var OWN_STRINGS = S;
 
   function h(tag, cls, text) {
     var e = document.createElement(tag);
@@ -1809,7 +1817,7 @@ window.BOARD_DATA = null;
   var FLASH_MS = 2600;
   // The per-repo values (title, stages, types, storage prefix) come with the data from board.config.mjs.
   var CONFIG = initial.config;
-  S = CONFIG.strings;
+  S = Object.assign({}, OWN_STRINGS, CONFIG.strings);
   document.documentElement.lang = CONFIG.locale;
   document.title = CONFIG.title;
   document.getElementById('page-title').textContent = CONFIG.title;
@@ -4334,6 +4342,8 @@ window.BOARD_DATA = null;
     $('new-btn').addEventListener('click', function () {
       $('n-msg').textContent = '';
       $('n-kind-task').checked = true;
+      // A board card is made only where the config allows it, or inside a container's board (a sub-card as now).
+      $('n-kind').hidden = !(CONFIG.boardCards === true || scope);
       dlgNew.showModal();
       $('n-title').focus();
     });
@@ -4348,7 +4358,8 @@ window.BOARD_DATA = null;
       }
       var body = { title: title, summary: summary, type: type.value, stage: stage.value, priority: prio.value };
       if (scope) body.parent = scope;
-      if ($('n-kind-board').checked) body.board = true;
+      // scope or the config can have changed since the dialog opened (Back, a poll): check again
+      if ($('n-kind-board').checked && (CONFIG.boardCards === true || scope)) body.board = true;
       var after = function (answer) {
         if (!newPics.length || !answer.id) return Promise.resolve();
         return uploadPics(answer.id, newPics, $('n-msg')).then(function (error) {
