@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Zq20VIx3ezyFw6Iqth9BaJeVXGCw7eYo6uy55hlYHxY=' 'sha256-1d7ACD0Hbh0dc7IAF13LoL34/gE37ypoqEgbQgvG+KE=' 'sha256-4p581inCM9IY17HGHNb58xoKc7ObEzEGwcjBU3XDXZU='; style-src 'unsafe-inline'; img-src blob:; media-src blob:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<script>window.BOARD_REMOTE = {"repo":"microphione/tablice-dane","branch":"main","locale":"pl","pageRepo":"microphione/tablica","version":"2026-12-23T03:53:17.417Z","strings":{"newButton":"+ Nowy pomysł","readOnlyHint":"Tylko podgląd. Żeby przesuwać karty, uruchom: node tools/board/serve.mjs","loading":"wczytywanie danych","dataFrom":"dane z {time}","noData":"brak danych","pollBroken":"Automatyczne odświeżanie nie działa w tej przeglądarce: odśwież stronę (F5), aby zobaczyć zmiany.","templateNote":"To jest szablon tablicy, bez danych. Tablica to plik {pageFile} w głównym folderze projektu.","templateBuild":"Uruchom w folderze projektu polecenie: {command}","searchPlaceholder":"Szukaj: numer, tytuł, opis, cel","searchLabel":"Szukaj","anyPriority":"Każdy priorytet","anyType":"Każdy rodzaj","clear":"Wyczyść","showDropped":"Pokaż odrzucone","close":"Zamknij","filtersToggle":"Filtry","filtersToggleCount":"Filtry ({count})","tabsLabel":"Kolumny","workMore":"Szczegóły","moreButton":"Więcej","moreSheetTitle":"Więcej działań","newestJump":"Najnowsze","cancel":"Anuluj","save":"Zapisz","titleLabel":"Tytuł","descriptionLabel":"Opis","typeLabel":"Rodzaj","priorityLabel":"Priorytet","you":"Ty","agent":"Agent","failedPrefix":"Nie udało się: {error}","failedSentence":"Nie udało się: {error}.","status":{"idea":"Pomysły","ready":"Gotowe do wzięcia","in-progress":"W toku","review":"Sprawdzanie","owner":"Czeka na Ciebie","done":"Zrobione","projects":"Projekty","dropped":"Odrzucone"},"priority":{"high":"wysoki","medium":"średni","low":"niski"},"step":{"done":"zrobione","doing":"teraz","todo":"do zrobienia"},"countTitle":"Liczba zadań","emptyColumn":"Brak zadań","showAll":"Pokaż wszystkie ({count})","sortButton":"Sortuj po priorytecie","sortTitle":"Karty w tej kolumnie są ułożone ręcznie. Przywróć kolejność według priorytetu.","sortConfirm":"Wrócić do kolejności według priorytetu w kolumnie „{column}”? Ręczne ułożenie kart widocznych w niej zostanie utracone.","stepsDoneTitle":"Zrobione kroki","cardNow":"Teraz: {text}","priorityTitle":"Priorytet: {label}","planBadge":"plan {plan}","planTitle":"Pozycja w planie","blockedBadge":"czeka na {ids}","blockedTitle":"Zadania, które muszą być skończone wcześniej","newKindLabel":"Utwórz jako","newKindTask":"Zadanie","newKindBoard":"Tablica","boardBadge":"Tablica","boardBadgeTitle":"Ta karta jest tablicą: kliknięcie otwiera jej tablicę","subCountBadge":"{done}/{total}","subCountTitle":"Gotowe podkarty","kinds":{"answer":"Odpowiedz","do":"Zrób","other":"Czeka na kogoś innego"},"countApart":"+{count} u innych","subReady":"Do wzięcia: {count}","subBlocked":"Zablokowane: {count}","subWaiting":"Czekają na Ciebie: {count}","subOther":"Czekają na innych: {count}","subProgress":"W toku: {count}","subIdea":"Pomysły: {count}","subOfBadge":"w: {title}","scopeBack":"Wróć do: {title}","scopeOpenCard":"Otwórz kartę","newSubButton":"+ Nowa podkarta","waitUntilBadge":"czeka do {when}","waitUntilTitle":"Żadna sesja nie weźmie tej karty przed tą chwilą","nowWaitUntil":"czeka do {when}","questionsBadge":"pytania: {count}","questionsTitle":"Otwarte pytania do Ciebie","threadBadge":"rozmowa: {count}","threadTitle":"Wpisy w rozmowie na tej karcie","threadEarlier":"Wcześniejsze wiadomości: {count}","threadEarlierOne":"1 wcześniejsza wiadomość","threadOlder":"Wcześniejsza rozmowa ({count})","claudeWriting":"Claude pisze","claudeWritingTitle":"Claude odpowiada teraz na wiadomość z tej karty","claudeWaiting":"czeka na Claude","claudeWaitingTitle":"Claude odpowie, gdy skończy poprzednie wiadomości","agentWaiting":"czeka na agenta","agentWaitingTitle":"Twój wpis jest najnowszy: agent jeszcze na niego nie odpowiedział","stateTitle":"Stan","attachmentsTitle":"Załączniki: {count}","conversation":"Rozmowa","questionPrefix":"Pytanie: ","questionsHeading":"Pytania","stepsHeading":"Kroki ({count})","fullTicket":"Pełne zgłoszenie (po angielsku)","goal":"Cel","context":"Kontekst","scope":"Zakres","outOfScope":"Poza zakresem","acceptance":"Kryteria odbioru","files":"Pliki","verification":"Weryfikacja","dependsOn":"Zależy od","dependents":"Od tego zależą","history":"Historia","ticketFile":"Plik zgłoszenia","noAttachments":"Brak załączników.","nowDecide":"Zdecyduj: przenieś kartę do Gotowe albo Zrobione, albo napisz komentarz.","nowReview":"Agent sprawdza wynik","nowWorking":"Teraz pracuje agent","nowReady":"Czeka na sesję","placeFirst":"Miejsce: pierwsza w kolejce","placeNth":"Miejsce: {n}. w kolejce","nowIdea":"Do decyzji","nowIdeaText":"Pomysł: przenieś do Gotowe, jeśli ma być zrobiony.","nowWait":"Czekasz na odpowiedź agenta na Twój komentarz.","agentWorking":"Nad tą kartą pracuje agent","agentWillSee":"Twój komentarz agent zobaczy przy najbliższym kroku pracy.","declinedNow":"Sesja odmówiła wykonania tej karty: {reason}. Zmień opis zadania, żeby spróbowała ponownie; sama odpowiedź w wątku jej nie uruchomi.","declinedReply":"Sesja odmówiła wykonania tej karty. Twoja odpowiedź zostanie w wątku, ale nie uruchomi sesji: zmień opis zadania (tytuł lub streszczenie), żeby spróbowała ponownie.","declinedBadge":"odmowa sesji","declinedTitle":"Sesja odmówiła tego zadania. Nie zostanie podjęte ponownie, dopóki tekst zadania się nie zmieni.","moveToReady":"Do gotowych","moveDrop":"Odrzuć","moveOwnerToReady":"Zrobione, oddaję do gotowych","moveBackToIdeas":"Cofnij do pomysłów","moveRestore":"Przywróć do pomysłów","saveAnswer":"Zapisz odpowiedź","addComment":"Dodaj komentarz","typeAnswer":"Wpisz odpowiedź albo uwagę","typeComment":"Wpisz komentarz","sendClaude":"Wyślij do Claude","typeClaude":"Wpisz wiadomość do Claude","edit":"Edytuj","pickColumn":"Wybierz kolumnę","moveButton":"Przenieś","moveToLabel":"Przenieś do…","pickFirst":"Wybierz, dokąd przenieść kartę","placeLabel":"Miejsce w kolumnie","placeOption":"{n} z {total}","yourAnswer":"Twoja odpowiedź","ownerNote":"Twoja ocena lub poprawki","agentNote":"Komentarz dla agenta","claudeRunning":"Claude pisze… ({model})","stop":"Zatrzymaj","claudeQueued":"Claude odpowie na tę kartę po poprzednich wiadomościach (w kolejce: {place})","workRunning":"Sesja robocza trwa od {time}","workStopConfirm":"Zatrzymać trwającą sesję roboczą?","workStopFailed":"Nie udało się teraz zatrzymać sesji: tablica nie mogła potwierdzić, że to jej własna sesja. Spróbuj za minutę albo zatrzymaj ją w Claude Code.","workUntrusted":"Sesja robocza nie może jeszcze ruszyć: otwórz raz folder tego projektu w Claude Code i zaakceptuj pytanie o zaufanie.","workWaitsMemory":"Nowa sesja robocza teraz nie rusza: czeka na wolną pamięć komputera.","workWaitsReserve":"Teraz nie rusza nowa sesja robocza: reszta limitu tygodniowego jest zostawiona dla Ciebie.","workPoolDamaged":"Sesja robocza nie rusza: plik board/pool.json, który mówi, nad czym pracują inne komputery, jest uszkodzony. Następna sesja Claude otwarta w tym projekcie dostanie opis, jak go naprawić.","workRetry":"Ostatnia próba uruchomienia sesji roboczej się nie udała ({why}). Zostanie ponowiona później.","workFailedHeld":"Ostatnie próby uruchomienia sesji roboczej się nie udały ({why}). Nic się nie uruchomi, dopóki nie przeniesiesz karty albo nie napiszesz na karcie.","workWhyLimit":"osiągnięto limit użycia","workWhyLogin":"Claude nie jest zalogowany","workWhyMissing":"nie znaleziono programu claude","workWhyFailed":"sesja zakończyła się błędem","workStalled":"Sesja robocza teraz nie rusza: ostatnia skończyła się bez przeniesienia żadnej karty. Nic się nie uruchomi, dopóki nie przeniesiesz karty albo nie napiszesz na karcie.","workStopped":"Sesja robocza teraz nie rusza: ostatnia została zatrzymana. Czeka na Ciebie: wyłączenie i ponowne włączenie pracy uruchomi ją od razu, tak samo jak przeniesiona karta albo Twoje słowo na karcie.","workUpdating":"Trwa aktualizacja tablicy. Sesja robocza teraz nie rusza; ruszy ponownie po aktualizacji.","workWoundDown":"Sesja dokończyła krok przed aktualizacją tablicy; następna sesja podejmie kartę.","workUpdateWaits":"Aktualizacja tablicy czeka, aż skończy się praca nad {cards} (od {time}). Nowe karty ruszą po aktualizacji. Przycisk Stop kończy pracę czekającej sesji.","workUpdateTurn":"Aktualizacja tablicy czeka, aż skończy się trwająca rozmowa z Claude (od {time}). Nowe karty ruszą po aktualizacji.","workUpdateAlsoTurn":"Trwa też rozmowa z Claude.","workUpdateAnd":" i ","workRunningApi":"Sesja robocza trwa od {time} na kluczu API","workWrongCredential":"Sesja użyła niewłaściwego rozliczenia i została zatrzymana.","workLastKeyEmpty":"Ostatnia sesja przerwana: na kluczu API skończyły się środki.","workNow":"teraz","workNextTry":"Następna próba: {time}.","workRetryAt":"Ostatnia próba uruchomienia sesji roboczej się nie udała ({why}). Następna próba: {time}.","workFailedWait":"Ostatnie próby uruchomienia sesji roboczej się nie udały ({why}).","workStalledWait":"Sesja robocza teraz nie rusza: ostatnia skończyła się bez przeniesienia żadnej karty.","workSooner":"Wcześniej ruszy po przeniesieniu karty albo Twoim słowie na karcie, a wyłączenie i ponowne włączenie pracy uruchomi ją od razu.","workLeftOpen":"Ostatnia sesja robocza skończyła się i zostawiła te karty w toku lub w sprawdzaniu: {cards}.","workLeftAgents":"Ostatnia sesja robocza zostawiła otwarte te karty: {cards}. Jej agenci w tle zostali zatrzymani po przekroczeniu limitu czekania.","workLeftSilent":"Ostatnia sesja robocza zostawiła otwarte te karty: {cards}. Przez {minutes} min niczego nie zapisała, więc tablica ją zatrzymała.","workLeftCut":"Ostatnia sesja robocza zostawiła otwarte te karty: {cards}. Została przerwana z zewnątrz.","workAdopted":"Przejęła te karty, bo nikt się nimi nie zajmował: {cards}.","workStaleOff":"Te karty są w toku lub w sprawdzaniu, a nikt się nimi nie zajmuje: {cards}.","workReturned":"Te karty wróciły do gotowych niedokończone: {cards}.","workWhySilent":"przez {minutes} min niczego nie zapisała, więc tablica ją zatrzymała","workWhySilentNoMinutes":"niczego nie zapisała, więc tablica ją zatrzymała","waitKeyMissing":"Sesje tablicy nie ruszają: nie można odczytać pliku z kluczem API na tamtym komputerze.","waitKeyEmpty":"Sesje tablicy nie ruszają: na kluczu API skończyły się środki.","waitCreditLow":"Sesje tablicy nie ruszają: kredyt API jest poniżej rezerwy.","billWeekly":"Limit tygodniowy: zużyte {percent} %, odnowi się {reset}","billWeeklyNoReset":"Limit tygodniowy: zużyte {percent} %","billWeeklyNone":"Limit tygodniowy: jeszcze nie odczytany","billUnreadable":"nie udało się odczytać","billRead":"odczyt z {time}","billWarn":"Uwaga","billDays":["nd.","pon.","wt.","śr.","czw.","pt.","sob."],"billApi":"API: tablica wydała około {spent} $ z {credit} $ (własny licznik)","billUnknown":"Nieliczone przerwane sesje: {n}","billApiEmpty":"API: na kluczu skończyły się środki","billApiNoKey":"API: brak klucza na tym komputerze","billViaSub":"Sesje tablicy idą na abonament","billViaApi":"Sesje tablicy idą na klucz API","billMode":"Rozliczanie","billModeSub":"Abonament","billModeAuto":"Samoczynnie od {threshold} %","billModeApi":"Klucz API","billApiConfirm":"Sesje tablicy będą płatne z kredytu API, dopóki tego nie zmienisz.","workSwitchLabel":"Agenci pracują nad tym projektem","workSwitchOn":"Włączone","workSwitchOff":"Wyłączone","workSwitchedOff":"Wyłączone: tablica nie uruchamia sesji.","workSwitchWaits":"czeka na komputer","workSwitchConfirm":"To zatrzyma trwającą sesję.","aliveOk":"Komputer połączony","aliveStale":"Brak kontaktu od {time} (serwer tablicy nie działa albo komputer jest offline)","aliveNone":"Brak znaku życia (program tablicy na tamtym komputerze jest starszy)","ovNotAllowed":"Sesje robocze nie są dozwolone na tamtym komputerze","ovIdle":"Włączone, żadna sesja nie trwa","ovLastKnown":"Ostatnio znany stan: {state}","ovCounts":"Gotowe: {ready} · Czekają na Ciebie: {waiting}","ovOpen":"Otwórz tablicę","pcOn":"Włączony","pcOff":"Wyłączony, ostatni znak {time}","pcNewer":"Ostatni znak: {time}","pcLoad":{"ok":"Nieobciążony","busy":"Zajęty"},"pcWeekly":"Limit tyg. {percent} %, odnowi się {reset}","pcLast":"Ostatnio: {state}","pcDetails":"Szczegóły","pcMore":"Więcej","pcWaitingCount":"Karty: {waiting}","pcSwitch":"Agenci pracują","pcPackage":"Wersja pakietu {version}","pcRunning":"W pracy: {cards}","pcIdle":"Żadna karta nie jest w pracy","pcWaits":"Gotowe karty czekały w ostatnich 7 dniach: {list}","pcNoWaits":"W ostatnich 7 dniach żadna gotowa karta nie czekała","pcWhy":{"switch":"praca wyłączona przełącznikiem","busy":"komputer zajęty","copies-full":"wszystkie kopie robocze zajęte","machine-limit":"limit sesji na komputerze","memory":"za mało wolnej pamięci","subscription":"limit subskrypcji","slot":"sesja projektu była zajęta"},"pcBranches":"Gałęzie: w pracy {work}, skończone i niedołączone {finished}, bez karty {ownerless}, stare {old}, zaparkowane {parked}, zapisane {saved}","pcWaiting":"Czekają na Ciebie","pcUnknown":"Komputer nieznany","pcUnknownWhy":"Nie ma dla nich użytecznego znaku: stary lub nowszy program albo zły zegar.","pcNoChoice":"Rozliczania tu nie zmienisz: żadna tablica nie działa teraz na pewno na tym komputerze.","pcAbove":"Jego tablice są na górze.","pcComputer":"Komputer: {name}","pcComputerOff":"Komputer: {name} (wyłączony)","pcBoards":"Tablice komputera {name}","updNewest":"Wersja aktualna ({version})","updWaiting":"Aktualizacja czeka na skończenie trwającej pracy","updInstalling":"Aktualizacja trwa","updFailed":"Aktualizacja się nie udała, działa poprzednia wersja","updDelayed":"Nie ma jeszcze najnowszej wersji","updComputer":"{computer}: {state}","updOff":"Automatyczne aktualizacje są na tym komputerze wyłączone","updWatching":"Aktualizacja na razie tylko obserwuje, niczego nie instaluje","updRehearsedPassed":"Próba wersji {version} udała się, na razie niczego nie zainstalowano","updRehearsedFailed":"Próba wersji {version} nie przeszła, na razie niczego nie zainstalowano","updRehearsedUnjudged":"Próby wersji {version} nie udało się przeprowadzić, na razie niczego nie zainstalowano","updStuck":"Aktualizacja nie sprawdza już nowych wersji (ostatnio o {time})","updClaude":"Claude Code {version}","newTitle":"Nowy pomysł","newSubmit":"Dodaj pomysł","needTitleSummary":"wpisz tytuł i opis","cardAddedNote":"Karta {id} została dodana, ale {error}. Pliki, które się nie wysłały, czekają pod polem wiadomości: wyślij je przyciskiem „Dodaj komentarz”.","hasQuestions":"Ta karta ma pytania. Odpowiedz pod nimi i oddaj kartę przyciskiem.","agentColumns":"W toku i Sprawdzanie ustawia agent, gdy naprawdę pracuje nad kartą.","attachmentsHeading":"Załączniki","addImage":"Dodaj plik","attachHint":"albo wklej obraz (Ctrl+V), albo przeciągnij plik (obraz, wideo, dźwięk) na to okno","dropHere":"Upuść plik tutaj, aby go dodać","enlargeImage":"Powiększ obraz {file}","imageMissing":"Brak obrazu","deleteImageLabel":"Usuń plik {file}","deleteImageTitle":"Usuń plik","deleteImageConfirm":"Usunąć plik „{file}”? Zniknie też z wpisów w rozmowie.","chipRemoveTitle":"Usuń ten plik z wiadomości","actChipsLabel":"Do wysłania razem z wiadomością:","newChipsLabel":"Do dodania razem z kartą:","sentSuffix":" (wysłany)","imageWord":"obraz","fileWord":"plik","notImage":"„{name}” nie może być załączony (wolno: PNG, JPEG, GIF, WEBP, MP4, WEBM, MP3, M4A, WAV, OGG)","tooBig":"„{name}” jest za duży (najwyżej {max} MB)","skipped":"Pominięto: {list}.","waitUpload":"Poczekaj, poprzednie wysyłanie jeszcze trwa.","sending":"Wysyłam {n} z {total}…","uploadItem":"„{label}” ({why})","uploadOne":"plik „{label}” nie został wysłany ({why})","uploadMany":"nie wysłano {failed} z {total} plików: {list}","readFailed":"nie udało się odczytać pliku","refuseType":"to nie jest obraz PNG, JPEG, GIF ani WEBP, ani plik MP4, WEBM, MP3, M4A, WAV czy OGG","refuseSize":"plik jest większy niż {max} MB","refuseEmpty":"plik jest pusty","refuseClosed":"wideo i dźwięk nie zostają na zamkniętej karcie","refuseNote":"opis obrazu może mieć najwyżej {max} znaków","refuseBody":"plik jest za duży do wysłania","viewerLabel":"Podgląd obrazu","viewerFail":"Nie udało się wczytać obrazu.","previous":"Poprzedni","next":"Następny","zoomFull":"Rozmiar 100%","zoomFit":"Dopasuj do okna","zoomedLabel":"Obraz w naturalnym rozmiarze, przewijany strzałkami","openNewTab":"Otwórz w nowej karcie","imageOf":"{n} z {total}","mediaFailed":"Ta przeglądarka nie odtworzy tego pliku.","mediaDownload":"Pobierz","mediaRemoveConfirm":"Pliki wideo/audio na tej karcie ({n}) zostaną usunięte na zawsze. Zamknąć kartę?","badAnswer":"nieprawidłowa odpowiedź programu","noConnection":"brak połączenia z programem tablicy","cannotClose":"Tej karty nie da się jeszcze zamknąć jako zrobionej: agent nie rozpisał jej celu ani kryteriów odbioru. Możesz ją oddać do gotowych albo odrzucić.","columnChanged":"Kolumna zmieniła się w międzyczasie. Odświeżyłem tablicę, ułóż karty jeszcze raz.","orderFailed":"Nie udało się zmienić kolejności: {error}","remoteTitle":"Zdalna tablica","remoteTokenPrompt":"Wklej klucz logowania (token) do tej tablicy. Klucz tworzysz na GitHubie:","remoteNewKeyLink":"Utwórz nowy klucz logowania na GitHubie","remoteKeyName":"Tablica","remoteKeyClicks":"Na otwartej stronie kliknij „Only select repositories” i wybierz {repo}. Potem kliknij „Generate token” i skopiuj klucz.","remoteTokenLabel":"Klucz logowania (token GitHub)","remoteLogin":"Zaloguj","remotePasteToken":"Wklej klucz.","remoteNoAccess":"Ten klucz nie ma dostępu do {repo} (GitHub odpowiedział {status}).","remoteTokenKind":"To nie jest właściwy klucz: potrzebny jest klucz „fine-grained”, który zaczyna się od github_pat_; utwórz go linkiem powyżej.","remoteTokenWide":"Ten klucz logowania jest za szeroki: może zmienić także samą stronę tablicy. Utwórz nowy linkiem powyżej i wybierz tylko {repo}.","remoteTokenReadOnly":"Ten klucz pozwala tylko czytać {repo}, więc tablica nie mogłaby nic zapisać. Utwórz nowy linkiem powyżej.","remoteBarWide":"Ten klucz logowania jest za szeroki. Tablica działa dalej: utwórz nowy klucz, kliknij „Wyloguj” i wklej go.","remoteBarReadOnly":"Ten klucz logowania pozwala tylko czytać, więc żadna zmiana się nie zapisze. Utwórz nowy klucz, kliknij „Wyloguj” i wklej go.","remoteBarUnchecked":"Nie udało się sprawdzić, jak daleko sięga ten klucz logowania. Jesteś zalogowany; tablica sprawdzi to przy następnym otwarciu.","remoteLogoutNote":"Po wylogowaniu klucz dalej działa na GitHubie, dopóki go tam nie usuniesz:","remoteTokenList":"lista kluczy","remoteCannotConnect":"Nie udało się połączyć z GitHubem. Sprawdź internet i spróbuj jeszcze raz.","remoteTokenExpired":"Klucz logowania wygasł albo przestał działać (GitHub odpowiedział 401). Utwórz nowy i wklej go.","remoteNoConnection":"Brak połączenia z GitHubem.","remoteNoConnectionShort":"brak połączenia z GitHubem","remoteRetry":"Spróbuj ponownie","remoteProjects":"Projekty","remoteLogout":"Wyloguj","remoteNoContents":"GitHub nie pokazał zawartości {repo} (HTTP {status}).","remotePickBoard":"Wybierz tablicę:","remoteNoData":"W folderze „{folder}” nie ma jeszcze danych tablicy (data.json). Komputer z tablicą wysyła je przy pierwszej synchronizacji.","remoteDataFailed":"GitHub nie oddał danych tablicy (HTTP {status}).","remoteBadShape":"Plik data.json w folderze „{folder}” ma nieznany kształt.","remoteNoBoards":"W repozytorium {repo} nie ma jeszcze żadnej tablicy.","remoteWriteRefused":"GitHub nie pozwolił zapisać w kolejce (HTTP {status}): klucz logowania musi mieć uprawnienie Contents: Read and write do {repo}","remoteWriteFailed":"nie udało się zapisać w kolejce na GitHubie (HTTP {status})","waitingBadge":"czeka w kolejce","waitingTitle":"Ta zmiana czeka w kolejce na komputer z tablicą","opLabels":{"move":"przeniesienie","say":"komentarz","claude":"wiadomość do Claude","claude-stop":"zatrzymanie Claude","work-stop":"zatrzymanie sesji roboczej","work-switch":"przełącznik pracy","billing-mode":"zmiana rozliczania","edit":"edycja","new":"nowa karta","order":"kolejność","attach":"obraz","detach":"usunięcie obrazu"},"reasonFree":"wolna, czeka na sesję","reasonPrepare":"do przygotowania: {what}","reasonPrepareTitle":"Sesja robocza dopisze to, czego brakuje, zanim weźmie kartę","missing":{"files":"pliki","steps":"kroki","goal":"cel","acceptance":"kryteria odbioru"},"reasonFiles":"dzieli pliki z kartą w toku: {ids}","reasonFilesVia":"dzieli pliki tylko przez zbyt szeroki wpis: {ids}","viaLine":"przez zbyt szeroki wpis karty {id}","viaMore":"+{n}","idleBadge":"nikt jej nie wziął od {days} dn.","idleTitle":"Nikt nie wziął tej wolnej karty od kilku dni","wideBadge":"zbyt szeroki wpis plików","linkNoReasonBadge":"brak powodu zależności od {ids}","columnAgeHours":"stoi już {n} godz.","columnAgeDays":"stoi już {n} dn.","columnAgeApprox":"stoi już około {n} dn.","columnAgeMinutes":"stoi już {n} min","columnAgeToday":"od dziś","narrowFiles":"zawęzić pliki","columnAgeApproxTitle":"Ten ruch nie ma godziny, więc wiek liczy się w pełnych dniach","linkBehaviour":"działanie","linkFiles":"zależność plików","linkNoReason":"brak powodu zależności","stepSince":"od {time}","waitingDivider":"Czekające: do wzięcia, gdy skończy się oczekiwanie","orderKeptWaiting":"{id} czeka, więc zostaje pod kartami do wzięcia teraz. Miejsce, które jej dałeś, liczy się, gdy oczekiwanie się skończy.","orderKeptFree":"{id} można wziąć od razu, więc zostaje nad czekającymi kartami, na końcu kart do wzięcia teraz.","paceButton":"Szybkość pracy","paceTitle":"Szybkość pracy z ostatnich {days} dni","paceDone":"Karty ukończone każdego dnia","paceMedian":"Mediana czasu od rozpoczęcia do ukończenia: {time}","paceHours":"{n} godz.","paceShares":"Udział czasu w każdej kolumnie","paceShare":"{column}: {percent} %","paceApprox":"{n} kart ma wpisy bez godziny; ich udział jest przybliżony.","paceLeftOut":"Pominięto {n} bez godziny.","paceNoTime":"Brak jeszcze danych z godziną: pominięto {n} ukończonych kart.","paceNone":"W tych {days} dniach nie ukończono żadnej karty.","ageUnderMinute":"mniej niż minuty","ageMinutes":"{min} min","ageHours":"{hours} godz. {min} min","ageDays":"{days} dn.","waitHead":"W kolejce czeka zmian: {count}. Najstarsza od {age}. ","waitSoon":"Komputer z tablicą wprowadza zmiany co 20 sekund.","waitOff":"Brak kontaktu z komputerem z tablicą od {age}: zmiany trafią na tablicę, gdy komputer znów się odezwie.","waitOffNone":"Komputer z tablicą nie dał jeszcze znaku życia: zmiany trafią na tablicę, gdy się odezwie.","waitIdle":"Komputer działa, ale jeszcze nie wprowadził tych zmian.","waitErrorLead":"Komputer działa, ale nie może wprowadzić zmian: ","waitError":"błąd synchronizacji, szczegóły są w logu na komputerze.","waitErrorBoard":"tablica odrzuca kartę {card}{field}{more}.","waitErrorBoardAny":"tablica odrzuca kartę.","waitErrorField":", pole „{field}”","waitMoreOne":" (i 1 inna)","waitMoreFew":" (i {count} inne)","waitMoreMany":" (i {count} innych)","waitErrorConnection":"brak połączenia z GitHubem (albo odpowiada zbyt wolno).","waitErrorAccess":"GitHub odmawia dostępu: klucz lub uprawnienie tego komputera nie działa.","waitErrorNewer":"dane na GitHubie są nowsze niż na tym komputerze; komputer spróbuje sam ponownie.","waitErrorLock":"inny proces git na komputerze trzyma blokadę; zniknie, gdy ten proces skończy.","unknownError":"nieznany błąd","remoteNotApplied":"Komputer z tablicą nie wykonał zmiany. {errors}","remoteStampOffline":"{stamp} (brak połączenia z GitHubem)","remoteTag":"Zdalna tablica · {folder}","remoteStamp":"stan z {time}"}};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <meta name="color-scheme" content="light dark">
 <title>Board</title>
@@ -634,6 +636,13 @@ a.vw-btn { display: inline-flex; align-items: center; text-decoration: none; }
 .rm-box input[type="password"] { font: inherit; width: 100%; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); }
 .rm-box .rm-msg:not(:empty) { color: var(--hi-fg); background: var(--hi-bg); padding: 6px 10px; border-radius: 6px; font-weight: 600; overflow-wrap: anywhere; }
 .rm-box .rm-list { display: flex; flex-direction: column; gap: 8px; }
+.rm-box a, .rm-bar a, .rm-logout-note a { color: var(--accent); }
+.rm-bar { margin: 0; padding: 8px 16px; background: var(--md-bg); color: var(--md-fg); font-weight: 600; font-size: 0.92rem; overflow-wrap: anywhere; }
+.rm-bar > span { margin-right: 0.4em; }
+.rm-bar a { color: inherit; }
+.rm-bar .rm-how { display: block; font-weight: 400; }
+.rm-logout-note { margin: 0; color: var(--muted); font-size: 0.8rem; }
+.top .rm-logout-note { flex-basis: 100%; text-align: right; }
 /* the work switch: a real checkbox drawn as a switch; its state is the thumb's side and the word beside it, not colour */
 .sw { --sw-thumb: var(--surface); display: inline-flex; align-items: center; gap: 8px; min-height: 32px; max-width: 100%; cursor: pointer; font-weight: 600; }
 .work-line .sw { --sw-thumb: var(--md-bg); }
@@ -681,13 +690,51 @@ a.vw-btn { display: inline-flex; align-items: center; text-decoration: none; }
 .nk-opt input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--accent); cursor: inherit; }
 /* the overview of projects (the remote picker) */
 .rm-box.ov { width: min(44rem, 100%); margin-block: auto; }
+.rm-box.ov:focus { outline: none; }
 .ov-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .ov-row { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); }
 .ov-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; max-width: 100%; }
 .ov-title { font-weight: 650; overflow-wrap: anywhere; }
 .ov-folder { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
 .ov-text { max-width: 100%; overflow-wrap: anywhere; }
+.ov-waiting { font-weight: 700; }
 .ov-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; max-width: 100%; }
+.ov-group { display: flex; flex-direction: column; gap: 4px; padding-top: 8px; border-top: 2px solid var(--border); }
+.ov-pc { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; }
+.ov-group > .upd { align-self: flex-start; }
+.ov-name { margin: 0; font-size: 1.05rem; overflow-wrap: anywhere; }
+.ov-boards { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.ov-line { display: contents; }
+.ov-compact, .ov-brief { gap: 4px; padding-block: 8px; }
+.ov-compact .ov-line, .ov-brief .ov-line { display: block; }
+.ov-compact .ov-line p, .ov-brief .ov-line p { display: inline; }
+.ov-compact .ov-line p:not([hidden]) ~ p::before, .ov-brief .ov-line p:not([hidden]) ~ p::before { content: " \00b7  "; }
+.ov-compact .sw-state, .ov-brief .sw-state { display: none; }
+.ov-compact .ov-foot, .ov-brief .ov-foot { align-self: stretch; gap: 4px 10px; }
+.ov-brief .ov-folder { display: none; }
+.ov-compact .sw { flex: 1 1 0; min-width: 0; }
+.ov-compact .ov-foot .ov-text { order: 1; flex-basis: 100%; }
+.ov-more > summary { min-height: 32px; line-height: 32px; cursor: pointer; font-weight: 600; }
+.ov-more[open] { align-self: stretch; }
+.ov-more[open] > * + * { margin-top: 4px; }
+.ov-brief .ov-more[open] { flex-basis: 100%; }
+.ov-more > .upd { display: block; width: fit-content; }
+.ov-more .bl-mode { padding: 0; }
+@media (min-width: 701px) {
+  .rm-box.ov { width: min(52rem, 100%); }
+  .ov-group { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 18px; }
+  .ov-group > .ov-boards, .ov-group > .ov-more[open] { flex-basis: 100%; }
+  .ov-brief, .ov-compact { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 14px; }
+  .ov-brief .ov-foot, .ov-compact .ov-foot { align-self: center; margin-left: auto; }
+  .ov-compact .sw { flex: none; }
+  .ov-compact > .ov-fact, .ov-brief > .ov-fact { order: 1; flex-basis: 100%; }
+  .ov-compact > .rm-msg, .ov-brief > .rm-msg { order: 2; }
+  .ov-brief .ov-foot:has([open]) { align-self: stretch; flex-basis: 100%; margin-left: 0; }
+}
+@media (max-width: 700px), (max-height: 500px) and (pointer: coarse) {
+  .ov-more > summary { min-height: 44px; line-height: 44px; }
+  .rm-box.ov { padding: 12px; }
+}
 /* the phone layout: the parts that exist only for it are hidden on a computer; the block below turns them on */
 .f-toggle, .ph-more, .ph-bill, .col-tabs, .ph-newest { display: none; }
 .f-more { display: contents; }
@@ -845,7 +892,7 @@ a.vw-btn { display: inline-flex; align-items: center; text-decoration: none; }
   <span class="stamp" id="stamp" aria-live="off" data-s="loading"></span>
 </header>
 
-<form class="filters" id="filters" role="search" onsubmit="return false">
+<form class="filters" id="filters" role="search">
   <input type="search" id="f-q" data-s-placeholder="searchPlaceholder" data-s-label="searchLabel">
   <button type="button" id="f-toggle" class="f-toggle" data-phone="filters" aria-expanded="false" aria-controls="f-more"></button>
   <div class="f-more" id="f-more">
@@ -964,7 +1011,6 @@ a.vw-btn { display: inline-flex; align-items: center; text-decoration: none; }
 <script>
 window.BOARD_DATA = null;
 </script>
-<script>window.BOARD_REMOTE = {"repo":"microphione/tablice-dane","branch":"main","locale":"pl","strings":{"newButton":"+ Nowy pomysł","readOnlyHint":"Tylko podgląd. Żeby przesuwać karty, uruchom: node tools/board/serve.mjs","loading":"wczytywanie danych","dataFrom":"dane z {time}","noData":"brak danych","pollBroken":"Automatyczne odświeżanie nie działa w tej przeglądarce: odśwież stronę (F5), aby zobaczyć zmiany.","templateNote":"To jest szablon tablicy, bez danych. Tablica to plik {pageFile} w głównym folderze projektu.","templateBuild":"Uruchom w folderze projektu polecenie: {command}","searchPlaceholder":"Szukaj: numer, tytuł, opis, cel","searchLabel":"Szukaj","anyPriority":"Każdy priorytet","anyType":"Każdy rodzaj","clear":"Wyczyść","showDropped":"Pokaż odrzucone","close":"Zamknij","filtersToggle":"Filtry","filtersToggleCount":"Filtry ({count})","tabsLabel":"Kolumny","workMore":"Szczegóły","moreButton":"Więcej","moreSheetTitle":"Więcej działań","newestJump":"Najnowsze","cancel":"Anuluj","save":"Zapisz","titleLabel":"Tytuł","descriptionLabel":"Opis","typeLabel":"Rodzaj","priorityLabel":"Priorytet","you":"Ty","agent":"Agent","failedPrefix":"Nie udało się: {error}","failedSentence":"Nie udało się: {error}.","status":{"idea":"Pomysły","ready":"Gotowe do wzięcia","in-progress":"W toku","review":"Sprawdzanie","owner":"Czeka na Ciebie","done":"Zrobione","projects":"Projekty","dropped":"Odrzucone"},"priority":{"high":"wysoki","medium":"średni","low":"niski"},"step":{"done":"zrobione","doing":"teraz","todo":"do zrobienia"},"countTitle":"Liczba zadań","emptyColumn":"Brak zadań","showAll":"Pokaż wszystkie ({count})","sortButton":"Sortuj po priorytecie","sortTitle":"Karty w tej kolumnie są ułożone ręcznie. Przywróć kolejność według priorytetu.","sortConfirm":"Wrócić do kolejności według priorytetu w kolumnie „{column}”? Ręczne ułożenie kart widocznych w niej zostanie utracone.","stepsDoneTitle":"Zrobione kroki","cardNow":"Teraz: {text}","priorityTitle":"Priorytet: {label}","planBadge":"plan {plan}","planTitle":"Pozycja w planie","blockedBadge":"czeka na {ids}","blockedTitle":"Zadania, które muszą być skończone wcześniej","newKindLabel":"Utwórz jako","newKindTask":"Zadanie","newKindBoard":"Tablica","boardBadge":"Tablica","boardBadgeTitle":"Ta karta jest tablicą: kliknięcie otwiera jej tablicę","subCountBadge":"{done}/{total}","subCountTitle":"Gotowe podkarty","kinds":{"answer":"Odpowiedz","do":"Zrób","other":"Czeka na kogoś innego"},"countApart":"+{count} u innych","subReady":"Do wzięcia: {count}","subBlocked":"Zablokowane: {count}","subWaiting":"Czekają na Ciebie: {count}","subOther":"Czekają na innych: {count}","subProgress":"W toku: {count}","subIdea":"Pomysły: {count}","subOfBadge":"w: {title}","scopeBack":"Wróć do: {title}","scopeOpenCard":"Otwórz kartę","newSubButton":"+ Nowa podkarta","waitUntilBadge":"czeka do {when}","waitUntilTitle":"Żadna sesja nie weźmie tej karty przed tą chwilą","nowWaitUntil":"czeka do {when}","questionsBadge":"pytania: {count}","questionsTitle":"Otwarte pytania do Ciebie","threadBadge":"rozmowa: {count}","threadTitle":"Wpisy w rozmowie na tej karcie","threadEarlier":"Wcześniejsze wiadomości: {count}","threadEarlierOne":"1 wcześniejsza wiadomość","threadOlder":"Wcześniejsza rozmowa ({count})","claudeWriting":"Claude pisze","claudeWritingTitle":"Claude odpowiada teraz na wiadomość z tej karty","claudeWaiting":"czeka na Claude","claudeWaitingTitle":"Claude odpowie, gdy skończy poprzednie wiadomości","agentWaiting":"czeka na agenta","agentWaitingTitle":"Twój wpis jest najnowszy: agent jeszcze na niego nie odpowiedział","stateTitle":"Stan","attachmentsTitle":"Załączniki: {count}","conversation":"Rozmowa","questionPrefix":"Pytanie: ","questionsHeading":"Pytania","stepsHeading":"Kroki ({count})","fullTicket":"Pełne zgłoszenie (po angielsku)","goal":"Cel","context":"Kontekst","scope":"Zakres","outOfScope":"Poza zakresem","acceptance":"Kryteria odbioru","files":"Pliki","verification":"Weryfikacja","dependsOn":"Zależy od","dependents":"Od tego zależą","history":"Historia","ticketFile":"Plik zgłoszenia","noAttachments":"Brak załączników.","nowDecide":"Zdecyduj: przenieś kartę do Gotowe albo Zrobione, albo napisz komentarz.","nowReview":"Agent sprawdza wynik","nowWorking":"Teraz pracuje agent","nowReady":"Czeka na sesję","placeFirst":"Miejsce: pierwsza w kolejce","placeNth":"Miejsce: {n}. w kolejce","nowIdea":"Do decyzji","nowIdeaText":"Pomysł: przenieś do Gotowe, jeśli ma być zrobiony.","nowWait":"Czekasz na odpowiedź agenta na Twój komentarz.","agentWorking":"Nad tą kartą pracuje agent","agentWillSee":"Twój komentarz agent zobaczy przy najbliższym kroku pracy.","declinedNow":"Sesja odmówiła wykonania tej karty: {reason}. Zmień opis zadania, żeby spróbowała ponownie; sama odpowiedź w wątku jej nie uruchomi.","declinedReply":"Sesja odmówiła wykonania tej karty. Twoja odpowiedź zostanie w wątku, ale nie uruchomi sesji: zmień opis zadania (tytuł lub streszczenie), żeby spróbowała ponownie.","declinedBadge":"odmowa sesji","declinedTitle":"Sesja odmówiła tego zadania. Nie zostanie podjęte ponownie, dopóki tekst zadania się nie zmieni.","moveToReady":"Do gotowych","moveDrop":"Odrzuć","moveOwnerToReady":"Zrobione, oddaję do gotowych","moveBackToIdeas":"Cofnij do pomysłów","moveRestore":"Przywróć do pomysłów","saveAnswer":"Zapisz odpowiedź","addComment":"Dodaj komentarz","typeAnswer":"Wpisz odpowiedź albo uwagę","typeComment":"Wpisz komentarz","sendClaude":"Wyślij do Claude","typeClaude":"Wpisz wiadomość do Claude","edit":"Edytuj","pickColumn":"Wybierz kolumnę","moveButton":"Przenieś","moveToLabel":"Przenieś do…","pickFirst":"Wybierz, dokąd przenieść kartę","placeLabel":"Miejsce w kolumnie","placeOption":"{n} z {total}","yourAnswer":"Twoja odpowiedź","ownerNote":"Twoja ocena lub poprawki","agentNote":"Komentarz dla agenta","claudeRunning":"Claude pisze… ({model})","stop":"Zatrzymaj","claudeQueued":"Claude odpowie na tę kartę po poprzednich wiadomościach (w kolejce: {place})","workRunning":"Sesja robocza trwa od {time}","workStopConfirm":"Zatrzymać trwającą sesję roboczą?","workStopFailed":"Nie udało się teraz zatrzymać sesji: tablica nie mogła potwierdzić, że to jej własna sesja. Spróbuj za minutę albo zatrzymaj ją w Claude Code.","workUntrusted":"Sesja robocza nie może jeszcze ruszyć: otwórz raz folder tego projektu w Claude Code i zaakceptuj pytanie o zaufanie.","workPoolDamaged":"Sesja robocza nie rusza: plik board/pool.json, który mówi, nad czym pracują inne komputery, jest uszkodzony. Następna sesja Claude otwarta w tym projekcie dostanie opis, jak go naprawić.","workRetry":"Ostatnia próba uruchomienia sesji roboczej się nie udała ({why}). Zostanie ponowiona później.","workFailedHeld":"Ostatnie próby uruchomienia sesji roboczej się nie udały ({why}). Nic się nie uruchomi, dopóki nie przeniesiesz karty albo nie napiszesz na karcie.","workWhyLimit":"osiągnięto limit użycia","workWhyLogin":"Claude nie jest zalogowany","workWhyMissing":"nie znaleziono programu claude","workWhyFailed":"sesja zakończyła się błędem","workStalled":"Sesja robocza teraz nie rusza: ostatnia skończyła się bez przeniesienia żadnej karty. Nic się nie uruchomi, dopóki nie przeniesiesz karty albo nie napiszesz na karcie.","workStopped":"Sesja robocza teraz nie rusza: ostatnia została zatrzymana. Czeka na Ciebie: wyłączenie i ponowne włączenie pracy uruchomi ją od razu, tak samo jak przeniesiona karta albo Twoje słowo na karcie.","workUpdating":"Trwa aktualizacja tablicy. Sesja robocza teraz nie rusza; ruszy ponownie po aktualizacji.","workWoundDown":"Sesja dokończyła krok przed aktualizacją tablicy; następna sesja podejmie kartę.","workUpdateWaits":"Aktualizacja tablicy czeka, aż skończy się praca nad {cards} (od {time}). Nowe karty ruszą po aktualizacji. Przycisk Stop kończy pracę czekającej sesji.","workUpdateTurn":"Aktualizacja tablicy czeka, aż skończy się trwająca rozmowa z Claude (od {time}). Nowe karty ruszą po aktualizacji.","workUpdateAlsoTurn":"Trwa też rozmowa z Claude.","workUpdateAnd":" i ","workRunningApi":"Sesja robocza trwa od {time} na kluczu API","workWrongCredential":"Sesja użyła niewłaściwego rozliczenia i została zatrzymana.","workLastKeyEmpty":"Ostatnia sesja przerwana: na kluczu API skończyły się środki.","workNow":"teraz","workNextTry":"Następna próba: {time}.","workRetryAt":"Ostatnia próba uruchomienia sesji roboczej się nie udała ({why}). Następna próba: {time}.","workFailedWait":"Ostatnie próby uruchomienia sesji roboczej się nie udały ({why}).","workStalledWait":"Sesja robocza teraz nie rusza: ostatnia skończyła się bez przeniesienia żadnej karty.","workSooner":"Wcześniej ruszy po przeniesieniu karty albo Twoim słowie na karcie, a wyłączenie i ponowne włączenie pracy uruchomi ją od razu.","workLeftOpen":"Ostatnia sesja robocza skończyła się i zostawiła te karty w toku lub w sprawdzaniu: {cards}.","workLeftAgents":"Ostatnia sesja robocza zostawiła otwarte te karty: {cards}. Jej agenci w tle zostali zatrzymani po przekroczeniu limitu czekania.","workLeftSilent":"Ostatnia sesja robocza zostawiła otwarte te karty: {cards}. Przez {minutes} min niczego nie zapisała, więc tablica ją zatrzymała.","workLeftCut":"Ostatnia sesja robocza zostawiła otwarte te karty: {cards}. Została przerwana z zewnątrz.","workAdopted":"Przejęła te karty, bo nikt się nimi nie zajmował: {cards}.","workStaleOff":"Te karty są w toku lub w sprawdzaniu, a nikt się nimi nie zajmuje: {cards}.","workReturned":"Te karty wróciły do gotowych niedokończone: {cards}.","workWhySilent":"przez {minutes} min niczego nie zapisała, więc tablica ją zatrzymała","workWhySilentNoMinutes":"niczego nie zapisała, więc tablica ją zatrzymała","waitKeyMissing":"Sesje tablicy nie ruszają: nie można odczytać pliku z kluczem API na tamtym komputerze.","waitKeyEmpty":"Sesje tablicy nie ruszają: na kluczu API skończyły się środki.","waitCreditLow":"Sesje tablicy nie ruszają: kredyt API jest poniżej rezerwy.","billWeekly":"Limit tygodniowy: zużyte {percent} %, odnowi się {reset}","billWeeklyNoReset":"Limit tygodniowy: zużyte {percent} %","billWeeklyNone":"Limit tygodniowy: jeszcze nie odczytany","billUnreadable":"nie udało się odczytać","billRead":"odczyt z {time}","billWarn":"Uwaga","billDays":["nd.","pon.","wt.","śr.","czw.","pt.","sob."],"billApi":"API: tablica wydała około {spent} $ z {credit} $ (własny licznik)","billUnknown":"Nieliczone przerwane sesje: {n}","billApiEmpty":"API: na kluczu skończyły się środki","billApiNoKey":"API: brak klucza na tym komputerze","billViaSub":"Sesje tablicy idą na abonament","billViaApi":"Sesje tablicy idą na klucz API","billMode":"Rozliczanie","billModeSub":"Abonament","billModeAuto":"Samoczynnie od {threshold} %","billModeApi":"Klucz API","billApiConfirm":"Sesje tablicy będą płatne z kredytu API, dopóki tego nie zmienisz.","workSwitchLabel":"Agenci pracują nad tym projektem","workSwitchOn":"Włączone","workSwitchOff":"Wyłączone","workSwitchedOff":"Wyłączone: tablica nie uruchamia sesji.","workSwitchWaits":"czeka na komputer","workSwitchConfirm":"To zatrzyma trwającą sesję.","aliveOk":"Komputer połączony","aliveStale":"Brak kontaktu od {time} (serwer tablicy nie działa albo komputer jest offline)","aliveNone":"Brak znaku życia (program tablicy na tamtym komputerze jest starszy)","ovNotAllowed":"Sesje robocze nie są dozwolone na tamtym komputerze","ovIdle":"Włączone, żadna sesja nie trwa","ovLastKnown":"Ostatnio znany stan: {state}","ovCounts":"Gotowe: {ready} · Czekają na Ciebie: {waiting}","ovOpen":"Otwórz tablicę","updNewest":"Wersja aktualna ({version})","updWaiting":"Aktualizacja czeka na skończenie trwającej pracy","updInstalling":"Aktualizacja trwa","updFailed":"Aktualizacja się nie udała, działa poprzednia wersja","updDelayed":"Nie ma jeszcze najnowszej wersji","updComputer":"{computer}: {state}","updOff":"Automatyczne aktualizacje są na tym komputerze wyłączone","updWatching":"Aktualizacja na razie tylko obserwuje, niczego nie instaluje","updRehearsedPassed":"Próba wersji {version} udała się, na razie niczego nie zainstalowano","updRehearsedFailed":"Próba wersji {version} nie przeszła, na razie niczego nie zainstalowano","updRehearsedUnjudged":"Próby wersji {version} nie udało się przeprowadzić, na razie niczego nie zainstalowano","updStuck":"Aktualizacja nie sprawdza już nowych wersji (ostatnio o {time})","updClaude":"Claude Code {version}","newTitle":"Nowy pomysł","newSubmit":"Dodaj pomysł","needTitleSummary":"wpisz tytuł i opis","cardAddedNote":"Karta {id} została dodana, ale {error}. Pliki, które się nie wysłały, czekają pod polem wiadomości: wyślij je przyciskiem „Dodaj komentarz”.","hasQuestions":"Ta karta ma pytania. Odpowiedz pod nimi i oddaj kartę przyciskiem.","agentColumns":"W toku i Sprawdzanie ustawia agent, gdy naprawdę pracuje nad kartą.","attachmentsHeading":"Załączniki","addImage":"Dodaj plik","attachHint":"albo wklej obraz (Ctrl+V), albo przeciągnij plik (obraz, wideo, dźwięk) na to okno","dropHere":"Upuść plik tutaj, aby go dodać","enlargeImage":"Powiększ obraz {file}","imageMissing":"Brak obrazu","deleteImageLabel":"Usuń plik {file}","deleteImageTitle":"Usuń plik","deleteImageConfirm":"Usunąć plik „{file}”? Zniknie też z wpisów w rozmowie.","chipRemoveTitle":"Usuń ten plik z wiadomości","actChipsLabel":"Do wysłania razem z wiadomością:","newChipsLabel":"Do dodania razem z kartą:","sentSuffix":" (wysłany)","imageWord":"obraz","fileWord":"plik","notImage":"„{name}” nie może być załączony (wolno: PNG, JPEG, GIF, WEBP, MP4, WEBM, MP3, M4A, WAV, OGG)","tooBig":"„{name}” jest za duży (najwyżej {max} MB)","skipped":"Pominięto: {list}.","waitUpload":"Poczekaj, poprzednie wysyłanie jeszcze trwa.","sending":"Wysyłam {n} z {total}…","uploadItem":"„{label}” ({why})","uploadOne":"plik „{label}” nie został wysłany ({why})","uploadMany":"nie wysłano {failed} z {total} plików: {list}","readFailed":"nie udało się odczytać pliku","refuseType":"to nie jest obraz PNG, JPEG, GIF ani WEBP, ani plik MP4, WEBM, MP3, M4A, WAV czy OGG","refuseSize":"plik jest większy niż {max} MB","refuseEmpty":"plik jest pusty","refuseClosed":"wideo i dźwięk nie zostają na zamkniętej karcie","refuseNote":"opis obrazu może mieć najwyżej {max} znaków","refuseBody":"plik jest za duży do wysłania","viewerLabel":"Podgląd obrazu","viewerFail":"Nie udało się wczytać obrazu.","previous":"Poprzedni","next":"Następny","zoomFull":"Rozmiar 100%","zoomFit":"Dopasuj do okna","zoomedLabel":"Obraz w naturalnym rozmiarze, przewijany strzałkami","openNewTab":"Otwórz w nowej karcie","imageOf":"{n} z {total}","mediaFailed":"Ta przeglądarka nie odtworzy tego pliku.","mediaDownload":"Pobierz","mediaRemoveConfirm":"Pliki wideo/audio na tej karcie ({n}) zostaną usunięte na zawsze. Zamknąć kartę?","badAnswer":"nieprawidłowa odpowiedź programu","noConnection":"brak połączenia z programem tablicy","cannotClose":"Tej karty nie da się jeszcze zamknąć jako zrobionej: agent nie rozpisał jej celu ani kryteriów odbioru. Możesz ją oddać do gotowych albo odrzucić.","columnChanged":"Kolumna zmieniła się w międzyczasie. Odświeżyłem tablicę, ułóż karty jeszcze raz.","orderFailed":"Nie udało się zmienić kolejności: {error}","remoteTitle":"Zdalna tablica","remoteTokenPrompt":"Wklej token dostępu do GitHuba. Utwórz token typu „fine-grained”: tylko repozytorium {repo}, uprawnienie Contents: Read and write.","remoteTokenLabel":"Token GitHub","remoteLogin":"Zaloguj","remotePasteToken":"Wklej token.","remoteNoAccess":"Ten token nie ma dostępu do {repo} (GitHub odpowiedział {status}).","remoteCannotConnect":"Nie udało się połączyć z GitHubem. Sprawdź internet i spróbuj jeszcze raz.","remoteTokenExpired":"Token już nie działa (GitHub odpowiedział 401). Wklej nowy token.","remoteNoConnection":"Brak połączenia z GitHubem.","remoteNoConnectionShort":"brak połączenia z GitHubem","remoteRetry":"Spróbuj ponownie","remoteProjects":"Projekty","remoteLogout":"Wyloguj","remoteNoContents":"GitHub nie pokazał zawartości {repo} (HTTP {status}).","remotePickBoard":"Wybierz tablicę:","remoteNoData":"W folderze „{folder}” nie ma jeszcze danych tablicy (data.json). Komputer z tablicą wysyła je przy pierwszej synchronizacji.","remoteDataFailed":"GitHub nie oddał danych tablicy (HTTP {status}).","remoteBadShape":"Plik data.json w folderze „{folder}” ma nieznany kształt.","remoteNoBoards":"W repozytorium {repo} nie ma jeszcze żadnej tablicy.","remoteWriteRefused":"GitHub nie pozwolił zapisać w kolejce (HTTP {status}): token musi mieć uprawnienie Contents: Read and write do {repo}","remoteWriteFailed":"nie udało się zapisać w kolejce na GitHubie (HTTP {status})","waitingBadge":"czeka w kolejce","waitingTitle":"Ta zmiana czeka w kolejce na komputer z tablicą","opLabels":{"move":"przeniesienie","say":"komentarz","claude":"wiadomość do Claude","claude-stop":"zatrzymanie Claude","work-stop":"zatrzymanie sesji roboczej","work-switch":"przełącznik pracy","billing-mode":"zmiana rozliczania","edit":"edycja","new":"nowa karta","order":"kolejność","attach":"obraz","detach":"usunięcie obrazu"},"reasonFree":"wolna, czeka na sesję","reasonPrepare":"do przygotowania: {what}","reasonPrepareTitle":"Sesja robocza dopisze to, czego brakuje, zanim weźmie kartę","missing":{"files":"pliki","steps":"kroki","goal":"cel","acceptance":"kryteria odbioru"},"reasonFiles":"dzieli pliki z kartą w toku: {ids}","reasonFilesVia":"dzieli pliki tylko przez zbyt szeroki wpis: {ids}","viaLine":"przez zbyt szeroki wpis karty {id}","viaMore":"+{n}","idleBadge":"nikt jej nie wziął od {days} dn.","idleTitle":"Nikt nie wziął tej wolnej karty od kilku dni","wideBadge":"zbyt szeroki wpis plików","linkNoReasonBadge":"brak powodu zależności od {ids}","columnAgeHours":"stoi już {n} godz.","columnAgeDays":"stoi już {n} dn.","columnAgeApprox":"stoi już około {n} dn.","columnAgeMinutes":"stoi już {n} min","columnAgeToday":"od dziś","narrowFiles":"zawęzić pliki","columnAgeApproxTitle":"Ten ruch nie ma godziny, więc wiek liczy się w pełnych dniach","linkBehaviour":"działanie","linkFiles":"zależność plików","linkNoReason":"brak powodu zależności","stepSince":"od {time}","waitingDivider":"Czekające: do wzięcia, gdy skończy się oczekiwanie","orderKeptWaiting":"{id} czeka, więc zostaje pod kartami do wzięcia teraz. Miejsce, które jej dałeś, liczy się, gdy oczekiwanie się skończy.","orderKeptFree":"{id} można wziąć od razu, więc zostaje nad czekającymi kartami, na końcu kart do wzięcia teraz.","paceButton":"Szybkość pracy","paceTitle":"Szybkość pracy z ostatnich {days} dni","paceDone":"Karty ukończone każdego dnia","paceMedian":"Mediana czasu od rozpoczęcia do ukończenia: {time}","paceHours":"{n} godz.","paceShares":"Udział czasu w każdej kolumnie","paceShare":"{column}: {percent} %","paceApprox":"{n} kart ma wpisy bez godziny; ich udział jest przybliżony.","paceLeftOut":"Pominięto {n} bez godziny.","paceNoTime":"Brak jeszcze danych z godziną: pominięto {n} ukończonych kart.","paceNone":"W tych {days} dniach nie ukończono żadnej karty.","ageUnderMinute":"mniej niż minuty","ageMinutes":"{min} min","ageHours":"{hours} godz. {min} min","ageDays":"{days} dn.","waitHead":"W kolejce czeka zmian: {count}. Najstarsza od {age}. ","waitSoon":"Komputer z tablicą wprowadza zmiany co 20 sekund.","waitOff":"Brak kontaktu z komputerem z tablicą od {age}: zmiany trafią na tablicę, gdy komputer znów się odezwie.","waitOffNone":"Komputer z tablicą nie dał jeszcze znaku życia: zmiany trafią na tablicę, gdy się odezwie.","waitIdle":"Komputer działa, ale jeszcze nie wprowadził tych zmian.","waitErrorLead":"Komputer działa, ale nie może wprowadzić zmian: ","waitError":"błąd synchronizacji, szczegóły są w logu na komputerze.","waitErrorBoard":"tablica odrzuca kartę {card}{field}{more}.","waitErrorBoardAny":"tablica odrzuca kartę.","waitErrorField":", pole „{field}”","waitMoreOne":" (i 1 inna)","waitMoreFew":" (i {count} inne)","waitMoreMany":" (i {count} innych)","waitErrorConnection":"brak połączenia z GitHubem (albo odpowiada zbyt wolno).","waitErrorAccess":"GitHub odmawia dostępu: klucz lub uprawnienie tego komputera nie działa.","waitErrorNewer":"dane na GitHubie są nowsze niż na tym komputerze; komputer spróbuje sam ponownie.","waitErrorLock":"inny proces git na komputerze trzyma blokadę; zniknie, gdy ten proces skończy.","unknownError":"nieznany błąd","remoteNotApplied":"Komputer z tablicą nie wykonał zmiany. {errors}","remoteStampOffline":"{stamp} (brak połączenia z GitHubem)","remoteTag":"Zdalna tablica · {folder}","remoteStamp":"stan z {time}"}};</script>
 <script>
 (function () {
   'use strict';
@@ -1011,6 +1057,9 @@ window.BOARD_DATA = null;
 
   var API = 'https://api.github.com';
   var TOKEN_KEY = 'board-remote-token';
+  // Only a fine-grained token can be limited to the data repository.
+  var TOKEN_PREFIX = 'github_pat_';
+  var TOKENS_URL = 'https://github.com/settings/personal-access-tokens';
   // The updater looks every few minutes: this long without a look, and it has stopped.
   var UPDATE_STUCK_MS = 2 * 3600000;
   var FOLDER_KEY = 'board-remote-folder';
@@ -1018,8 +1067,9 @@ window.BOARD_DATA = null;
   var MIME = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', mp4: 'video/mp4', webm: 'video/webm', mp3: 'audio/mpeg', m4a: 'audio/mp4', wav: 'audio/wav', ogg: 'audio/ogg' };
   // token, folder: the login and the chosen board; etags: of the polled files; own: operations queued by this page
   // that data.json does not list yet; results: data.remote.results of the last state; inboxNames: files of the inbox;
-  // alive: per folder the last answer for its alive.json, { tag, json } (json null: no such file).
-  var rm = { token: '', folder: '', etags: {}, own: {}, results: {}, inboxNames: [], prompt: null, gate: null, onQueued: null, alive: {} };
+  // alive: per folder the last answer for its alive.json, { tag, json } (json null: no such file);
+  // finished: the last finished.json, { version, cards by id }; late: a state whose finished.json is not here yet, { d, tries }.
+  var rm = { token: '', folder: '', etags: {}, own: {}, results: {}, inboxNames: [], prompt: null, gate: null, onQueued: null, alive: {}, pcs: { tag: '', list: {} }, finished: null, late: null, bar: null };
   var RM_POLL_MS = 15000;
   // The computer sends its sign of life every 60 s: two and a half beats without one count as not connected.
   var ALIVE_FRESH_MS = 150000;
@@ -1068,6 +1118,89 @@ window.BOARD_DATA = null;
     return '/repos/' + REMOTE.repo + '/contents/' + sub + '?ref=' + encodeURIComponent(ref || REMOTE.branch);
   }
 
+  function rmLink(text, href) {
+    var a = h('a', null, text);
+    a.href = href;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    return a;
+  }
+
+  // GitHub's form for a new token, filled in as far as an address can; the repository is chosen there by hand.
+  function rmNewKeyUrl() {
+    var day = new Date().toISOString().slice(0, 10);
+    return TOKENS_URL + '/new?name=' + encodeURIComponent(S.remoteKeyName + ' ' + day) +
+      '&target_name=' + encodeURIComponent(REMOTE.repo.split('/')[0]) + '&expires_in=90&contents=write';
+  }
+
+  // The page repository when it is another one than the data repository (the key must write that one).
+  function rmPageRepo() {
+    var page = REMOTE.pageRepo;
+    return page && page.toLowerCase() !== REMOTE.repo.toLowerCase() ? page : '';
+  }
+
+  // Whether a refusal is GitHub's rate limit, which says nothing of what the token may do (it answers 403 too).
+  function rmLimited(res) {
+    if (res.status === 429) return Promise.resolve(true);
+    if (res.status !== 403) return Promise.resolve(false);
+    if (res.headers.get('x-ratelimit-remaining') === '0' || res.headers.get('retry-after')) return Promise.resolve(true);
+    return res.text().then(function (text) { return /rate limit/i.test(text); });
+  }
+
+  // Whether the token can write to `repo`: a ref on an all-zero object is never created, so 422 (or 201) says "may write"
+  // and 403 or 404 "may not". Anything else is 'unknown': it never keeps the owner out.
+  // GitHub answers 403 before it validates (public experiment 2026-10-31: read-only key 403, writing key 422, nothing written).
+  function rmCanWrite(token, repo) {
+    var body = JSON.stringify({ ref: 'refs/heads/board-key-probe', sha: '0000000000000000000000000000000000000000' });
+    return rmRaw(token, '/repos/' + repo + '/git/refs', { method: 'POST', body: body }).then(function (res) {
+      if (res.status === 422 || res.status === 201) return 'yes';
+      if (res.status !== 403 && res.status !== 404) return 'unknown';
+      return rmLimited(res).then(function (limited) { return limited ? 'unknown' : 'no'; });
+    }).catch(function () { return 'unknown'; });
+  }
+
+  // 'ok', 'wide' (writes the page repository too), 'readonly' (cannot write the data) or 'unknown'.
+  function rmReach(token) {
+    var page = rmPageRepo();
+    return Promise.all([page ? rmCanWrite(token, page) : 'no', rmCanWrite(token, REMOTE.repo)]).then(function (can) {
+      if (can[0] === 'yes') return 'wide';
+      if (can[1] === 'no') return 'readonly';
+      return can[0] === 'unknown' || can[1] === 'unknown' ? 'unknown' : 'ok';
+    });
+  }
+
+  // The one notice about the login key above the board; an empty `text` takes it away. `link`: with the way to a new key.
+  function rmBar(text, link) {
+    if (rm.bar) rm.bar.remove();
+    rm.bar = null;
+    if (!text) return;
+    rm.bar = h('div', 'rm-bar');
+    rm.bar.setAttribute('role', 'status');
+    rm.bar.appendChild(h('span', null, text));
+    if (link) {
+      rm.bar.appendChild(rmLink(S.remoteNewKeyLink, rmNewKeyUrl()));
+      rm.bar.appendChild(h('span', 'rm-how', fmt('remoteKeyClicks', { repo: REMOTE.repo })));
+    }
+    document.body.insertBefore(rm.bar, document.body.firstChild);
+  }
+
+  // A token stored by an earlier version is never thrown out: the board works on and one bar says what is wrong with it.
+  function rmCheckStored(token) {
+    if (token.indexOf(TOKEN_PREFIX) !== 0) return rmBar(S.remoteBarWide, true);
+    rmReach(token).then(function (reach) {
+      if (rm.token !== token) return;
+      if (reach === 'wide') rmBar(S.remoteBarWide, true);
+      else if (reach === 'readonly') rmBar(S.remoteBarReadOnly, true);
+      else if (reach === 'unknown') rmBar(S.remoteBarUnchecked);
+    });
+  }
+
+  function rmLogoutNote() {
+    var p = h('p', 'rm-logout-note', S.remoteLogoutNote + ' ');
+    p.appendChild(rmLink(S.remoteTokenList, TOKENS_URL));
+    return p;
+  }
+
   function rmLogout() {
     storeDel(TOKEN_KEY);
     rm.token = '';
@@ -1109,9 +1242,14 @@ window.BOARD_DATA = null;
     if (rm.prompt) return rm.prompt;
     rm.token = '';
     storeDel(TOKEN_KEY);
+    rmBar('');
     rm.prompt = new Promise(function (resolve) {
       rmGate(function (box) {
-        box.appendChild(h('p', null, fmt('remoteTokenPrompt', { repo: REMOTE.repo })));
+        box.appendChild(h('p', null, S.remoteTokenPrompt));
+        var make = h('p');
+        make.appendChild(rmLink(S.remoteNewKeyLink, rmNewKeyUrl()));
+        box.appendChild(make);
+        box.appendChild(h('p', null, fmt('remoteKeyClicks', { repo: REMOTE.repo })));
         var form = h('form');
         var input = h('input');
         input.type = 'password';
@@ -1132,23 +1270,34 @@ window.BOARD_DATA = null;
             msg.textContent = S.remotePasteToken;
             return;
           }
+          if (value.indexOf(TOKEN_PREFIX) !== 0) {
+            msg.textContent = S.remoteTokenKind;
+            return;
+          }
           go.disabled = true;
           msg.textContent = '';
-          rmRaw(value, '/repos/' + REMOTE.repo).then(function (res) {
+          var refuse = function (text) {
             go.disabled = false;
-            if (res.status !== 200) {
-              msg.textContent = fmt('remoteNoAccess', { repo: REMOTE.repo, status: res.status });
-              return;
-            }
+            msg.textContent = text;
+          };
+          var enter = function (reach) {
+            if (reach === 'wide') return refuse(fmt('remoteTokenWide', { repo: REMOTE.repo }));
+            if (reach === 'readonly') return refuse(fmt('remoteTokenReadOnly', { repo: REMOTE.repo }));
             rm.token = value;
             storeSet(TOKEN_KEY, value);
             rm.prompt = null;
+            rmBar(reach === 'unknown' ? S.remoteBarUnchecked : '');
             rmGateOff();
             resolve();
-          }, function () {
-            go.disabled = false;
-            msg.textContent = S.remoteCannotConnect;
-          });
+          };
+          rmRaw(value, '/repos/' + REMOTE.repo).then(function (res) {
+            if (res.status === 200) return rmReach(value).then(enter);
+            // GitHub being busy or broken says nothing about the key.
+            return rmLimited(res).then(function (limited) {
+              if (limited || res.status >= 500) return enter('unknown');
+              refuse(fmt('remoteNoAccess', { repo: REMOTE.repo, status: res.status }));
+            });
+          }).catch(function () { refuse(S.remoteCannotConnect); });
         });
         box.appendChild(form);
       });
@@ -1170,6 +1319,7 @@ window.BOARD_DATA = null;
         box.appendChild(rmButton(S.remoteRetry, true, function () { rmGateOff(); resolve(retry()); }));
         box.appendChild(rmButton(S.remoteProjects, false, function () { location.href = location.pathname + '?pick=1'; }));
         box.appendChild(rmButton(S.remoteLogout, false, rmLogout));
+        box.appendChild(rmLogoutNote());
       });
     });
   }
@@ -1184,7 +1334,335 @@ window.BOARD_DATA = null;
     });
   }
 
-  // The overview of projects: one row per folder from its sign of life (alive.json), polled like a board.
+  /* ---------- the computers of the overview: their signs (alive/pc-<computer>, tools/pool/sign.mjs) ---------- */
+
+  // A sign goes out every two minutes: older than this, the computer is not connected (SIGN_FRESH_MS of sign.mjs).
+  var PC_FRESH_MS = 300000;
+  // How far a computer's clock may be ahead of this device's before its sign is not believed.
+  var PC_AHEAD_MS = 300000;
+  var PC_PROTOCOL = 2;
+  var PC_MAX = 32;
+  var PC_MAX_CHARS = 65536;
+  var PC_MAX_PROJECTS = 40;
+  var PC_MAX_RUNNING = 20;
+  // WAIT_REASONS of tools/pool/waits.mjs.
+  var PC_WAITS = ['switch', 'busy', 'copies-full', 'machine-limit', 'memory', 'subscription', 'slot'];
+  var PC_BRANCHES = ['work', 'finished', 'ownerless', 'old', 'parked', 'saved'];
+
+  // One request for the list of the sign branches, then one for each sign that changed since. A failed request keeps what
+  // was read before. rm.pcs: { tag (ETag of the list), list: { <computer>: { sha, json } } }.
+  function rmGetSigns() {
+    var old = rm.pcs;
+    var headers = {};
+    if (old.tag) headers['If-None-Match'] = old.tag;
+    return rmApi('/repos/' + REMOTE.repo + '/git/matching-refs/heads/alive/pc-', { headers: headers }).then(function (res) {
+      if (res.status !== 200) return null;
+      var tag = res.headers.get('ETag') || '';
+      return res.json().then(function (refs) {
+        var found = [];
+        refs.forEach(function (r) {
+          var m = r && typeof r.ref === 'string' && /^refs\/heads\/alive\/pc-([a-z0-9_-]{1,63})$/.exec(r.ref);
+          var sha = r && r.object && r.object.sha;
+          if (m && typeof sha === 'string' && /^[0-9a-f]{40,64}$/.test(sha)) found.push({ computer: m[1], sha: sha });
+        });
+        var list = Object.create(null);
+        var whole = true;
+        return Promise.all(found.slice(0, PC_MAX).map(function (f) {
+          var kept = old.list[f.computer];
+          if (kept && kept.sha === f.sha) { list[f.computer] = kept; return null; }
+          return rmApi(rmContents('alive.json', f.sha), { headers: { 'Accept': 'application/vnd.github.raw+json' } }).then(function (got) {
+            if (got.status !== 200) throw new Error('HTTP ' + got.status);
+            return got.text();
+          }).then(function (text) {
+            var json = null;
+            try { if (text.length <= PC_MAX_CHARS) json = JSON.parse(text); } catch (e) { /* unreadable: not believed */ }
+            list[f.computer] = { sha: f.sha, json: json };
+          }).catch(function () {
+            whole = false;
+            if (kept) list[f.computer] = kept;
+          });
+        })).then(function () {
+          // Without its ETag the next look asks for the whole list again, and so for the sign that failed.
+          rm.pcs = { tag: whole ? tag : '', list: list };
+        });
+      });
+    }).catch(function () {});
+  }
+
+  function pcCount(v) { return typeof v === 'number' && v >= 0 && v % 1 === 0 && v <= 1e6; }
+  function pcTime(v) { return typeof v === 'string' && v.length <= 40 && /^\d{4}-\d\d-\d\dT[\d:.]+(?:Z|[+-]\d\d:\d\d)$/.test(v) && !isNaN(Date.parse(v)); }
+  function pcText(v, pattern) { return typeof v === 'string' && pattern.test(v) ? v : ''; }
+  // The branch name of a computer's host name, as computerName of sign.mjs.
+  function pcKey(name) { return name.toLowerCase().replace(/[^a-z0-9_-]+/g, '-').slice(0, 63); }
+
+  // The billing of a sign with what billingTexts and paintMode read, each of its form.
+  function pcBilling(b) {
+    if (!b || typeof b !== 'object') return null;
+    var w = b.weekly;
+    var a = b.api && typeof b.api === 'object' ? b.api : {};
+    var amount = function (v) { return typeof v === 'number' && v >= 0 && v <= 1e9 ? v : undefined; };
+    return {
+      mode: pcText(b.mode, /^(subscription|auto|api)$/),
+      weekly: w && amount(w.percent) !== undefined ? { percent: w.percent, resetsAt: pcTime(w.resetsAt) ? w.resetsAt : null } : null,
+      threshold: amount(b.threshold),
+      via: pcText(b.via, /^(subscription|api)$/),
+      reason: pcText(b.reason, /^[a-z0-9-]{1,40}$/),
+      usageReadAt: pcTime(b.usageReadAt) ? b.usageReadAt : null,
+      usageError: !!pcText(b.usageError, /^[a-z0-9-]{1,40}$/),
+      api: { available: a.available !== false, empty: a.empty === true, leftUsd: amount(a.leftUsd), creditUsd: amount(a.creditUsd), spentUsd: amount(a.spentUsd), unknownRuns: amount(a.unknownRuns) }
+    };
+  }
+
+  function pcProject(p) {
+    var out = { board: p.board, live: p.live !== false, running: null, waits: null, branches: null };
+    if (Array.isArray(p.running)) out.running = p.running.filter(function (id) { return !!pcText(id, /^T-\d{3}$/); }).slice(0, PC_MAX_RUNNING);
+    if (p.waits && typeof p.waits === 'object') out.waits = p.waits;
+    var b = p.branches;
+    if (b && typeof b === 'object' && PC_BRANCHES.every(function (k) { return pcCount(b[k]); })) {
+      out.branches = {};
+      PC_BRANCHES.forEach(function (k) { out.branches[k] = b[k]; });
+    }
+    return out;
+  }
+
+  // What is believed of one sign (as judgeSign of sign.mjs); null for what is not the sign of this computer. All of it is
+  // another computer's text: only known keys of a known form and size are taken.
+  function pcRead(computer, raw) {
+    if (!raw || typeof raw !== 'object' || !pcCount(raw.pool) || raw.pool < 1 || !pcTime(raw.at)) return null;
+    var at = Date.parse(raw.at);
+    if (at - Date.now() > PC_AHEAD_MS) return null;
+    var sign = { computer: computer, name: computer, at: at, newer: raw.pool > PC_PROTOCOL, load: '', billing: null, pack: null, claudeCode: '', named: false, projects: [] };
+    if (sign.newer) return sign;
+    if (raw.computer !== computer || !Array.isArray(raw.projects)) return null;
+    sign.load = pcText(raw.load, /^(ok|busy)$/);
+    sign.billing = pcBilling(raw.billing);
+    sign.claudeCode = pcText(raw.claudeCode, /^\d{1,4}\.\d{1,4}\.\d{1,6}$/);
+    var p = raw.package;
+    if (p && typeof p === 'object') {
+      // The host name as the updater writes it (with its capitals), when it is this computer's.
+      var host = pcText(p.computer, /^[A-Za-z0-9._-]{1,63}$/);
+      if (host && pcKey(host) === computer) sign.name = host;
+      // Whether this computer says its host name: its boards then say theirs too.
+      sign.named = !!host;
+      var word = /^[a-z]{1,20}$/;
+      var commit = /^[0-9a-f]{7,40}$/;
+      var r = p.rehearsed;
+      sign.pack = {
+        version: pcText(p.version, commit),
+        state: pcText(p.state, word),
+        sentence: typeof p.sentence === 'string' ? p.sentence.slice(0, 300) : '',
+        rehearsed: r && typeof r === 'object' ? { version: pcText(r.version, commit), result: pcText(r.result, word) } : null,
+        triedAt: pcTime(p.triedAt) ? p.triedAt : undefined,
+        lookedAt: pcTime(p.lookedAt) ? p.lookedAt : undefined
+      };
+    }
+    sign.projects = raw.projects.slice(0, PC_MAX_PROJECTS).filter(function (v) {
+      return v && !!pcText(v.board, /^[A-Za-z0-9_-][A-Za-z0-9._ -]{0,99}$/);
+    }).map(pcProject);
+    return sign;
+  }
+
+  // The believed signs, in the order of the computers' names.
+  function pcSigns() {
+    return Object.keys(rm.pcs.list).sort().map(function (c) {
+      // One sign that cannot be read never takes the others with it.
+      try { return pcRead(c, rm.pcs.list[c].json); } catch (e) { return null; }
+    }).filter(Boolean);
+  }
+
+  function pcOn(sign) { return Date.now() - sign.at <= PC_FRESH_MS; }
+
+  // Whether the host name `host` of a board's sign of life is that of `computer`: its branch, or `<host>-<id>` of a second
+  // computer of that name (ownComputer of sign.mjs).
+  function pcHosts(host, computer) {
+    var key = pcKey(host);
+    var stem = key.slice(0, 54) + '-';
+    return computer === key || (computer.indexOf(stem) === 0 && /^[0-9a-f]{8}$/.test(computer.slice(stem.length)));
+  }
+
+  // Under which computer each board stands: of the signs that may claim it, one where its server runs now, else the latest.
+  // A sign keeps listing a board that moved away, so it may not claim one whose own sign of life names another computer,
+  // or is fresh while this sign is off or its project not running, or says no name where this computer says its own.
+  // `sure`: the board runs on that computer now and on no other, also by a host name that only one computer has; only then do its figures count for the computer and can it take a choice. `carries`: the computer's block says
+  // the money, so the row need not.
+  function pcOwners(signs) {
+    var best = Object.create(null);
+    signs.forEach(function (sign) {
+      sign.projects.forEach(function (project) {
+        var entry = rm.alive[project.board];
+        var j = entry && entry.json;
+        var host = j && j.package && typeof j.package.computer === 'string' ? j.package.computer : '';
+        if (host && !pcHosts(host, sign.computer)) return;
+        var runs = project.live && pcOn(sign);
+        var fresh = !!j && aliveView(entry).kind === 'ok';
+        if (fresh && !runs) return;
+        if (fresh && !host && sign.named) return;
+        var kept = best[project.board];
+        var running = (kept ? kept.running : 0) + (runs ? 1 : 0);
+        if (!kept || runs > kept.runs || (runs === kept.runs && sign.at > kept.sign.at)) kept = best[project.board] = { runs: runs, sign: sign, project: project, fresh: fresh, host: host };
+        kept.running = running;
+      });
+    });
+    Object.keys(best).forEach(function (n) {
+      var o = best[n];
+      // Two listed computers of one host name: the name does not say on which of them the board runs.
+      var shared = !!o.host && Object.keys(rm.pcs.list).filter(function (c) { return pcHosts(o.host, c); }).length > 1;
+      o.sure = o.fresh && o.running === 1 && !shared;
+      o.carries = o.sure || (!o.fresh && !!o.sign.billing);
+    });
+    return best;
+  }
+
+  // One block of the overview: a heading and the rows of its boards. A computer's block has in between its facts (each
+  // hidden while empty): what stands in every look, then a fold with the rest.
+  function pcGroup(computer) {
+    var g = { li: h('li', 'ov-group'), top: h('div', 'ov-pc'), name: h('h3', 'ov-name'), mark: h('span', 'alive'), failed: h('span', 'upd'), update: h('span', 'upd'), more: h('details', 'ov-more'), summary: h('summary', null, S.pcDetails), msg: h('p', 'rm-msg'), rows: h('ul', 'ov-boards') };
+    g.mark.setAttribute('role', 'status');
+    g.msg.setAttribute('role', 'status');
+    g.computer = !!computer;
+    ['load', 'seen', 'weekly', 'running', 'via', 'api', 'why', 'version', 'waits', 'note'].forEach(function (k) { g[k] = h('p', 'ov-fact'); });
+    [g.mark, g.load, g.seen, g.weekly, g.failed, g.running, g.more, g.note].forEach(function (e) { e.hidden = true; });
+    var inside = [g.summary, g.via, g.api];
+    if (computer) {
+      g.mode = makeModeGroup('billing-pc-' + computer);
+      g.mode.box.hidden = true;
+      inside.push(g.mode.box);
+    }
+    inside.concat([g.why, g.version, g.update, g.waits]).forEach(function (e) { g.more.appendChild(e); });
+    [g.name, g.mark, g.load].forEach(function (e) { g.top.appendChild(e); });
+    [g.top, g.seen, g.weekly, g.failed, g.running, g.more, g.note, g.msg, g.rows].forEach(function (e) { g.li.appendChild(e); });
+    return g;
+  }
+
+  function pcTitle(g, name) {
+    if (g.name.textContent === name) return;
+    g.name.textContent = name;
+    g.rows.setAttribute('aria-label', g.computer ? fmt('pcBoards', { name: name }) : name);
+    g.summary.setAttribute('aria-label', S.pcDetails + ': ' + name);
+  }
+
+  // The cards in progress or in review of the projects whose server runs; '' when the sign says nothing about them.
+  function pcRunningText(sign) {
+    var told = sign.projects.filter(function (p) { return p.running; });
+    var busy = told.filter(function (p) { return p.live && p.running.length; }).map(function (p) { return p.board + ' ' + p.running.join(', '); });
+    if (!told.length) return '';
+    return busy.length ? fmt('pcRunning', { cards: busy.join(' \u00b7 ') }) : S.pcIdle;
+  }
+
+  // The hours that ready cards waited in seven days, all projects together, the longest reason first.
+  function pcWaitsText(sign) {
+    var told = false;
+    var sums = {};
+    sign.projects.forEach(function (p) {
+      if (!p.waits) return;
+      told = true;
+      PC_WAITS.forEach(function (reason) {
+        var minutes = p.waits[reason];
+        if (typeof minutes === 'number' && minutes > 0 && minutes <= 1e6) sums[reason] = (sums[reason] || 0) + minutes;
+      });
+    });
+    var why = Object.keys(sums).sort(function (a, b) { return sums[b] - sums[a]; }).map(function (reason) {
+      return S.pcWhy[reason] + ' ' + (sums[reason] < 60 ? '<1' : Math.round(sums[reason] / 60)) + ' h';
+    });
+    if (!told) return '';
+    return why.length ? fmt('pcWaits', { list: why.join(' \u00b7 ') }) : S.pcNoWaits;
+  }
+
+  // The billing of a computer: from the latest of its sign and the signs of its boards; null when none says any.
+  function pcMoney(sign, mine) {
+    var best = sign.billing ? { bill: sign.billing, at: sign.at } : null;
+    mine.forEach(function (n) {
+      var j = rm.alive[n] && rm.alive[n].json;
+      var at = j ? Date.parse(j.at) : NaN;
+      if (j && hasBilling(j.billing) && !isNaN(at) && (!best || at > best.at)) best = { bill: j.billing, at: at };
+    });
+    return best;
+  }
+
+  // The weekly limit in one short line; the longer words of billingTexts when there is no number or no reset time.
+  function pcWeeklyText(b, on) {
+    var reset = b.weekly && typeof b.weekly.percent === 'number' ? billReset(b.weekly.resetsAt) : '';
+    if (!reset) return b.weekly || b.usageError ? billingTexts(b).weekly : '';
+    var text = fmt('pcWeekly', { percent: Math.round(b.weekly.percent), reset: reset });
+    var read = b.usageReadAt ? new Date(b.usageReadAt).getTime() : NaN;
+    if (on && !isNaN(read) && Date.now() - read > 15 * 60000) text += ' (' + fmt('billRead', { time: aliveClock(read) }) + ')';
+    return text;
+  }
+
+  // Paints the facts of a computer. What is wrong (a failed update, a limit in the warning zone) stands outside the fold.
+  function pcPaint(g, sign, money) {
+    var on = pcOn(sign);
+    var known = function (text) { return on || !text ? text : fmt('pcLast', { state: text }); };
+    pcTitle(g, sign.name);
+    setAlive(g.mark, on ? { kind: 'ok', text: S.pcOn } : { kind: 'stale', text: fmt('pcOff', { time: aliveClock(sign.at) }) });
+    // The load of a computer that is off says nothing.
+    setFact(g.load, on && sign.load ? S.pcLoad[sign.load] : '', false);
+    setFact(g.seen, sign.newer ? fmt('pcNewer', { time: aliveClock(sign.at) }) : '', false);
+    var bill = money ? billingTexts(money.bill) : null;
+    var weekly = money ? pcWeeklyText(money.bill, on) : '';
+    var warn = !!weekly && bill.warn;
+    setFact(g.weekly, known(weekly), warn);
+    setFact(g.via, known(bill ? bill.via : ''), false);
+    setFact(g.api, known(bill ? bill.api : ''), false);
+    var full = updateView({ json: { package: sign.pack, claudeCode: sign.claudeCode } }, on);
+    var failed = !!full && full.kind === 'fail';
+    // A failed update is a sentence for the owner: it stands outside the fold.
+    setUpdate(g.failed, failed ? updateView({ json: { package: sign.pack } }, on) : null);
+    setUpdate(g.update, failed ? null : full);
+    var version = sign.pack ? sign.pack.version : '';
+    var parts = [];
+    if (version && (failed || !full || full.text.indexOf(version) < 0)) parts.push(fmt('pcPackage', { version: version }));
+    if (failed && sign.claudeCode) parts.push(fmt('updClaude', { version: sign.claudeCode }));
+    setFact(g.version, known(parts.join(' \u00b7 ')), false);
+    setFact(g.running, known(pcRunningText(sign)), false);
+    setFact(g.waits, pcWaitsText(sign), false);
+  }
+
+  // A fold opens by itself when its matter turns wrong; after that it stays as the owner leaves it.
+  function pcFold(holder, wrong) {
+    if (wrong && !holder.wrong) holder.more.open = true;
+    holder.wrong = wrong;
+  }
+
+  // A state of the work that somebody has to look at.
+  function pcWorkWrong(work) {
+    if (!work || work.enabled !== true || work.on === false || work.running) return false;
+    var stuck = ['untrusted', 'pool-damaged', 'stalled', 'retry-wait', 'api-key-missing', 'api-key-empty', 'api-credit-low'];
+    return stuck.indexOf(work.waiting) >= 0 || (!!work.last && work.last.ok === false);
+  }
+
+  // The element `el` holds exactly `kids`, in order; what stands right already is not touched.
+  function pcFill(el, kids) {
+    kids.forEach(function (k, i) { if (el.children[i] !== k) el.insertBefore(k, el.children[i] || null); });
+    while (el.children.length > kids.length) el.removeChild(el.lastChild);
+  }
+
+  // What a row holds. `brief`: a row of the block on top, all but its name, computer and button behind a fold. `under`: a
+  // computer's sign claims the board. `carried`: the block of that computer says the limit, the key and the choice of
+  // billing, so the row does not; where no block does, the limit and the key stay in sight.
+  function pcShape(row, brief, under, carried) {
+    if (row.brief === brief && row.under === under && row.carried === carried) return;
+    row.brief = brief;
+    row.under = under;
+    row.carried = carried;
+    var money = carried ? [] : [row.weekly, row.api];
+    var mode = carried ? [] : [row.mode.box];
+    if (brief) {
+      pcFill(row.li, [row.head, row.info, row.mark, row.update].concat(money, [row.foot, row.msg]));
+      pcFill(row.foot, [row.open, row.more]);
+      pcFill(row.more, [row.summary, row.line, row.branches, row.sw.label, row.wait].concat(mode));
+    } else {
+      pcFill(row.li, [row.head, row.info, row.mark, row.update, row.line, row.branches].concat(money, [row.foot], mode, [row.msg]));
+      pcFill(row.foot, [row.sw.label, row.wait, row.open]);
+    }
+    row.li.className = 'ov-row' + (brief ? ' ov-brief' : under ? ' ov-compact' : '');
+    // A short word on a row of one line; the accessible name keeps the whole label.
+    row.sw.text.textContent = brief || under ? S.pcSwitch : S.workSwitchLabel;
+  }
+
+  // The overview of projects: one row per folder from its sign of life (alive.json), polled like a board. Folders with
+  // cards that wait for the owner stand first, the most cards highest. Once a computer sends its own sign, the other
+  // rows stand under their computer.
   // Resolves with the folder whose board the owner opens.
   function rmOverview(names) {
     return new Promise(function (resolve) {
@@ -1192,6 +1670,10 @@ window.BOARD_DATA = null;
       var pending = {};
       var pendingBill = {};
       var box = null;
+      var list = null;
+      var lead = null;
+      var groups = Object.create(null);
+      var pressed = false;
       var timer = null;
       var computers = h('ul', 'upd-list');
       // Set when the owner opens a board: a poll still in flight must not bring the overview back over it.
@@ -1210,10 +1692,141 @@ window.BOARD_DATA = null;
 
       function shown() { return !!box && !!rm.gate && box.parentNode === rm.gate; }
 
+      function release() { pressed = false; }
+
+      function waitingOf(n) {
+        var entry = rm.alive[n];
+        return Number(entry && entry.json && entry.json.waiting) || 0;
+      }
+
+      // The block under `key`; with `computer` the block of one, with its choice of billing.
+      function groupOf(key, computer) {
+        if (groups[key]) return groups[key];
+        var g = groups[key] = pcGroup(computer);
+        if (computer) BILL_MODES.forEach(function (m) {
+          g.mode.inputs[m].addEventListener('change', function () {
+            // One of its boards takes the choice: it is kept for the whole computer.
+            if (g.money && g.target) chooseBilling(g, 'pc ' + computer, g.target, m, g.money);
+          });
+        });
+        return g;
+      }
+
+      // The choice `m` made in the row or block `at`, queued for the board `board`; `b` is the billing shown there.
+      function chooseBilling(at, key, board, m, b) {
+        if (!modeAllowed(m, b.mode)) {
+          paintMode(at.mode, b, null);
+          return;
+        }
+        at.sendingBill = true;
+        modeInputs(at.mode).forEach(function (i) { i.disabled = true; });
+        at.msg.textContent = '';
+        rmQueueTo(board, 'billing-mode', { mode: m }).then(function (res) {
+          at.sendingBill = false;
+          if (res.ok) pendingBill[key] = { mode: m, at: Date.now() };
+          else at.msg.textContent = fmt('failedPrefix', { error: res.error });
+          if (!res.ok) paintMode(at.mode, b, null);
+          paint();
+        });
+      }
+
+      // Which element holds which, in order: pairs of [parent, children]. Without any sign of a computer the rows alone.
+      // Else the boards that wait for the owner in a block of their own on top, whatever their computer, then a block
+      // per computer, then the boards that no sign names. The keys with a space cannot be names of computers.
+      function layout(signs, owners) {
+        var sorted = names.slice().sort(function (a, b) { return waitingOf(b) - waitingOf(a) || names.indexOf(a) - names.indexOf(b); });
+        var li = function (n) { return rows[n].li; };
+        // The shape of each row: [row, in the block on top, claimed by a computer, its money said there].
+        var shapes = names.map(function (n) { return [rows[n], !!signs.length && waitingOf(n) > 0, !!owners[n], !!owners[n] && owners[n].carries]; });
+        if (!signs.length) return { shapes: shapes, parts: [[list, sorted.map(li)]] };
+        var plan = [[list, []]];
+        function block(key, members, computer) {
+          var g = groupOf(key, computer);
+          plan[0][1].push(g.li);
+          plan.push([g.rows, members.map(li)]);
+        }
+        var waiting = sorted.filter(function (n) { return waitingOf(n) > 0; });
+        var rest = names.filter(function (n) { return !waitingOf(n); });
+        if (waiting.length) block(' waiting', waiting);
+        signs.forEach(function (sign) {
+          block(sign.computer, rest.filter(function (n) { return !!owners[n] && owners[n].sign === sign; }), sign.computer);
+        });
+        var unknown = rest.filter(function (n) { return !owners[n]; });
+        if (unknown.length) block(' unknown', unknown);
+        return { shapes: shapes, parts: plan };
+      }
+
+      // Not while the owner is on a row: it must not slide away under the pointer or the focus. A later paint moves it.
+      function arrange(plan) {
+        var same = plan.parts.every(function (p) {
+          return p[0].children.length === p[1].length && p[1].every(function (e, i) { return p[0].children[i] === e; });
+        }) && plan.shapes.every(function (s) { return s[0].brief === s[1] && s[0].under === s[2] && s[0].carried === s[3]; });
+        if (same || pressed || list.contains(document.activeElement)) return;
+        var top = rm.gate ? rm.gate.scrollTop : 0;
+        plan.shapes.forEach(function (s) { pcShape(s[0], s[1], s[2], s[3]); });
+        plan.parts.forEach(function (p) { pcFill(p[0], p[1]); });
+        if (rm.gate) rm.gate.scrollTop = top;
+      }
+
+      function paintComputers(signs, owners) {
+        var waiting = groups[' waiting'];
+        function paintComputer(sign) {
+          var g = groupOf(sign.computer, sign.computer);
+          var mine = names.filter(function (n) { return !!owners[n] && owners[n].sign === sign; });
+          // Only a board that surely runs there now speaks for the computer and takes its choice.
+          var sure = mine.filter(function (n) { return owners[n].sure; });
+          var money = pcMoney(sign, sure);
+          pcPaint(g, sign, money);
+          g.money = money && money.bill.mode ? money.bill : null;
+          g.target = sure[0];
+          setFact(g.why, g.money && !g.target ? S.pcNoChoice : '', false);
+          var choice = !!g.money && !!g.target;
+          g.mode.box.hidden = !choice;
+          if (choice) {
+            var key = 'pc ' + sign.computer;
+            var asked = pendingBill[key];
+            if (asked && g.money.mode === asked.mode) { delete pendingBill[key]; asked = null; }
+            else if (asked && money.at > asked.at + OV_PENDING_MS) { delete pendingBill[key]; asked = null; notApplied(g, 'billing-mode'); }
+            g.mode.box.setAttribute('aria-label', S.billMode + ': ' + sign.name);
+            if (!g.sendingBill) paintMode(g.mode, g.money, asked ? asked.mode : null);
+          }
+          g.more.hidden = !choice && [g.via, g.api, g.why, g.version, g.update, g.waits].every(function (e) { return e.hidden; });
+          setFact(g.note, mine.length && mine.every(function (n) { return waitingOf(n) > 0; }) ? S.pcAbove : '', false);
+        }
+        signs.forEach(function (sign) {
+          // A block that cannot be painted never stops the ones after it.
+          try { paintComputer(sign); } catch (e) { console.warn(e); }
+        });
+        if (waiting) pcTitle(waiting, S.pcWaiting);
+        var unknown = groups[' unknown'];
+        if (unknown) {
+          pcTitle(unknown, S.pcUnknown);
+          setFact(unknown.note, S.pcUnknownWhy, false);
+        }
+      }
+
+      // The part about the waiting cards stands out in a row that has some.
+      function setCounts(el, text, strong) {
+        var cut = strong ? text.lastIndexOf(' · ') : -1;
+        el.textContent = cut < 0 ? text : '';
+        if (cut < 0) return;
+        el.appendChild(h('span', null, text.slice(0, cut + 3)));
+        el.appendChild(h('strong', 'ov-waiting', text.slice(cut + 3)));
+      }
+
       function paint() {
         if (closed) return;
+        var signs = pcSigns();
+        var owners = pcOwners(signs);
+        // First: what each row holds and where it stands decides what it says.
+        arrange(layout(signs, owners));
+        // The headings of the blocks say it then.
+        lead.hidden = !!signs.length;
         names.forEach(function (n) {
           var row = rows[n];
+          var owner = owners[n];
+          var up = !!owner && pcOn(owner.sign);
+          var under = !!row.under && !!owner;
           var entry = rm.alive[n];
           var j = entry && entry.json;
           var w = j && j.work;
@@ -1221,7 +1834,9 @@ window.BOARD_DATA = null;
           var title = (j && j.title) || n;
           row.title.textContent = title;
           row.folder.textContent = title !== n ? n : '';
-          setAlive(row.mark, view);
+          // The mark only where the block of the computer does not say it already.
+          var differs = under ? (view.kind === 'ok') !== up : !row.brief || view.kind !== 'ok';
+          setAlive(row.mark, differs ? view : { kind: '', text: '' });
           var update = updateView(entry);
           setUpdate(row.update, update && !update.computer ? update : null);
           var hasSwitch = !!w && w.enabled === true && typeof w.on === 'boolean';
@@ -1239,12 +1854,26 @@ window.BOARD_DATA = null;
           row.wait.textContent = ask ? S.workSwitchWaits : '';
           row.wait.hidden = !ask;
           var state = j ? overviewWork(w) : '';
-          if (state && view.kind !== 'ok') state = fmt('ovLastKnown', { state: state });
+          // On a row of one line the switch says by itself that nothing runs.
+          if (under && state === S.ovIdle) state = '';
+          if (state && view.kind !== 'ok' && !(under && !up)) state = fmt('ovLastKnown', { state: state });
           row.work.textContent = state;
           row.work.hidden = !state;
           var counts = j ? fmt('ovCounts', { ready: (j.counts && j.counts.ready) || 0, waiting: j.waiting || 0 }) : '';
-          row.counts.textContent = counts;
+          setCounts(row.counts, counts, waitingOf(n) > 0);
           row.counts.hidden = !counts;
+          var info = '';
+          if (row.brief) {
+            info = fmt('pcWaitingCount', { waiting: waitingOf(n) });
+            if (owner) info = (up ? fmt('pcComputer', { name: owner.sign.name }) : fmt('pcComputerOff', { name: owner.sign.name })) + ' \u00b7 ' + info;
+          }
+          setCounts(row.info, info, true);
+          row.info.hidden = !info;
+          var branches = owner && owner.project.branches;
+          var needed = !!branches && (branches.finished > 0 || branches.ownerless > 0);
+          setFact(row.branches, needed ? fmt('pcBranches', branches) : '', false);
+          pcFold(row, !!row.brief && (needed || pcWorkWrong(w)));
+          row.summary.setAttribute('aria-label', S.pcMore + ': ' + title);
           var bill = j && j.billing;
           var hasBill = hasBilling(bill);
           row.mode.box.hidden = !hasBill;
@@ -1264,7 +1893,10 @@ window.BOARD_DATA = null;
           }
           row.open.setAttribute('aria-label', S.ovOpen + ': ' + title);
         });
-        var views = computerViews(names.map(function (n) { return rm.alive[n]; }));
+        if (signs.length) paintComputers(signs, owners);
+        // A computer with a sign of its own says its update in its block.
+        var covered = signs.filter(function (s) { return !s.newer; }).map(function (s) { return s.computer; });
+        var views = computerViews(names.map(function (n) { return rm.alive[n]; })).filter(function (v) { return covered.indexOf(pcKey(v.computer)) < 0; });
         computers.hidden = !views.length;
         while (computers.children.length > views.length) computers.removeChild(computers.lastChild);
         views.forEach(function (view, i) {
@@ -1282,6 +1914,14 @@ window.BOARD_DATA = null;
         row.folder = h('span', 'ov-folder');
         head.appendChild(row.title);
         head.appendChild(row.folder);
+        row.head = head;
+        row.info = h('p', 'ov-text');
+        row.info.hidden = true;
+        row.branches = h('p', 'ov-fact');
+        row.branches.hidden = true;
+        row.line = h('div', 'ov-line');
+        row.more = h('details', 'ov-more');
+        row.summary = h('summary', null, S.pcMore);
         row.mark = h('span', 'alive');
         row.mark.setAttribute('role', 'status');
         row.mark.hidden = true;
@@ -1289,15 +1929,19 @@ window.BOARD_DATA = null;
         row.update.hidden = true;
         row.work = h('p', 'ov-text');
         row.counts = h('p', 'ov-text');
+        row.line.appendChild(row.work);
+        row.line.appendChild(row.counts);
         row.weekly = h('p', 'ov-fact');
         row.api = h('p', 'ov-fact');
         row.mode = makeModeGroup('billing-' + n);
-        var foot = h('div', 'ov-foot');
+        row.foot = h('div', 'ov-foot');
         row.sw = makeSwitch();
         row.wait = h('span', 'ov-text');
         row.open = rmButton(S.ovOpen, false, function () {
           closed = true;
           clearInterval(timer);
+          window.removeEventListener('pointerup', release);
+          window.removeEventListener('pointercancel', release);
           rmGateOff();
           resolve(n);
         });
@@ -1331,27 +1975,10 @@ window.BOARD_DATA = null;
           row.mode.inputs[m].addEventListener('change', function () {
             var kept = rm.alive[n];
             var b = kept && kept.json && kept.json.billing;
-            if (!hasBilling(b)) return;
-            if (!modeAllowed(m, b.mode)) {
-              paintMode(row.mode, b, null);
-              return;
-            }
-            row.sendingBill = true;
-            modeInputs(row.mode).forEach(function (i) { i.disabled = true; });
-            row.msg.textContent = '';
-            rmQueueTo(n, 'billing-mode', { mode: m }).then(function (res) {
-              row.sendingBill = false;
-              if (res.ok) pendingBill[n] = { mode: m, at: Date.now() };
-              else row.msg.textContent = fmt('failedPrefix', { error: res.error });
-              if (!res.ok) paintMode(row.mode, b, null);
-              paint();
-            });
+            if (hasBilling(b)) chooseBilling(row, n, n, m, b);
           });
         });
-        foot.appendChild(row.sw.label);
-        foot.appendChild(row.wait);
-        foot.appendChild(row.open);
-        [head, row.mark, row.update, row.work, row.counts, row.weekly, row.api, foot, row.mode.box, row.msg].forEach(function (e) { row.li.appendChild(e); });
+        pcShape(row, false, false, false);
         return row;
       }
 
@@ -1359,8 +1986,12 @@ window.BOARD_DATA = null;
         rmGate(function (b) {
           box = b;
           b.classList.add('ov');
-          b.appendChild(h('p', null, S.remotePickBoard));
-          var list = h('ul', 'ov-list');
+          lead = h('p', null, S.remotePickBoard);
+          b.appendChild(lead);
+          list = h('ul', 'ov-list');
+          groups = Object.create(null);
+          pressed = false;
+          list.addEventListener('pointerdown', function () { pressed = true; });
           names.forEach(function (n) {
             rows[n] = buildRow(n);
             list.appendChild(rows[n].li);
@@ -1368,7 +1999,13 @@ window.BOARD_DATA = null;
           b.appendChild(computers);
           b.appendChild(list);
           b.appendChild(rmButton(S.remoteLogout, false, rmLogout));
+          b.appendChild(rmLogoutNote());
         });
+        // The gate focuses the first control, here one inside a row, which would hold the order until the owner leaves it.
+        if (list.contains(document.activeElement)) {
+          box.tabIndex = -1;
+          box.focus({ preventScroll: true });
+        }
       }
 
       // A token form shown over the overview (a 401 while polling) removes it; it comes back after the form is done.
@@ -1377,9 +2014,13 @@ window.BOARD_DATA = null;
       function poll() {
         if (closed) return Promise.resolve();
         var done = function () { ensure(); paint(); };
+        // On its own: a slow or failed read of the signs never holds up the rows.
+        rmGetSigns().then(done);
         return Promise.all(names.map(function (n) { return rmGetAlive(n); })).then(done, done);
       }
 
+      window.addEventListener('pointerup', release);
+      window.addEventListener('pointercancel', release);
       build();
       paint();
       poll();
@@ -1390,6 +2031,8 @@ window.BOARD_DATA = null;
   function rmUseFolder(name, noStore) {
     rm.folder = name;
     rm.etags = {};
+    rm.finished = null;
+    rm.late = null;
     // An automatic opening leaves the address as it is too: `?b=` in it would be stored at the next reload.
     // The board of a card (`in`) goes when the board opened is not the one the address names (ids repeat between boards).
     if (noStore) {
@@ -1418,7 +2061,7 @@ window.BOARD_DATA = null;
     var headers = { 'Accept': 'application/vnd.github.raw+json' };
     if (rm.etags[path]) headers['If-None-Match'] = rm.etags[path];
     return rmApi(path, { headers: headers }).then(function (res) {
-      if (res.status === 304) return null;
+      if (res.status === 304) return rm.late ? rmWhole(rm.late.d) : null;
       if (res.status === 404) throw new Error(fmt('remoteNoData', { folder: rm.folder }));
       if (res.status !== 200) throw new Error(fmt('remoteDataFailed', { status: res.status }));
       var tag = res.headers.get('ETag');
@@ -1427,9 +2070,51 @@ window.BOARD_DATA = null;
         try { d = JSON.parse(text); } catch (e) { /* checked below */ }
         if (!d || !Array.isArray(d.tickets) || !d.config) throw new Error(fmt('remoteBadShape', { folder: rm.folder }));
         if (tag) rm.etags[path] = tag;
-        return d;
+        rm.late = null;
+        return rmWhole(d);
       });
     });
+  }
+
+  // The state `d` with its old finished cards whole: data.json has them in a short form, finished.json (named by `d.finished`)
+  // is loaded only when its version changed. When it does not come, the short cards are shown and a later look tries again
+  // (null: nothing new came). An older computer sends no `d.finished`: every card is whole already.
+  function rmWhole(d) {
+    var want = d.finished && d.finished.version;
+    if (!want) return Promise.resolve(d);
+    if (rm.finished && rm.finished.version === want) return Promise.resolve(rmJoin(d));
+    var again = !!rm.late;
+    if (!again) rm.late = { d: d, tries: 0 };
+    var late = rm.late;
+    late.tries++;
+    // The 1st, 2nd, 4th, 8th ... look: a file that never fits is not loaded every 15 seconds.
+    if (late.tries & (late.tries - 1)) return Promise.resolve(null);
+    return rmApi(rmContents(rmFolderPath('finished.json')), { headers: { 'Accept': 'application/vnd.github.raw+json' } }).then(function (res) {
+      if (res.status !== 200) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }).then(function (f) {
+      var cards = {};
+      f.tickets.forEach(function (t) { cards[t.id] = t; });
+      rm.finished = { version: f.version, cards: cards };
+      if (f.version === want) rm.late = null;
+      var whole = rmJoin(d);
+      whole.again = again;
+      return whole;
+    }).catch(function () { return again ? null : rmJoin(d); });
+  }
+
+  // A copy of `d` with every short card that finished.json holds made whole; what data.json says of a card wins.
+  function rmJoin(d) {
+    var cards = rm.finished ? rm.finished.cards : {};
+    var copy = Object.assign({}, d);
+    copy.tickets = d.tickets.map(function (t) {
+      var whole = t.short === true && Object.prototype.hasOwnProperty.call(cards, t.id) ? cards[t.id] : null;
+      if (!whole) return t;
+      var both = Object.assign({}, whole, t, { history: whole.history, thread: whole.thread });
+      delete both.short;
+      return both;
+    });
+    return copy;
   }
 
   function rmFirstData() {
@@ -1463,6 +2148,7 @@ window.BOARD_DATA = null;
   function rmBoot() {
     document.documentElement.lang = REMOTE.locale;
     rm.token = storeGet(TOKEN_KEY) || '';
+    if (rm.token) rmCheckStored(rm.token);
     return (rm.token ? Promise.resolve() : rmNeedToken('')).then(rmChoose);
   }
 
@@ -1596,13 +2282,13 @@ window.BOARD_DATA = null;
 
   // The update and the Claude Code version of a computer from its alive.json; null for a sign that says neither (an older
   // computer).
-  function updateView(entry) {
+  function updateView(entry, connected) {
     var j = entry && entry.json;
     if (!j) return null;
     var p = j.package && typeof j.package === 'object' ? j.package : {};
     var version = typeof p.version === 'string' ? p.version.slice(0, 40) : '';
     var computer = typeof p.computer === 'string' ? p.computer.slice(0, 63) : '';
-    var connected = aliveView(entry).kind === 'ok';
+    if (connected === undefined) connected = aliveView(entry).kind === 'ok';
     // The last try, successful or not; an older sign has only the last successful look.
     var last = typeof p.triedAt === 'string' ? p.triedAt : p.lookedAt;
     var tried = typeof last === 'string' ? new Date(last).getTime() : NaN;
@@ -1677,7 +2363,7 @@ window.BOARD_DATA = null;
     label.appendChild(input);
     label.appendChild(h('span', null, S.workSwitchLabel));
     label.appendChild(state);
-    return { label: label, input: input, state: state };
+    return { label: label, input: input, state: state, text: label.children[1] };
   }
 
   function paintSwitch(sw, on) {
@@ -1757,6 +2443,8 @@ window.BOARD_DATA = null;
     if (code === 'untrusted') return { text: S.workUntrusted };
     if (code === 'updating') return { text: S.workUpdating };
     if (code === 'pool-damaged') return { text: S.workPoolDamaged };
+    if (code === 'memory') return { text: S.workWaitsMemory };
+    if (code === 'weekly-reserve') return { text: S.workWaitsReserve };
     if (code === 'api-key-missing') return { text: S.waitKeyMissing };
     if (code === 'api-key-empty') return { text: S.waitKeyEmpty };
     if (code === 'api-credit-low') return { text: S.waitCreditLow };
@@ -1803,7 +2491,7 @@ window.BOARD_DATA = null;
     }
     // Any other code is shown as nothing; a failed last session counts only when the code is not a known one.
     var known = ['off', 'no-work', 'session-here', 'session-above-busy', 'card-in-progress', 'machine-limit',
-      'turn', 'sessions-unknown', 'running', 'checking', 'error', 'switched-off'];
+      'memory', 'turn', 'sessions-unknown', 'running', 'checking', 'error', 'switched-off'];
     if (failed && code && known.indexOf(code) === -1) {
       if (reason === 'stopped') return { text: S.workStopped };
       if (reason === 'wrong-credential') return { text: S.workWrongCredential };
@@ -1870,7 +2558,7 @@ window.BOARD_DATA = null;
       if (a.unknownRuns > 0) api += ' · ' + fmt('billUnknown', { n: a.unknownRuns });
     }
     var because = { 'api-key-missing': S.waitKeyMissing, 'api-key-empty': S.waitKeyEmpty, 'api-credit-low': S.waitCreditLow };
-    var via = b.via === 'subscription' ? S.billViaSub : b.via === 'api' ? S.billViaApi : (because[b.reason] || '');
+    var via = b.via === 'subscription' ? S.billViaSub : b.via === 'api' ? S.billViaApi : (Object.prototype.hasOwnProperty.call(because, b.reason) ? because[b.reason] : '');
     return { weekly: weekly, warn: warn, api: api, via: via };
   }
 
@@ -2105,6 +2793,7 @@ window.BOARD_DATA = null;
     fillSelect('f-type', S.anyType, TYPES.map(function (t) { return [t, TYPE[t]]; }));
     loadFilters();
     syncControls();
+    $('filters').addEventListener('submit', function (ev) { ev.preventDefault(); });
     $('f-q').addEventListener('input', function () { filters.q = this.value; changed(); });
     $('f-stage').addEventListener('change', function () { filters.stage = this.value; changed(); });
     $('f-priority').addEventListener('change', function () { filters.priority = this.value; changed(); });
@@ -4685,7 +5374,12 @@ window.BOARD_DATA = null;
       return e.clientY < l.getBoundingClientRect().top && (!over || e.clientY >= over.getBoundingClientRect().bottom);
     })[0];
     if (label && label.nextElementSibling) return { card: label.nextElementSibling.querySelector('.card'), after: false };
-    return el.closest('.col-head') ? { card: cards[0], after: false } : { card: cards[cards.length - 1], after: true };
+    if (el.closest('.col-head')) return { card: cards[0], after: false };
+    // The gap between two cards, or the edge beside one: the first card that ends below the pointer.
+    var next = Array.prototype.filter.call(cards, function (c) { return e.clientY < c.getBoundingClientRect().bottom; })[0];
+    if (!next) return { card: cards[cards.length - 1], after: true };
+    var n = next.getBoundingClientRect();
+    return { card: next, after: e.clientY > n.top + n.height / 2 };
   }
 
   function showPlace(place) {
@@ -4943,7 +5637,8 @@ window.BOARD_DATA = null;
     statusOf = {};
     data.tickets.forEach(function (t) {
       byId[t.id] = t;
-      statusOf[t.id] = t.status + '|' + JSON.stringify(t.steps || []);
+      // The steps of a closed card do not count: they come and go with its short form, and the card did not move.
+      statusOf[t.id] = t.status + '|' + (t.status === 'done' || t.status === 'dropped' ? '' : JSON.stringify(t.steps || []));
       if (!first && previous[t.id] !== undefined && previous[t.id] !== statusOf[t.id]) {
         flashIds[t.id] = true;
         setTimeout(function () {
@@ -4983,9 +5678,17 @@ window.BOARD_DATA = null;
 
   function endPoll(answered) {
     if (!pollFrame) return;
+    dropFrame();
+    looked(answered);
+  }
+
+  function dropFrame() {
     clearTimeout(pollFrame.timer);
     pollFrame.el.remove();
     pollFrame = null;
+  }
+
+  function looked(answered) {
     if (answered) {
       misses = 0;
       return;
@@ -5005,21 +5708,62 @@ window.BOARD_DATA = null;
     if (!FROM_DISK && event.origin !== location.origin) return;
     var d = event.data && event.data.boardData;
     endPoll(true);
+    if (d && Array.isArray(d.tickets)) held = d;
     apply(d);
   });
+
+  // Local page over http: the newest data as the board program sent it, and the question that is on its way.
+  var held = initial;
+  var asking = null;
+
+  // Asks the board program what changed since `held`: nothing (304), or only the changed cards. Any other answer (an older
+  // board program) loads the whole page as before.
+  function askChanges() {
+    if (asking) asking.abort();
+    var mine = asking = new AbortController();
+    var timer = setTimeout(function () { mine.abort(); }, ANSWER_MS);
+    fetch('/api/data', { headers: held ? { 'If-None-Match': '"' + held.generatedAt + '"' } : {}, cache: 'no-store', signal: mine.signal }).then(function (res) {
+      return res.status === 200 ? res.json() : res.status;
+    }).then(function (answer) {
+      if (asking !== mine) return;
+      asking = null;
+      if (typeof answer === 'number' && answer !== 304) { loadFrame(); return; }
+      if (answer !== 304) held = withChanges(held, answer);
+      looked(true);
+      if (answer !== 304) apply(held);
+    }, function () {
+      if (asking !== mine) return;
+      asking = null;
+      looked(false);
+    }).then(function () { clearTimeout(timer); });
+  }
+
+  // The whole board from `old` and the answer of /api/data (createPageData in travel.mjs).
+  function withChanges(old, answer) {
+    var cards = {};
+    if (answer.base) old.tickets.forEach(function (t) { cards[t.id] = t; });
+    answer.tickets.forEach(function (t) { cards[t.id] = t; });
+    var d = Object.assign({}, answer.data, { tickets: answer.ids.map(function (id) { return cards[id]; }) });
+    if (!d.config) d.config = old.config;
+    return d;
+  }
 
   function load(force) {
     if (REMOTE) {
       remoteTick(force);
       return;
     }
-    if (pollFrame) {
+    if (pollFrame || asking) {
       if (!force) return;
       // An answer that was asked for before the change may carry the old data.
-      clearTimeout(pollFrame.timer);
-      pollFrame.el.remove();
-      pollFrame = null;
+      if (pollFrame) dropFrame();
     }
+    if (FROM_DISK) loadFrame();
+    else askChanges();
+  }
+
+  // The page itself in a hidden frame, which hands over its data: from the disk, and from an older board program.
+  function loadFrame() {
     var el = document.createElement('iframe');
     el.hidden = true;
     el.setAttribute('aria-hidden', 'true');
@@ -5420,6 +6164,8 @@ window.BOARD_DATA = null;
     });
     if (errors.length) boardMsg.textContent = fmt('remoteNotApplied', { errors: errors.join('; ') });
     rawData = d;
+    // The same state again, now with its old finished cards whole.
+    if (d.again) lastGeneratedAt = null;
     apply(d);
     renderWait();
   }
@@ -5477,6 +6223,7 @@ window.BOARD_DATA = null;
     setInterval(renderAlive, 10000);
     top.insertBefore(rmButton(S.remoteProjects, false, function () { location.href = location.pathname + '?pick=1'; }), stampEl);
     top.insertBefore(rmButton(S.remoteLogout, false, rmLogout), stampEl);
+    top.appendChild(rmLogoutNote());
     waitEl = h('p', 'remote-wait');
     waitEl.id = 'remote-wait';
     waitEl.setAttribute('role', 'status');
