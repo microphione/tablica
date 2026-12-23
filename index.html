@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Zq20VIx3ezyFw6Iqth9BaJeVXGCw7eYo6uy55hlYHxY=' 'sha256-1d7ACD0Hbh0dc7IAF13LoL34/gE37ypoqEgbQgvG+KE=' 'sha256-4p581inCM9IY17HGHNb58xoKc7ObEzEGwcjBU3XDXZU='; style-src 'unsafe-inline'; img-src blob:; media-src blob:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
-<script>window.BOARD_REMOTE = {"repo":"microphione/tablice-dane","branch":"main","locale":"pl","pageRepo":"microphione/tablica","version":"2026-12-23T03:53:17.417Z","strings":{"newButton":"+ Nowy pomysł","readOnlyHint":"Tylko podgląd. Żeby przesuwać karty, uruchom: node tools/board/serve.mjs","loading":"wczytywanie danych","dataFrom":"dane z {time}","noData":"brak danych","pollBroken":"Automatyczne odświeżanie nie działa w tej przeglądarce: odśwież stronę (F5), aby zobaczyć zmiany.","templateNote":"To jest szablon tablicy, bez danych. Tablica to plik {pageFile} w głównym folderze projektu.","templateBuild":"Uruchom w folderze projektu polecenie: {command}","searchPlaceholder":"Szukaj: numer, tytuł, opis, cel","searchLabel":"Szukaj","anyPriority":"Każdy priorytet","anyType":"Każdy rodzaj","clear":"Wyczyść","showDropped":"Pokaż odrzucone","close":"Zamknij","filtersToggle":"Filtry","filtersToggleCount":"Filtry ({count})","tabsLabel":"Kolumny","workMore":"Szczegóły","moreButton":"Więcej","moreSheetTitle":"Więcej działań","newestJump":"Najnowsze","cancel":"Anuluj","save":"Zapisz","titleLabel":"Tytuł","descriptionLabel":"Opis","typeLabel":"Rodzaj","priorityLabel":"Priorytet","you":"Ty","agent":"Agent","failedPrefix":"Nie udało się: {error}","failedSentence":"Nie udało się: {error}.","status":{"idea":"Pomysły","ready":"Gotowe do wzięcia","in-progress":"W toku","review":"Sprawdzanie","owner":"Czeka na Ciebie","done":"Zrobione","projects":"Projekty","dropped":"Odrzucone"},"priority":{"high":"wysoki","medium":"średni","low":"niski"},"step":{"done":"zrobione","doing":"teraz","todo":"do zrobienia"},"countTitle":"Liczba zadań","emptyColumn":"Brak zadań","showAll":"Pokaż wszystkie ({count})","sortButton":"Sortuj po priorytecie","sortTitle":"Karty w tej kolumnie są ułożone ręcznie. Przywróć kolejność według priorytetu.","sortConfirm":"Wrócić do kolejności według priorytetu w kolumnie „{column}”? Ręczne ułożenie kart widocznych w niej zostanie utracone.","stepsDoneTitle":"Zrobione kroki","cardNow":"Teraz: {text}","priorityTitle":"Priorytet: {label}","planBadge":"plan {plan}","planTitle":"Pozycja w planie","blockedBadge":"czeka na {ids}","blockedTitle":"Zadania, które muszą być skończone wcześniej","newKindLabel":"Utwórz jako","newKindTask":"Zadanie","newKindBoard":"Tablica","boardBadge":"Tablica","boardBadgeTitle":"Ta karta jest tablicą: kliknięcie otwiera jej tablicę","subCountBadge":"{done}/{total}","subCountTitle":"Gotowe podkarty","kinds":{"answer":"Odpowiedz","do":"Zrób","other":"Czeka na kogoś innego"},"countApart":"+{count} u innych","subReady":"Do wzięcia: {count}","subBlocked":"Zablokowane: {count}","subWaiting":"Czekają na Ciebie: {count}","subOther":"Czekają na innych: {count}","subProgress":"W toku: {count}","subIdea":"Pomysły: {count}","subOfBadge":"w: {title}","scopeBack":"Wróć do: {title}","scopeOpenCard":"Otwórz kartę","newSubButton":"+ Nowa podkarta","waitUntilBadge":"czeka do {when}","waitUntilTitle":"Żadna sesja nie weźmie tej karty przed tą chwilą","nowWaitUntil":"czeka do {when}","questionsBadge":"pytania: {count}","questionsTitle":"Otwarte pytania do Ciebie","threadBadge":"rozmowa: {count}","threadTitle":"Wpisy w rozmowie na tej karcie","threadEarlier":"Wcześniejsze wiadomości: {count}","threadEarlierOne":"1 wcześniejsza wiadomość","threadOlder":"Wcześniejsza rozmowa ({count})","claudeWriting":"Claude pisze","claudeWritingTitle":"Claude odpowiada teraz na wiadomość z tej karty","claudeWaiting":"czeka na Claude","claudeWaitingTitle":"Claude odpowie, gdy skończy poprzednie wiadomości","agentWaiting":"czeka na agenta","agentWaitingTitle":"Twój wpis jest najnowszy: agent jeszcze na niego nie odpowiedział","stateTitle":"Stan","attachmentsTitle":"Załączniki: {count}","conversation":"Rozmowa","questionPrefix":"Pytanie: ","questionsHeading":"Pytania","stepsHeading":"Kroki ({count})","fullTicket":"Pełne zgłoszenie (po angielsku)","goal":"Cel","context":"Kontekst","scope":"Zakres","outOfScope":"Poza zakresem","acceptance":"Kryteria odbioru","files":"Pliki","verification":"Weryfikacja","dependsOn":"Zależy od","dependents":"Od tego zależą","history":"Historia","ticketFile":"Plik zgłoszenia","noAttachments":"Brak załączników.","nowDecide":"Zdecyduj: przenieś kartę do Gotowe albo Zrobione, albo napisz komentarz.","nowReview":"Agent sprawdza wynik","nowWorking":"Teraz pracuje agent","nowReady":"Czeka na sesję","placeFirst":"Miejsce: pierwsza w kolejce","placeNth":"Miejsce: {n}. w kolejce","nowIdea":"Do decyzji","nowIdeaText":"Pomysł: przenieś do Gotowe, jeśli ma być zrobiony.","nowWait":"Czekasz na odpowiedź agenta na Twój komentarz.","agentWorking":"Nad tą kartą pracuje agent","agentWillSee":"Twój komentarz agent zobaczy przy najbliższym kroku pracy.","declinedNow":"Sesja odmówiła wykonania tej karty: {reason}. Zmień opis zadania, żeby spróbowała ponownie; sama odpowiedź w wątku jej nie uruchomi.","declinedReply":"Sesja odmówiła wykonania tej karty. Twoja odpowiedź zostanie w wątku, ale nie uruchomi sesji: zmień opis zadania (tytuł lub streszczenie), żeby spróbowała ponownie.","declinedBadge":"odmowa sesji","declinedTitle":"Sesja odmówiła tego zadania. Nie zostanie podjęte ponownie, dopóki tekst zadania się nie zmieni.","moveToReady":"Do gotowych","moveDrop":"Odrzuć","moveOwnerToReady":"Zrobione, oddaję do gotowych","moveBackToIdeas":"Cofnij do pomysłów","moveRestore":"Przywróć do pomysłów","saveAnswer":"Zapisz odpowiedź","addComment":"Dodaj komentarz","typeAnswer":"Wpisz odpowiedź albo uwagę","typeComment":"Wpisz komentarz","sendClaude":"Wyślij do Claude","typeClaude":"Wpisz wiadomość do Claude","edit":"Edytuj","pickColumn":"Wybierz kolumnę","moveButton":"Przenieś","moveToLabel":"Przenieś do…","pickFirst":"Wybierz, dokąd przenieść kartę","placeLabel":"Miejsce w kolumnie","placeOption":"{n} z {total}","yourAnswer":"Twoja odpowiedź","ownerNote":"Twoja ocena lub poprawki","agentNote":"Komentarz dla agenta","claudeRunning":"Claude pisze… ({model})","stop":"Zatrzymaj","claudeQueued":"Claude odpowie na tę kartę po poprzednich wiadomościach (w kolejce: {place})","workRunning":"Sesja robocza trwa od {time}","workStopConfirm":"Zatrzymać trwającą sesję roboczą?","workStopFailed":"Nie udało się teraz zatrzymać sesji: tablica nie mogła potwierdzić, że to jej własna sesja. Spróbuj za minutę albo zatrzymaj ją w Claude Code.","workUntrusted":"Sesja robocza nie może jeszcze ruszyć: otwórz raz folder tego projektu w Claude Code i zaakceptuj pytanie o zaufanie.","workWaitsMemory":"Nowa sesja robocza teraz nie rusza: czeka na wolną pamięć komputera.","workWaitsReserve":"Teraz nie rusza nowa sesja robocza: reszta limitu tygodniowego jest zostawiona dla Ciebie.","workPoolDamaged":"Sesja robocza nie rusza: plik board/pool.json, który mówi, nad czym pracują inne komputery, jest uszkodzony. Następna sesja Claude otwarta w tym projekcie dostanie opis, jak go naprawić.","workRetry":"Ostatnia próba uruchomienia sesji roboczej się nie udała ({why}). Zostanie ponowiona później.","workFailedHeld":"Ostatnie próby uruchomienia sesji roboczej się nie udały ({why}). Nic się nie uruchomi, dopóki nie przeniesiesz karty albo nie napiszesz na karcie.","workWhyLimit":"osiągnięto limit użycia","workWhyLogin":"Claude nie jest zalogowany","workWhyMissing":"nie znaleziono programu claude","workWhyFailed":"sesja zakończyła się błędem","workStalled":"Sesja robocza teraz nie rusza: ostatnia skończyła się bez przeniesienia żadnej karty. Nic się nie uruchomi, dopóki nie przeniesiesz karty albo nie napiszesz na karcie.","workStopped":"Sesja robocza teraz nie rusza: ostatnia została zatrzymana. Czeka na Ciebie: wyłączenie i ponowne włączenie pracy uruchomi ją od razu, tak samo jak przeniesiona karta albo Twoje słowo na karcie.","workUpdating":"Trwa aktualizacja tablicy. Sesja robocza teraz nie rusza; ruszy ponownie po aktualizacji.","workWoundDown":"Sesja dokończyła krok przed aktualizacją tablicy; następna sesja podejmie kartę.","workUpdateWaits":"Aktualizacja tablicy czeka, aż skończy się praca nad {cards} (od {time}). Nowe karty ruszą po aktualizacji. Przycisk Stop kończy pracę czekającej sesji.","workUpdateTurn":"Aktualizacja tablicy czeka, aż skończy się trwająca rozmowa z Claude (od {time}). Nowe karty ruszą po aktualizacji.","workUpdateAlsoTurn":"Trwa też rozmowa z Claude.","workUpdateAnd":" i ","workRunningApi":"Sesja robocza trwa od {time} na kluczu API","workWrongCredential":"Sesja użyła niewłaściwego rozliczenia i została zatrzymana.","workLastKeyEmpty":"Ostatnia sesja przerwana: na kluczu API skończyły się środki.","workNow":"teraz","workNextTry":"Następna próba: {time}.","workRetryAt":"Ostatnia próba uruchomienia sesji roboczej się nie udała ({why}). Następna próba: {time}.","workFailedWait":"Ostatnie próby uruchomienia sesji roboczej się nie udały ({why}).","workStalledWait":"Sesja robocza teraz nie rusza: ostatnia skończyła się bez przeniesienia żadnej karty.","workSooner":"Wcześniej ruszy po przeniesieniu karty albo Twoim słowie na karcie, a wyłączenie i ponowne włączenie pracy uruchomi ją od razu.","workLeftOpen":"Ostatnia sesja robocza skończyła się i zostawiła te karty w toku lub w sprawdzaniu: {cards}.","workLeftAgents":"Ostatnia sesja robocza zostawiła otwarte te karty: {cards}. Jej agenci w tle zostali zatrzymani po przekroczeniu limitu czekania.","workLeftSilent":"Ostatnia sesja robocza zostawiła otwarte te karty: {cards}. Przez {minutes} min niczego nie zapisała, więc tablica ją zatrzymała.","workLeftCut":"Ostatnia sesja robocza zostawiła otwarte te karty: {cards}. Została przerwana z zewnątrz.","workAdopted":"Przejęła te karty, bo nikt się nimi nie zajmował: {cards}.","workStaleOff":"Te karty są w toku lub w sprawdzaniu, a nikt się nimi nie zajmuje: {cards}.","workReturned":"Te karty wróciły do gotowych niedokończone: {cards}.","workWhySilent":"przez {minutes} min niczego nie zapisała, więc tablica ją zatrzymała","workWhySilentNoMinutes":"niczego nie zapisała, więc tablica ją zatrzymała","waitKeyMissing":"Sesje tablicy nie ruszają: nie można odczytać pliku z kluczem API na tamtym komputerze.","waitKeyEmpty":"Sesje tablicy nie ruszają: na kluczu API skończyły się środki.","waitCreditLow":"Sesje tablicy nie ruszają: kredyt API jest poniżej rezerwy.","billWeekly":"Limit tygodniowy: zużyte {percent} %, odnowi się {reset}","billWeeklyNoReset":"Limit tygodniowy: zużyte {percent} %","billWeeklyNone":"Limit tygodniowy: jeszcze nie odczytany","billUnreadable":"nie udało się odczytać","billRead":"odczyt z {time}","billWarn":"Uwaga","billDays":["nd.","pon.","wt.","śr.","czw.","pt.","sob."],"billApi":"API: tablica wydała około {spent} $ z {credit} $ (własny licznik)","billUnknown":"Nieliczone przerwane sesje: {n}","billApiEmpty":"API: na kluczu skończyły się środki","billApiNoKey":"API: brak klucza na tym komputerze","billViaSub":"Sesje tablicy idą na abonament","billViaApi":"Sesje tablicy idą na klucz API","billMode":"Rozliczanie","billModeSub":"Abonament","billModeAuto":"Samoczynnie od {threshold} %","billModeApi":"Klucz API","billApiConfirm":"Sesje tablicy będą płatne z kredytu API, dopóki tego nie zmienisz.","workSwitchLabel":"Agenci pracują nad tym projektem","workSwitchOn":"Włączone","workSwitchOff":"Wyłączone","workSwitchedOff":"Wyłączone: tablica nie uruchamia sesji.","workSwitchWaits":"czeka na komputer","workSwitchConfirm":"To zatrzyma trwającą sesję.","aliveOk":"Komputer połączony","aliveStale":"Brak kontaktu od {time} (serwer tablicy nie działa albo komputer jest offline)","aliveNone":"Brak znaku życia (program tablicy na tamtym komputerze jest starszy)","ovNotAllowed":"Sesje robocze nie są dozwolone na tamtym komputerze","ovIdle":"Włączone, żadna sesja nie trwa","ovLastKnown":"Ostatnio znany stan: {state}","ovCounts":"Gotowe: {ready} · Czekają na Ciebie: {waiting}","ovOpen":"Otwórz tablicę","pcOn":"Włączony","pcOff":"Wyłączony, ostatni znak {time}","pcNewer":"Ostatni znak: {time}","pcLoad":{"ok":"Nieobciążony","busy":"Zajęty"},"pcWeekly":"Limit tyg. {percent} %, odnowi się {reset}","pcLast":"Ostatnio: {state}","pcDetails":"Szczegóły","pcMore":"Więcej","pcWaitingCount":"Karty: {waiting}","pcSwitch":"Agenci pracują","pcPackage":"Wersja pakietu {version}","pcRunning":"W pracy: {cards}","pcIdle":"Żadna karta nie jest w pracy","pcWaits":"Gotowe karty czekały w ostatnich 7 dniach: {list}","pcNoWaits":"W ostatnich 7 dniach żadna gotowa karta nie czekała","pcWhy":{"switch":"praca wyłączona przełącznikiem","busy":"komputer zajęty","copies-full":"wszystkie kopie robocze zajęte","machine-limit":"limit sesji na komputerze","memory":"za mało wolnej pamięci","subscription":"limit subskrypcji","slot":"sesja projektu była zajęta"},"pcBranches":"Gałęzie: w pracy {work}, skończone i niedołączone {finished}, bez karty {ownerless}, stare {old}, zaparkowane {parked}, zapisane {saved}","pcWaiting":"Czekają na Ciebie","pcUnknown":"Komputer nieznany","pcUnknownWhy":"Nie ma dla nich użytecznego znaku: stary lub nowszy program albo zły zegar.","pcNoChoice":"Rozliczania tu nie zmienisz: żadna tablica nie działa teraz na pewno na tym komputerze.","pcAbove":"Jego tablice są na górze.","pcComputer":"Komputer: {name}","pcComputerOff":"Komputer: {name} (wyłączony)","pcBoards":"Tablice komputera {name}","updNewest":"Wersja aktualna ({version})","updWaiting":"Aktualizacja czeka na skończenie trwającej pracy","updInstalling":"Aktualizacja trwa","updFailed":"Aktualizacja się nie udała, działa poprzednia wersja","updDelayed":"Nie ma jeszcze najnowszej wersji","updComputer":"{computer}: {state}","updOff":"Automatyczne aktualizacje są na tym komputerze wyłączone","updWatching":"Aktualizacja na razie tylko obserwuje, niczego nie instaluje","updRehearsedPassed":"Próba wersji {version} udała się, na razie niczego nie zainstalowano","updRehearsedFailed":"Próba wersji {version} nie przeszła, na razie niczego nie zainstalowano","updRehearsedUnjudged":"Próby wersji {version} nie udało się przeprowadzić, na razie niczego nie zainstalowano","updStuck":"Aktualizacja nie sprawdza już nowych wersji (ostatnio o {time})","updClaude":"Claude Code {version}","newTitle":"Nowy pomysł","newSubmit":"Dodaj pomysł","needTitleSummary":"wpisz tytuł i opis","cardAddedNote":"Karta {id} została dodana, ale {error}. Pliki, które się nie wysłały, czekają pod polem wiadomości: wyślij je przyciskiem „Dodaj komentarz”.","hasQuestions":"Ta karta ma pytania. Odpowiedz pod nimi i oddaj kartę przyciskiem.","agentColumns":"W toku i Sprawdzanie ustawia agent, gdy naprawdę pracuje nad kartą.","attachmentsHeading":"Załączniki","addImage":"Dodaj plik","attachHint":"albo wklej obraz (Ctrl+V), albo przeciągnij plik (obraz, wideo, dźwięk) na to okno","dropHere":"Upuść plik tutaj, aby go dodać","enlargeImage":"Powiększ obraz {file}","imageMissing":"Brak obrazu","deleteImageLabel":"Usuń plik {file}","deleteImageTitle":"Usuń plik","deleteImageConfirm":"Usunąć plik „{file}”? Zniknie też z wpisów w rozmowie.","chipRemoveTitle":"Usuń ten plik z wiadomości","actChipsLabel":"Do wysłania razem z wiadomością:","newChipsLabel":"Do dodania razem z kartą:","sentSuffix":" (wysłany)","imageWord":"obraz","fileWord":"plik","notImage":"„{name}” nie może być załączony (wolno: PNG, JPEG, GIF, WEBP, MP4, WEBM, MP3, M4A, WAV, OGG)","tooBig":"„{name}” jest za duży (najwyżej {max} MB)","skipped":"Pominięto: {list}.","waitUpload":"Poczekaj, poprzednie wysyłanie jeszcze trwa.","sending":"Wysyłam {n} z {total}…","uploadItem":"„{label}” ({why})","uploadOne":"plik „{label}” nie został wysłany ({why})","uploadMany":"nie wysłano {failed} z {total} plików: {list}","readFailed":"nie udało się odczytać pliku","refuseType":"to nie jest obraz PNG, JPEG, GIF ani WEBP, ani plik MP4, WEBM, MP3, M4A, WAV czy OGG","refuseSize":"plik jest większy niż {max} MB","refuseEmpty":"plik jest pusty","refuseClosed":"wideo i dźwięk nie zostają na zamkniętej karcie","refuseNote":"opis obrazu może mieć najwyżej {max} znaków","refuseBody":"plik jest za duży do wysłania","viewerLabel":"Podgląd obrazu","viewerFail":"Nie udało się wczytać obrazu.","previous":"Poprzedni","next":"Następny","zoomFull":"Rozmiar 100%","zoomFit":"Dopasuj do okna","zoomedLabel":"Obraz w naturalnym rozmiarze, przewijany strzałkami","openNewTab":"Otwórz w nowej karcie","imageOf":"{n} z {total}","mediaFailed":"Ta przeglądarka nie odtworzy tego pliku.","mediaDownload":"Pobierz","mediaRemoveConfirm":"Pliki wideo/audio na tej karcie ({n}) zostaną usunięte na zawsze. Zamknąć kartę?","badAnswer":"nieprawidłowa odpowiedź programu","noConnection":"brak połączenia z programem tablicy","cannotClose":"Tej karty nie da się jeszcze zamknąć jako zrobionej: agent nie rozpisał jej celu ani kryteriów odbioru. Możesz ją oddać do gotowych albo odrzucić.","columnChanged":"Kolumna zmieniła się w międzyczasie. Odświeżyłem tablicę, ułóż karty jeszcze raz.","orderFailed":"Nie udało się zmienić kolejności: {error}","remoteTitle":"Zdalna tablica","remoteTokenPrompt":"Wklej klucz logowania (token) do tej tablicy. Klucz tworzysz na GitHubie:","remoteNewKeyLink":"Utwórz nowy klucz logowania na GitHubie","remoteKeyName":"Tablica","remoteKeyClicks":"Na otwartej stronie kliknij „Only select repositories” i wybierz {repo}. Potem kliknij „Generate token” i skopiuj klucz.","remoteTokenLabel":"Klucz logowania (token GitHub)","remoteLogin":"Zaloguj","remotePasteToken":"Wklej klucz.","remoteNoAccess":"Ten klucz nie ma dostępu do {repo} (GitHub odpowiedział {status}).","remoteTokenKind":"To nie jest właściwy klucz: potrzebny jest klucz „fine-grained”, który zaczyna się od github_pat_; utwórz go linkiem powyżej.","remoteTokenWide":"Ten klucz logowania jest za szeroki: może zmienić także samą stronę tablicy. Utwórz nowy linkiem powyżej i wybierz tylko {repo}.","remoteTokenReadOnly":"Ten klucz pozwala tylko czytać {repo}, więc tablica nie mogłaby nic zapisać. Utwórz nowy linkiem powyżej.","remoteBarWide":"Ten klucz logowania jest za szeroki. Tablica działa dalej: utwórz nowy klucz, kliknij „Wyloguj” i wklej go.","remoteBarReadOnly":"Ten klucz logowania pozwala tylko czytać, więc żadna zmiana się nie zapisze. Utwórz nowy klucz, kliknij „Wyloguj” i wklej go.","remoteBarUnchecked":"Nie udało się sprawdzić, jak daleko sięga ten klucz logowania. Jesteś zalogowany; tablica sprawdzi to przy następnym otwarciu.","remoteLogoutNote":"Po wylogowaniu klucz dalej działa na GitHubie, dopóki go tam nie usuniesz:","remoteTokenList":"lista kluczy","remoteCannotConnect":"Nie udało się połączyć z GitHubem. Sprawdź internet i spróbuj jeszcze raz.","remoteTokenExpired":"Klucz logowania wygasł albo przestał działać (GitHub odpowiedział 401). Utwórz nowy i wklej go.","remoteNoConnection":"Brak połączenia z GitHubem.","remoteNoConnectionShort":"brak połączenia z GitHubem","remoteRetry":"Spróbuj ponownie","remoteProjects":"Projekty","remoteLogout":"Wyloguj","remoteNoContents":"GitHub nie pokazał zawartości {repo} (HTTP {status}).","remotePickBoard":"Wybierz tablicę:","remoteNoData":"W folderze „{folder}” nie ma jeszcze danych tablicy (data.json). Komputer z tablicą wysyła je przy pierwszej synchronizacji.","remoteDataFailed":"GitHub nie oddał danych tablicy (HTTP {status}).","remoteBadShape":"Plik data.json w folderze „{folder}” ma nieznany kształt.","remoteNoBoards":"W repozytorium {repo} nie ma jeszcze żadnej tablicy.","remoteWriteRefused":"GitHub nie pozwolił zapisać w kolejce (HTTP {status}): klucz logowania musi mieć uprawnienie Contents: Read and write do {repo}","remoteWriteFailed":"nie udało się zapisać w kolejce na GitHubie (HTTP {status})","waitingBadge":"czeka w kolejce","waitingTitle":"Ta zmiana czeka w kolejce na komputer z tablicą","opLabels":{"move":"przeniesienie","say":"komentarz","claude":"wiadomość do Claude","claude-stop":"zatrzymanie Claude","work-stop":"zatrzymanie sesji roboczej","work-switch":"przełącznik pracy","billing-mode":"zmiana rozliczania","edit":"edycja","new":"nowa karta","order":"kolejność","attach":"obraz","detach":"usunięcie obrazu"},"reasonFree":"wolna, czeka na sesję","reasonPrepare":"do przygotowania: {what}","reasonPrepareTitle":"Sesja robocza dopisze to, czego brakuje, zanim weźmie kartę","missing":{"files":"pliki","steps":"kroki","goal":"cel","acceptance":"kryteria odbioru"},"reasonFiles":"dzieli pliki z kartą w toku: {ids}","reasonFilesVia":"dzieli pliki tylko przez zbyt szeroki wpis: {ids}","viaLine":"przez zbyt szeroki wpis karty {id}","viaMore":"+{n}","idleBadge":"nikt jej nie wziął od {days} dn.","idleTitle":"Nikt nie wziął tej wolnej karty od kilku dni","wideBadge":"zbyt szeroki wpis plików","linkNoReasonBadge":"brak powodu zależności od {ids}","columnAgeHours":"stoi już {n} godz.","columnAgeDays":"stoi już {n} dn.","columnAgeApprox":"stoi już około {n} dn.","columnAgeMinutes":"stoi już {n} min","columnAgeToday":"od dziś","narrowFiles":"zawęzić pliki","columnAgeApproxTitle":"Ten ruch nie ma godziny, więc wiek liczy się w pełnych dniach","linkBehaviour":"działanie","linkFiles":"zależność plików","linkNoReason":"brak powodu zależności","stepSince":"od {time}","waitingDivider":"Czekające: do wzięcia, gdy skończy się oczekiwanie","orderKeptWaiting":"{id} czeka, więc zostaje pod kartami do wzięcia teraz. Miejsce, które jej dałeś, liczy się, gdy oczekiwanie się skończy.","orderKeptFree":"{id} można wziąć od razu, więc zostaje nad czekającymi kartami, na końcu kart do wzięcia teraz.","paceButton":"Szybkość pracy","paceTitle":"Szybkość pracy z ostatnich {days} dni","paceDone":"Karty ukończone każdego dnia","paceMedian":"Mediana czasu od rozpoczęcia do ukończenia: {time}","paceHours":"{n} godz.","paceShares":"Udział czasu w każdej kolumnie","paceShare":"{column}: {percent} %","paceApprox":"{n} kart ma wpisy bez godziny; ich udział jest przybliżony.","paceLeftOut":"Pominięto {n} bez godziny.","paceNoTime":"Brak jeszcze danych z godziną: pominięto {n} ukończonych kart.","paceNone":"W tych {days} dniach nie ukończono żadnej karty.","ageUnderMinute":"mniej niż minuty","ageMinutes":"{min} min","ageHours":"{hours} godz. {min} min","ageDays":"{days} dn.","waitHead":"W kolejce czeka zmian: {count}. Najstarsza od {age}. ","waitSoon":"Komputer z tablicą wprowadza zmiany co 20 sekund.","waitOff":"Brak kontaktu z komputerem z tablicą od {age}: zmiany trafią na tablicę, gdy komputer znów się odezwie.","waitOffNone":"Komputer z tablicą nie dał jeszcze znaku życia: zmiany trafią na tablicę, gdy się odezwie.","waitIdle":"Komputer działa, ale jeszcze nie wprowadził tych zmian.","waitErrorLead":"Komputer działa, ale nie może wprowadzić zmian: ","waitError":"błąd synchronizacji, szczegóły są w logu na komputerze.","waitErrorBoard":"tablica odrzuca kartę {card}{field}{more}.","waitErrorBoardAny":"tablica odrzuca kartę.","waitErrorField":", pole „{field}”","waitMoreOne":" (i 1 inna)","waitMoreFew":" (i {count} inne)","waitMoreMany":" (i {count} innych)","waitErrorConnection":"brak połączenia z GitHubem (albo odpowiada zbyt wolno).","waitErrorAccess":"GitHub odmawia dostępu: klucz lub uprawnienie tego komputera nie działa.","waitErrorNewer":"dane na GitHubie są nowsze niż na tym komputerze; komputer spróbuje sam ponownie.","waitErrorLock":"inny proces git na komputerze trzyma blokadę; zniknie, gdy ten proces skończy.","unknownError":"nieznany błąd","remoteNotApplied":"Komputer z tablicą nie wykonał zmiany. {errors}","remoteStampOffline":"{stamp} (brak połączenia z GitHubem)","remoteTag":"Zdalna tablica · {folder}","remoteStamp":"stan z {time}"}};</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+19Ae5I1C7Ii4SmdD0MuwjURyKG8a0obPAJUAx1FVp8=' 'sha256-1d7ACD0Hbh0dc7IAF13LoL34/gE37ypoqEgbQgvG+KE=' 'sha256-Xd2ayYWkBzYu9FMORUTJR9uPHvOFNpjYXDLFQNf8jLk='; style-src 'unsafe-inline'; img-src blob:; media-src blob:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<script>window.BOARD_REMOTE = {"repo":"microphione/tablice-dane","branch":"main","locale":"pl","pageRepo":"microphione/tablica","version":"2026-12-23T20:50:22.180Z","strings":{"newButton":"+ Nowy pomysł","readOnlyHint":"Tylko podgląd. Żeby przesuwać karty, uruchom: node tools/board/serve.mjs","loading":"wczytywanie danych","dataFrom":"dane z {time}","noData":"brak danych","pollBroken":"Automatyczne odświeżanie nie działa w tej przeglądarce: odśwież stronę (F5), aby zobaczyć zmiany.","templateNote":"To jest szablon tablicy, bez danych. Tablica to plik {pageFile} w głównym folderze projektu.","templateBuild":"Uruchom w folderze projektu polecenie: {command}","searchPlaceholder":"Szukaj: numer, tytuł, opis, cel","searchLabel":"Szukaj","anyPriority":"Każdy priorytet","anyType":"Każdy rodzaj","clear":"Wyczyść","showDropped":"Pokaż odrzucone","close":"Zamknij","filtersToggle":"Filtry","filtersToggleCount":"Filtry ({count})","tabsLabel":"Kolumny","workMore":"Szczegóły","moreButton":"Więcej","moreSheetTitle":"Więcej działań","newestJump":"Najnowsze","cancel":"Anuluj","save":"Zapisz","titleLabel":"Tytuł","descriptionLabel":"Opis","typeLabel":"Rodzaj","priorityLabel":"Priorytet","you":"Ty","agent":"Agent","failedPrefix":"Nie udało się: {error}","failedSentence":"Nie udało się: {error}.","status":{"idea":"Pomysły","ready":"Gotowe do wzięcia","in-progress":"W toku","review":"Sprawdzanie","owner":"Czeka na Ciebie","done":"Zrobione","projects":"Projekty","dropped":"Odrzucone"},"priority":{"high":"wysoki","medium":"średni","low":"niski"},"step":{"done":"zrobione","doing":"teraz","todo":"do zrobienia"},"countTitle":"Liczba zadań","emptyColumn":"Brak zadań","showAll":"Pokaż wszystkie ({count})","sortButton":"Sortuj po priorytecie","sortTitle":"Karty w tej kolumnie są ułożone ręcznie. Przywróć kolejność według priorytetu.","sortConfirm":"Wrócić do kolejności według priorytetu w kolumnie „{column}”? Ręczne ułożenie kart widocznych w niej zostanie utracone.","stepsDoneTitle":"Zrobione kroki","cardNow":"Teraz: {text}","priorityTitle":"Priorytet: {label}","planBadge":"plan {plan}","planTitle":"Pozycja w planie","blockedBadge":"czeka na {ids}","blockedTitle":"Zadania, które muszą być skończone wcześniej","newKindLabel":"Utwórz jako","newKindTask":"Zadanie","newKindBoard":"Tablica","boardBadge":"Tablica","boardBadgeTitle":"Ta karta jest tablicą: kliknięcie otwiera jej tablicę","subCountBadge":"{done}/{total}","subCountTitle":"Gotowe podkarty","kinds":{"answer":"Odpowiedz","do":"Zrób","other":"Czeka na kogoś innego"},"countApart":"+{count} u innych","subReady":"Do wzięcia: {count}","subBlocked":"Zablokowane: {count}","subWaiting":"Czekają na Ciebie: {count}","subOther":"Czekają na innych: {count}","subProgress":"W toku: {count}","subIdea":"Pomysły: {count}","subOfBadge":"w: {title}","scopeBack":"Wróć do: {title}","scopeOpenCard":"Otwórz kartę","newSubButton":"+ Nowa podkarta","waitUntilBadge":"czeka do {when}","waitUntilTitle":"Żadna sesja nie weźmie tej karty przed tą chwilą","nowWaitUntil":"czeka do {when}","questionsBadge":"pytania: {count}","questionsTitle":"Otwarte pytania do Ciebie","threadBadge":"rozmowa: {count}","threadTitle":"Wpisy w rozmowie na tej karcie","threadEarlier":"Wcześniejsze wiadomości: {count}","threadEarlierOne":"1 wcześniejsza wiadomość","threadOlder":"Wcześniejsza rozmowa ({count})","claudeWriting":"Claude pisze","claudeWritingTitle":"Claude odpowiada teraz na wiadomość z tej karty","claudeWaiting":"czeka na Claude","claudeWaitingTitle":"Claude odpowie, gdy skończy poprzednie wiadomości","agentWaiting":"czeka na agenta","agentWaitingTitle":"Twój wpis jest najnowszy: agent jeszcze na niego nie odpowiedział","stateTitle":"Stan","attachmentsTitle":"Załączniki: {count}","conversation":"Rozmowa","questionPrefix":"Pytanie: ","questionsHeading":"Pytania","stepsHeading":"Kroki ({count})","fullTicket":"Pełne zgłoszenie (po angielsku)","goal":"Cel","context":"Kontekst","scope":"Zakres","outOfScope":"Poza zakresem","acceptance":"Kryteria odbioru","files":"Pliki","verification":"Weryfikacja","dependsOn":"Zależy od","dependents":"Od tego zależą","history":"Historia","ticketFile":"Plik zgłoszenia","noAttachments":"Brak załączników.","nowDecide":"Otwórz kartę i zdecyduj.","nowReview":"Agent sprawdza wynik","nowWorking":"Teraz pracuje agent","nowReady":"Czeka na sesję","placeFirst":"Miejsce: pierwsza w kolejce","placeNth":"Miejsce: {n}. w kolejce","nowIdea":"Do decyzji","nowIdeaText":"Pomysł: przenieś do Gotowe, jeśli ma być zrobiony.","nowWait":"Czekasz na odpowiedź agenta na Twój komentarz.","agentWorking":"Nad tą kartą pracuje agent","agentWillSee":"Twój komentarz agent zobaczy przy najbliższym kroku pracy.","declinedNow":"Sesja odmówiła wykonania tej karty: {reason}. Zmień opis zadania, żeby spróbowała ponownie; sama odpowiedź w wątku jej nie uruchomi.","declinedReply":"Sesja odmówiła wykonania tej karty. Twoja odpowiedź zostanie w wątku, ale nie uruchomi sesji: zmień opis zadania (tytuł lub streszczenie), żeby spróbowała ponownie.","declinedBadge":"odmowa sesji","declinedTitle":"Sesja odmówiła tego zadania. Nie zostanie podjęte ponownie, dopóki tekst zadania się nie zmieni.","moveToReady":"Do gotowych","moveDrop":"Odrzuć","moveOwnerToReady":"Zrobione, oddaję do gotowych","moveBackToIdeas":"Cofnij do pomysłów","moveRestore":"Przywróć do pomysłów","saveAnswer":"Zapisz odpowiedź","addComment":"Dodaj komentarz","typeAnswer":"Wpisz odpowiedź albo uwagę","typeComment":"Wpisz komentarz","sendClaude":"Wyślij do Claude","typeClaude":"Wpisz wiadomość do Claude","edit":"Edytuj","pickColumn":"Wybierz kolumnę","moveButton":"Przenieś","moveToLabel":"Przenieś do…","pickFirst":"Wybierz, dokąd przenieść kartę","placeLabel":"Miejsce w kolumnie","placeOption":"{n} z {total}","yourAnswer":"Twoja odpowiedź","ownerNote":"Twoja ocena lub poprawki","agentNote":"Komentarz dla agenta","claudeRunning":"Claude pisze… ({model})","stop":"Zatrzymaj","claudeQueued":"Claude odpowie na tę kartę po poprzednich wiadomościach (w kolejce: {place})","workRunning":"Sesja robocza trwa od {time}","workStopConfirm":"Zatrzymać trwającą sesję roboczą?","workStopFailed":"Nie udało się teraz zatrzymać sesji: tablica nie mogła potwierdzić, że to jej własna sesja. Spróbuj za minutę albo zatrzymaj ją w Claude Code.","workUntrusted":"Sesja robocza nie może jeszcze ruszyć: otwórz raz folder tego projektu w Claude Code i zaakceptuj pytanie o zaufanie.","workWaitsMemory":"Nowa sesja robocza teraz nie rusza: czeka na wolną pamięć komputera.","workWaitsReserve":"Teraz nie rusza nowa sesja robocza: reszta limitu tygodniowego jest zostawiona dla Ciebie.","workPoolDamaged":"Sesja robocza nie rusza: plik board/pool.json, który mówi, nad czym pracują inne komputery, jest uszkodzony. Następna sesja Claude otwarta w tym projekcie dostanie opis, jak go naprawić.","workRetry":"Ostatnia próba uruchomienia sesji roboczej się nie udała ({why}). Zostanie ponowiona później.","workFailedHeld":"Ostatnie próby uruchomienia sesji roboczej się nie udały ({why}). Nic się nie uruchomi, dopóki nie przeniesiesz karty albo nie napiszesz na karcie.","workWhyLimit":"osiągnięto limit użycia","workWhyLogin":"Claude nie jest zalogowany","workWhyMissing":"nie znaleziono programu claude","workWhyFailed":"sesja zakończyła się błędem","workStalled":"Sesja robocza teraz nie rusza: ostatnia skończyła się bez przeniesienia żadnej karty. Nic się nie uruchomi, dopóki nie przeniesiesz karty albo nie napiszesz na karcie.","workStopped":"Sesja robocza teraz nie rusza: ostatnia została zatrzymana. Czeka na Ciebie: wyłączenie i ponowne włączenie pracy uruchomi ją od razu, tak samo jak przeniesiona karta albo Twoje słowo na karcie.","workUpdating":"Trwa aktualizacja tablicy. Sesja robocza teraz nie rusza; ruszy ponownie po aktualizacji.","workWoundDown":"Sesja dokończyła krok przed aktualizacją tablicy; następna sesja podejmie kartę.","workUpdateWaits":"Aktualizacja tablicy czeka, aż skończy się praca nad {cards} (od {time}). Nowe karty ruszą po aktualizacji. Przycisk Stop kończy pracę czekającej sesji.","workUpdateTurn":"Aktualizacja tablicy czeka, aż skończy się trwająca rozmowa z Claude (od {time}). Nowe karty ruszą po aktualizacji.","workUpdateAlsoTurn":"Trwa też rozmowa z Claude.","workUpdateAnd":" i ","workRunningApi":"Sesja robocza trwa od {time} na kluczu API","workWrongCredential":"Sesja użyła niewłaściwego rozliczenia i została zatrzymana.","workLastKeyEmpty":"Ostatnia sesja przerwana: na kluczu API skończyły się środki.","workNow":"teraz","workNextTry":"Następna próba: {time}.","workRetryAt":"Ostatnia próba uruchomienia sesji roboczej się nie udała ({why}). Następna próba: {time}.","workFailedWait":"Ostatnie próby uruchomienia sesji roboczej się nie udały ({why}).","workStalledWait":"Sesja robocza teraz nie rusza: ostatnia skończyła się bez przeniesienia żadnej karty.","workSooner":"Wcześniej ruszy po przeniesieniu karty albo Twoim słowie na karcie, a wyłączenie i ponowne włączenie pracy uruchomi ją od razu.","workLeftOpen":"Ostatnia sesja robocza skończyła się i zostawiła te karty w toku lub w sprawdzaniu: {cards}.","workLeftAgents":"Ostatnia sesja robocza zostawiła otwarte te karty: {cards}. Jej agenci w tle zostali zatrzymani po przekroczeniu limitu czekania.","workLeftSilent":"Ostatnia sesja robocza zostawiła otwarte te karty: {cards}. Przez {minutes} min niczego nie zapisała, więc tablica ją zatrzymała.","workLeftCut":"Ostatnia sesja robocza zostawiła otwarte te karty: {cards}. Została przerwana z zewnątrz.","workAdopted":"Przejęła te karty, bo nikt się nimi nie zajmował: {cards}.","workStaleOff":"Te karty są w toku lub w sprawdzaniu, a nikt się nimi nie zajmuje: {cards}.","workReturned":"Te karty wróciły do gotowych niedokończone: {cards}.","workWhySilent":"przez {minutes} min niczego nie zapisała, więc tablica ją zatrzymała","workWhySilentNoMinutes":"niczego nie zapisała, więc tablica ją zatrzymała","waitKeyMissing":"Sesje tablicy nie ruszają: nie można odczytać pliku z kluczem API na tamtym komputerze.","waitKeyEmpty":"Sesje tablicy nie ruszają: na kluczu API skończyły się środki.","waitCreditLow":"Sesje tablicy nie ruszają: kredyt API jest poniżej rezerwy.","billWeekly":"Limit tygodniowy: zużyte {percent} %, odnowi się {reset}","billWeeklyNoReset":"Limit tygodniowy: zużyte {percent} %","billWeeklyNone":"Limit tygodniowy: jeszcze nie odczytany","billUnreadable":"nie udało się odczytać","billRead":"odczyt z {time}","billWarn":"Uwaga","billDays":["nd.","pon.","wt.","śr.","czw.","pt.","sob."],"billApi":"API: tablica wydała około {spent} $ z {credit} $ (własny licznik)","billUnknown":"Nieliczone przerwane sesje: {n}","billApiEmpty":"API: na kluczu skończyły się środki","billApiNoKey":"API: brak klucza na tym komputerze","billViaSub":"Sesje tablicy idą na abonament","billViaApi":"Sesje tablicy idą na klucz API","billMode":"Rozliczanie","billModeSub":"Abonament","billModeAuto":"Samoczynnie od {threshold} %","billModeApi":"Klucz API","billApiConfirm":"Sesje tablicy będą płatne z kredytu API, dopóki tego nie zmienisz.","workSwitchLabel":"Agenci pracują nad tym projektem","workSwitchOn":"Włączone","workSwitchOff":"Wyłączone","workSwitchedOff":"Wyłączone: tablica nie uruchamia sesji.","workSwitchWaits":"czeka na komputer","workSwitchConfirm":"To zatrzyma trwającą sesję.","aliveOk":"Komputer połączony","aliveStale":"Brak kontaktu od {time} (serwer tablicy nie działa albo komputer jest offline)","aliveNone":"Brak znaku życia (program tablicy na tamtym komputerze jest starszy)","ovNotAllowed":"Sesje robocze nie są dozwolone na tamtym komputerze","ovIdle":"Włączone, żadna sesja nie trwa","ovLastKnown":"Ostatnio znany stan: {state}","ovCounts":"Gotowe: {ready} · Czekają na Ciebie: {waiting}","ovOpen":"Otwórz tablicę","pcOn":"Włączony","pcOff":"Wyłączony, ostatni znak {time}","pcNewer":"Ostatni znak: {time}","pcLoad":{"ok":"Nieobciążony","busy":"Zajęty"},"pcWeekly":"Limit tyg. {percent} %, odnowi się {reset}","pcLast":"Ostatnio: {state}","pcDetails":"Szczegóły","pcMore":"Więcej","pcWaitingCount":"Karty: {waiting}","pcSwitch":"Agenci pracują","pcPackage":"Wersja pakietu {version}","pcRunning":"W pracy: {cards}","pcIdle":"Żadna karta nie jest w pracy","pcWaits":"Gotowe karty czekały w ostatnich 7 dniach: {list}","pcNoWaits":"W ostatnich 7 dniach żadna gotowa karta nie czekała","pcWhy":{"switch":"praca wyłączona przełącznikiem","busy":"komputer zajęty","copies-full":"wszystkie kopie robocze zajęte","machine-limit":"limit sesji na komputerze","memory":"za mało wolnej pamięci","subscription":"limit subskrypcji","slot":"sesja projektu była zajęta"},"pcBranches":"Gałęzie: w pracy {work}, skończone i niedołączone {finished}, bez karty {ownerless}, stare {old}, zaparkowane {parked}, zapisane {saved}","pcWaiting":"Czekają na Ciebie","pcUnknown":"Komputer nieznany","pcUnknownWhy":"Nie ma dla nich użytecznego znaku: stary lub nowszy program albo zły zegar.","pcNoChoice":"Rozliczania tu nie zmienisz: żadna tablica nie działa teraz na pewno na tym komputerze.","pcAbove":"Jego tablice są na górze.","pcComputer":"Komputer: {name}","pcComputerOff":"Komputer: {name} (wyłączony)","pcBoards":"Tablice komputera {name}","updNewest":"Wersja aktualna ({version})","updWaiting":"Aktualizacja czeka na skończenie trwającej pracy","updInstalling":"Aktualizacja trwa","updFailed":"Aktualizacja się nie udała, działa poprzednia wersja","updDelayed":"Nie ma jeszcze najnowszej wersji","updComputer":"{computer}: {state}","updOff":"Automatyczne aktualizacje są na tym komputerze wyłączone","updWatching":"Aktualizacja na razie tylko obserwuje, niczego nie instaluje","updRehearsedPassed":"Próba wersji {version} udała się, na razie niczego nie zainstalowano","updRehearsedFailed":"Próba wersji {version} nie przeszła, na razie niczego nie zainstalowano","updRehearsedUnjudged":"Próby wersji {version} nie udało się przeprowadzić, na razie niczego nie zainstalowano","updStuck":"Aktualizacja nie sprawdza już nowych wersji (ostatnio o {time})","updClaude":"Claude Code {version}","newTitle":"Nowy pomysł","newSubmit":"Dodaj pomysł","needTitleSummary":"wpisz tytuł i opis","cardAddedNote":"Karta {id} została dodana, ale {error}. Pliki, które się nie wysłały, czekają pod polem wiadomości: wyślij je przyciskiem „Dodaj komentarz”.","hasQuestions":"Ta karta ma pytania. Odpowiedz pod nimi i oddaj kartę przyciskiem.","agentColumns":"W toku i Sprawdzanie ustawia agent, gdy naprawdę pracuje nad kartą.","attachmentsHeading":"Załączniki","addImage":"Dodaj plik","attachHint":"albo wklej obraz (Ctrl+V), albo przeciągnij plik (obraz, wideo, dźwięk) na to okno","dropHere":"Upuść plik tutaj, aby go dodać","enlargeImage":"Powiększ obraz {file}","imageMissing":"Brak obrazu","deleteImageLabel":"Usuń plik {file}","deleteImageTitle":"Usuń plik","deleteImageConfirm":"Usunąć plik „{file}”? Zniknie też z wpisów w rozmowie.","chipRemoveTitle":"Usuń ten plik z wiadomości","actChipsLabel":"Do wysłania razem z wiadomością:","newChipsLabel":"Do dodania razem z kartą:","sentSuffix":" (wysłany)","imageWord":"obraz","fileWord":"plik","notImage":"„{name}” nie może być załączony (wolno: PNG, JPEG, GIF, WEBP, MP4, WEBM, MP3, M4A, WAV, OGG)","tooBig":"„{name}” jest za duży (najwyżej {max} MB)","skipped":"Pominięto: {list}.","waitUpload":"Poczekaj, poprzednie wysyłanie jeszcze trwa.","sending":"Wysyłam {n} z {total}…","uploadItem":"„{label}” ({why})","uploadOne":"plik „{label}” nie został wysłany ({why})","uploadMany":"nie wysłano {failed} z {total} plików: {list}","readFailed":"nie udało się odczytać pliku","refuseType":"to nie jest obraz PNG, JPEG, GIF ani WEBP, ani plik MP4, WEBM, MP3, M4A, WAV czy OGG","refuseSize":"plik jest większy niż {max} MB","refuseEmpty":"plik jest pusty","refuseClosed":"wideo i dźwięk nie zostają na zamkniętej karcie","refuseNote":"opis obrazu może mieć najwyżej {max} znaków","refuseBody":"plik jest za duży do wysłania","viewerLabel":"Podgląd obrazu","viewerFail":"Nie udało się wczytać obrazu.","previous":"Poprzedni","next":"Następny","zoomFull":"Rozmiar 100%","zoomFit":"Dopasuj do okna","zoomedLabel":"Obraz w naturalnym rozmiarze, przewijany strzałkami","openNewTab":"Otwórz w nowej karcie","imageOf":"{n} z {total}","mediaFailed":"Ta przeglądarka nie odtworzy tego pliku.","mediaDownload":"Pobierz","mediaRemoveConfirm":"Pliki wideo/audio na tej karcie ({n}) zostaną usunięte na zawsze. Zamknąć kartę?","badAnswer":"nieprawidłowa odpowiedź programu","noConnection":"brak połączenia z programem tablicy","cannotClose":"Tej karty nie da się jeszcze zamknąć jako zrobionej: agent nie rozpisał jej celu ani kryteriów odbioru. Możesz ją oddać do gotowych albo odrzucić.","columnChanged":"Kolumna zmieniła się w międzyczasie. Odświeżyłem tablicę, ułóż karty jeszcze raz.","orderFailed":"Nie udało się zmienić kolejności: {error}","remoteTitle":"Zdalna tablica","remoteTokenPrompt":"Wklej klucz logowania (token) do tej tablicy. Klucz tworzysz na GitHubie:","remoteNewKeyLink":"Utwórz nowy klucz logowania na GitHubie","remoteKeyName":"Tablica","remoteKeyClicks":"Na otwartej stronie kliknij „Only select repositories” i wybierz {repo}. Potem kliknij „Generate token” i skopiuj klucz.","remoteTokenLabel":"Klucz logowania (token GitHub)","remoteLogin":"Zaloguj","remotePasteToken":"Wklej klucz.","remoteNoAccess":"Ten klucz nie ma dostępu do {repo} (GitHub odpowiedział {status}).","remoteTokenKind":"To nie jest właściwy klucz: potrzebny jest klucz „fine-grained”, który zaczyna się od github_pat_; utwórz go linkiem powyżej.","remoteTokenWide":"Ten klucz logowania jest za szeroki: może zmienić także samą stronę tablicy. Utwórz nowy linkiem powyżej i wybierz tylko {repo}.","remoteTokenReadOnly":"Ten klucz pozwala tylko czytać {repo}, więc tablica nie mogłaby nic zapisać. Utwórz nowy linkiem powyżej.","remoteBarWide":"Ten klucz logowania jest za szeroki. Tablica działa dalej: utwórz nowy klucz, kliknij „Wyloguj” i wklej go.","remoteBarReadOnly":"Ten klucz logowania pozwala tylko czytać, więc żadna zmiana się nie zapisze. Utwórz nowy klucz, kliknij „Wyloguj” i wklej go.","remoteBarUnchecked":"Nie udało się sprawdzić, jak daleko sięga ten klucz logowania. Jesteś zalogowany; tablica sprawdzi to przy następnym otwarciu.","remoteLogoutNote":"Po wylogowaniu klucz dalej działa na GitHubie, dopóki go tam nie usuniesz:","remoteTokenList":"lista kluczy","remoteCannotConnect":"Nie udało się połączyć z GitHubem. Sprawdź internet i spróbuj jeszcze raz.","remoteTokenExpired":"Klucz logowania wygasł albo przestał działać (GitHub odpowiedział 401). Utwórz nowy i wklej go.","remoteNoConnection":"Brak połączenia z GitHubem.","remoteNoConnectionShort":"brak połączenia z GitHubem","remoteRetry":"Spróbuj ponownie","remoteProjects":"Teraz","remoteLogout":"Wyloguj","remoteNoContents":"GitHub nie pokazał zawartości {repo} (HTTP {status}).","remotePickBoard":"Wybierz tablicę:","remoteNoData":"W folderze „{folder}” nie ma jeszcze danych tablicy (data.json). Komputer z tablicą wysyła je przy pierwszej synchronizacji.","remoteDataFailed":"GitHub nie oddał danych tablicy (HTTP {status}).","remoteBadShape":"Plik data.json w folderze „{folder}” ma nieznany kształt.","remoteNoBoards":"W repozytorium {repo} nie ma jeszcze żadnej tablicy.","remoteWriteRefused":"GitHub nie pozwolił zapisać w kolejce (HTTP {status}): klucz logowania musi mieć uprawnienie Contents: Read and write do {repo}","remoteWriteFailed":"nie udało się zapisać w kolejce na GitHubie (HTTP {status})","waitingBadge":"czeka w kolejce","waitingTitle":"Ta zmiana czeka w kolejce na komputer z tablicą","opLabels":{"move":"przeniesienie","say":"komentarz","claude":"wiadomość do Claude","claude-stop":"zatrzymanie Claude","work-stop":"zatrzymanie sesji roboczej","work-switch":"przełącznik pracy","billing-mode":"zmiana rozliczania","edit":"edycja","new":"nowa karta","order":"kolejność","attach":"obraz","detach":"usunięcie obrazu"},"reasonFree":"wolna, czeka na sesję","reasonPrepare":"do przygotowania: {what}","reasonPrepareTitle":"Sesja robocza dopisze to, czego brakuje, zanim weźmie kartę","missing":{"files":"pliki","steps":"kroki","goal":"cel","acceptance":"kryteria odbioru"},"reasonFiles":"dzieli pliki z kartą w toku: {ids}","reasonFilesVia":"dzieli pliki tylko przez zbyt szeroki wpis: {ids}","viaLine":"przez zbyt szeroki wpis karty {id}","viaMore":"+{n}","idleBadge":"nikt jej nie wziął od {days} dn.","idleTitle":"Nikt nie wziął tej wolnej karty od kilku dni","wideBadge":"zbyt szeroki wpis plików","linkNoReasonBadge":"brak powodu zależności od {ids}","columnAgeHours":"stoi już {n} godz.","columnAgeDays":"stoi już {n} dn.","columnAgeApprox":"stoi już około {n} dn.","columnAgeMinutes":"stoi już {n} min","columnAgeToday":"od dziś","narrowFiles":"zawęzić pliki","columnAgeApproxTitle":"Ten ruch nie ma godziny, więc wiek liczy się w pełnych dniach","linkBehaviour":"działanie","linkFiles":"zależność plików","linkNoReason":"brak powodu zależności","stepSince":"od {time}","waitingDivider":"Czekające: do wzięcia, gdy skończy się oczekiwanie","orderKeptWaiting":"{id} czeka, więc zostaje pod kartami do wzięcia teraz. Miejsce, które jej dałeś, liczy się, gdy oczekiwanie się skończy.","orderKeptFree":"{id} można wziąć od razu, więc zostaje nad czekającymi kartami, na końcu kart do wzięcia teraz.","paceButton":"Szybkość pracy","paceTitle":"Szybkość pracy z ostatnich {days} dni","paceDone":"Karty ukończone każdego dnia","paceMedian":"Mediana czasu od rozpoczęcia do ukończenia: {time}","paceHours":"{n} godz.","paceShares":"Udział czasu w każdej kolumnie","paceShare":"{column}: {percent} %","paceApprox":"{n} kart ma wpisy bez godziny; ich udział jest przybliżony.","paceLeftOut":"Pominięto {n} bez godziny.","paceNoTime":"Brak jeszcze danych z godziną: pominięto {n} ukończonych kart.","paceNone":"W tych {days} dniach nie ukończono żadnej karty.","ageUnderMinute":"mniej niż minuty","ageMinutes":"{min} min","ageHours":"{hours} godz. {min} min","ageDays":"{days} dn.","waitHead":"W kolejce czeka zmian: {count}. Najstarsza od {age}. ","waitSoon":"Komputer z tablicą wprowadza zmiany co 20 sekund.","waitOff":"Brak kontaktu z komputerem z tablicą od {age}: zmiany trafią na tablicę, gdy komputer znów się odezwie.","waitOffNone":"Komputer z tablicą nie dał jeszcze znaku życia: zmiany trafią na tablicę, gdy się odezwie.","waitIdle":"Komputer działa, ale jeszcze nie wprowadził tych zmian.","waitErrorLead":"Komputer działa, ale nie może wprowadzić zmian: ","waitError":"błąd synchronizacji, szczegóły są w logu na komputerze.","waitErrorBoard":"tablica odrzuca kartę {card}{field}{more}.","waitErrorBoardAny":"tablica odrzuca kartę.","waitErrorField":", pole „{field}”","waitMoreOne":" (i 1 inna)","waitMoreFew":" (i {count} inne)","waitMoreMany":" (i {count} innych)","waitErrorConnection":"brak połączenia z GitHubem (albo odpowiada zbyt wolno).","waitErrorAccess":"GitHub odmawia dostępu: klucz lub uprawnienie tego komputera nie działa.","waitErrorNewer":"dane na GitHubie są nowsze niż na tym komputerze; komputer spróbuje sam ponownie.","waitErrorLock":"inny proces git na komputerze trzyma blokadę; zniknie, gdy ten proces skończy.","unknownError":"nieznany błąd","remoteNotApplied":"Komputer z tablicą nie wykonał zmiany. {errors}","remoteStampOffline":"{stamp} (brak połączenia z GitHubem)","remoteTag":"Zdalna tablica · {folder}","remoteStamp":"stan z {time}","nowDocTitle":"Co się teraz dzieje","nowStamp":"Stan z {date}, godz. {time}","nowProjects":"Projekty","nowSettings":"Ustawienia projektów","nowBoardWaits":"{board}, czeka na Ciebie: {n}","nowLoading":"Wczytuję: {board}","nowFailed":"{board}: nie udało się wczytać. {why}","nowMine":["Czeka na Ciebie {n} sprawa","Czekają na Ciebie {n} sprawy","Czeka na Ciebie {n} spraw"],"nowMineSome":"Czeka na Ciebie","nowMineNone":"Nic na Ciebie nie czeka","nowQuestion":"pytanie","nowStep":"Twój krok","nowWaits":"czeka {age}","nowAnswer":"Odpowiedz","nowOpen":"Otwórz","nowAbout":"O co chodzi","nowWhole":"Cała karta","nowSend":"Wyślij","nowSending":"Wysyłam…","nowSentText":"Wysłane, czeka na komputer: {text}","nowTold":"Wysłane.","nowShow":"Pokaż","nowRetry":"Spróbuj ponownie","nowUnsure":"Nie wiadomo jeszcze, czy to doszło: {text}","nowAgain":"Możesz wysłać to samo jeszcze raz, nic się nie powtórzy.","nowChanged":"Karta zmieniła się od tego czasu.","nowRepeat":"Wyślij to jeszcze raz","nowForget":"Usuń","nowSentHead":"Wysłane","nowUnsureGone":"Nie wiadomo jeszcze, czy Twój tekst doszedł.","nowUnsureHead":"Twój tekst, który czeka na potwierdzenie","nowNoFiles":["Dodany plik nie został wysłany. Otwórz całą kartę i dodaj go jeszcze raz.","Dodane pliki nie zostały wysłane. Otwórz całą kartę i dodaj je jeszcze raz.","Dodane pliki nie zostały wysłane. Otwórz całą kartę i dodaj je jeszcze raz."],"nowClosing":"Jeszcze wysyłam. Wrócisz, gdy to dojdzie.","nowLeft":"Wysłane. Zostało tu jeszcze coś, co nie zostało wysłane.","nowLostHead":"Twój tekst, który nie trafił na kartę","nowDismiss":"Usuń ten tekst","nowWhyQuestion":"karta nie zadaje już tego pytania.","nowWhyCard":"tej karty już nie ma.","nowWhyAlready":"karta jest już w tym stanie.","nowWhyBroken":"komputer przerwał zapisywanie w połowie.","nowBadData":"w danych jest uszkodzona karta","nowPartial":" (liczba niepełna)","nowDoneSome":"Dziś skończone","nowNextSome":"Gotowe zadania","nowAdvice":"Zalecam|Polecam|Rekomenduję|Proponuję|Sugeruję|Radzę|Rekomendacja","nowAbbrev":"np|tj|tzw|tzn|m\\.in|ok|godz|nr|ul|zob|por|dot|tys|mln|str|św|pkt|ew|wg","nowRefused":"Komputer tego nie przyjął: {error}","nowGone":"Ta sprawa już nie czeka.","nowGoneQuestion":"Tego pytania nie ma już na karcie.","nowKept":"Twój niewysłany tekst został.","nowChoicesLabel":"Gotowe odpowiedzi","nowOr":"albo|lub|czy","nowStepField":"Twoja odpowiedź albo uwaga","nowAgent":"Co napisał agent ({n})","nowOther":"Poza tym czeka na kogoś innego ({age}):","nowParked":"Pytania przy odłożonych pomysłach, bez pośpiechu:","nowPcHead":["Pracuje {n} komputer z {all}","Pracują {n} komputery z {all}","Pracuje {n} komputerów z {all}"],"nowIdleTail":[", {n} stoi",", {n} stoją",", {n} stoi"],"nowSilentTail":", nie odzywa się: {n}","nowPcNone":"Komputery","nowWorks":"pracuje","nowIdle":"stoi","nowSilent":"nie odzywa się od {time}","nowSystem":{"windows":"Windows","linux":"Linux","macos":"macOS"},"nowSystemUnknown":"nie wiadomo, jaki system","nowRepos":"repozytoria: {list}","nowNamed":"projekt {list}","nowTakes":"może wziąć: {list}","nowRunSince":"praca trwa od {time} ({age})","nowSince":"w toku od {time}","nowStale":"W toku bez automatycznej pracy: {n}","nowByHand":"Rozmów prowadzonych ręcznie przy komputerze ten ekran nie widzi.","nowWorkOff":"{board}: praca automatyczna jest wyłączona","nowLast":"Ostatnia praca skończyła się: {time}.","nowReadyCount":"Gotowych zadań: {n}.","nowNoReady":"Brak gotowych zadań.","nowNoReadyIdeas":"Brak gotowych zadań, pomysłów do decyzji: {n}.","nowRest":"Pokaż pozostałe {n}","nowDone":["Dziś skończone: {n} zadanie","Dziś skończone: {n} zadania","Dziś skończone: {n} zadań"],"nowDoneNone":"Dziś jeszcze nic nie skończone","nowUpkeep":"Osobno co najmniej {n} przy samej tablicy i jej aktualizacjach.","nowUpkeepFold":"Tablica i jej aktualizacje: {n}","nowUpkeepWords":"claude-config|kept files|CLAUDE\\.md|strażni[kc]|\\bguards?\\b","nowNewest":"Najnowsze:","nowNext":["Następne w kolejce: {n} gotowe zadanie","Następne w kolejce: {n} gotowe zadania","Następne w kolejce: {n} gotowych zadań"],"nowNextNone":"W kolejce nie ma gotowych zadań","nowNextOrder":"W każdym projekcie w kolejności jego tablicy.","nowBlockedRest":["Dalsze {n} czeka na inne zadania.","Dalsze {n} czekają na inne zadania.","Dalsze {n} czeka na inne zadania."],"nowBlocked":["{n} czeka na inne zadania","{n} czekają na inne zadania","{n} czeka na inne zadania"],"nowOnPc":"na komputerze {name}","nowWontStart":"nie ruszy samo: praca automatyczna jest wyłączona","nowUrgent":"pilne","autoNotes":["Bez obrazka przy tej zmianie: ","Odłączono od karty ","Karta czeka do "]}};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <meta name="color-scheme" content="light dark">
 <title>Board</title>
@@ -880,6 +880,102 @@ a.vw-btn { display: inline-flex; align-items: center; text-decoration: none; }
     .ph-compose .act-btn.primary { flex: none; }
   }
 }
+/* the screen "Teraz" (the published page without ?b=): a quiet look of its own, the boards keep theirs */
+body.nw-page { --bg: #f7f6f3; --surface: #ffffff; --text: #1b1c1e; --muted: #55585e; --border: #dcd9d2; --field: #77736b; --accent: #9a3b06; --on-accent: #ffffff; --tint: #fbeee4; --focus: #1b1c1e; display: block; height: auto; min-height: 100%; font-size: 16px; line-height: 1.4; overflow-wrap: anywhere; }
+@media (prefers-color-scheme: dark) {
+  body.nw-page { --bg: #131416; --surface: #1b1d20; --text: #ecebe8; --muted: #a9acb2; --border: #2e3034; --field: #80848c; --accent: #ffab66; --on-accent: #241204; --tint: #2a1d12; --focus: #ecebe8; }
+}
+body.nw-page > :not(.nw):not(.rm-bar):not(.rm-gate):not(dialog):not(script) { display: none !important; }
+.nw { max-width: 1440px; margin: 0 auto; padding: 0 32px 40px; }
+.nw :is(h1, h2, h3, h4, p, ul) { margin: 0; padding: 0; }
+.nw ul { list-style: none; }
+.nw h2 { margin: 14px 0 8px; font-size: 26px; line-height: 1.2; }
+.nw h3 { font-size: 19px; line-height: 1.3; }
+.nw h4 { font-size: 16px; }
+.nw-top { padding: 10px 0 2px; }
+.nw-top h1 { font-size: 16px; font-weight: 600; color: var(--muted); }
+.nw nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; padding: 4px 0; border-bottom: 1px solid var(--border); }
+.nw-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; }
+.nw nav > .nw-btn { color: var(--muted); }
+.nw-set { display: none; }
+.nw-links.open { flex-basis: 100%; flex-direction: column; align-items: stretch; gap: 8px; }
+.nw-links.open .nw-set { display: block; }
+.nw-links.open > li { padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.nw-set .ov-row { padding: 6px 10px; }
+.nw-set :is(.ov-head, .ov-foot > .act-btn), .nw-extra .ov-name { display: none; }
+.nw :is(.sw, .bl-opt, .ov-more > summary) { min-height: 44px; }
+.nw :is(.ov-more > summary) { line-height: 1.4; }
+.nw .ov-group { padding-top: 4px; border-top: 0; }
+.nw .upd-list { margin-top: 8px; }
+.nw-link { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; color: var(--muted); text-underline-offset: 3px; }
+.nw-count { display: inline-block; min-width: 22px; margin-left: 6px; padding: 0 6px; border-radius: 11px; background: var(--accent); color: var(--on-accent); font-size: 13px; font-weight: 700; text-align: center; }
+.nw-status p { margin-top: 8px; font-weight: 600; }
+.nw-first, .nw-second { display: grid; grid-template-columns: minmax(0, 10fr) minmax(0, 11fr); gap: 0 44px; align-items: start; }
+.nw-second { margin-top: 28px; border-top: 1px solid var(--border); }
+.nw section { min-width: 0; }
+.nw-ask { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; align-items: center; margin-bottom: 6px; padding: 8px 10px 8px 14px; border-left: 4px solid var(--accent); background: var(--tint); }
+.nw-ask > * { grid-column: 1; min-width: 0; }
+.nw-ask > .nw-toggle { grid-column: 2; grid-row: 1 / span 3; }
+.nw-ask > .nw-more { grid-column: 1 / -1; }
+.nw-where, .nw-meta, .nw-aside { color: var(--muted); font-size: 14px; }
+.nw-ask h3 { font-size: 16px; font-weight: 400; }
+.nw-title { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-underline-offset: 3px; }
+.nw-do { font-weight: 600; white-space: pre-line; }
+.nw-toggle, .nw-btn { min-height: 44px; padding: 8px 14px; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--field); border-radius: 8px; cursor: pointer; }
+.nw-toggle, .nw-primary { min-width: 104px; font-weight: 600; color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
+.nw-toggle.quiet { font-weight: 400; color: var(--text); background: var(--surface); border-color: var(--field); }
+.nw-btn:disabled { opacity: 0.55; cursor: default; }
+.nw-more { display: flex; flex-direction: column; gap: 8px; padding-top: 10px; }
+.nw-more > div:empty { display: none; }
+.nw-own { display: flex; flex-direction: column; gap: 8px; }
+.nw-questions, .nw-q { display: flex; flex-direction: column; gap: 8px; }
+.nw-ready { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.nw-choice { max-width: 100%; text-align: left; border-color: var(--accent); }
+.nw textarea { width: 100%; min-height: 56px; padding: 8px 10px; font: inherit; font-size: 16px; color: var(--text); background: var(--surface); border: 1px solid var(--field); border-radius: 6px; resize: vertical; }
+.nw-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.nw-state { font-weight: 600; }
+.nw .nw-sent { margin-top: 10px; padding: 6px 10px 6px 34px; position: relative; justify-self: start; overflow-wrap: anywhere; font-size: 14px; font-weight: 400; background: var(--surface); border: 1px solid var(--field); border-radius: 6px; }
+.nw-sent::before { content: "\2713"; content: "\2713" / ""; position: absolute; left: 12px; font-weight: 700; }
+.nw-sent.open { border: 2px solid var(--accent); }
+.nw-sent.open::before { content: "!"; content: "!" / ""; }
+.nw-ask:has(> .nw-more:not([hidden])) > .nw-sent { display: none; }
+.nw-text { white-space: pre-wrap; }
+.nw-message { margin-bottom: 10px !important; }
+.nw-msg { font-weight: 600; color: var(--accent); }
+.nw-msg:empty { display: none; }
+.nw-more > .nw-link { align-self: flex-start; }
+.nw-aside { margin-top: 6px !important; }
+.nw-aside .nw-link { margin-right: 16px; }
+.nw-lost-box h3 { margin: 12px 0 6px; }
+.nw-lost { margin-bottom: 6px; padding: 8px 10px 8px 14px; overflow-wrap: anywhere; border-left: 4px solid var(--muted); background: var(--surface); }
+.nw-lost .nw-btn { margin-top: 8px; }
+.nw-pc { padding: 8px 0; border-top: 2px solid var(--border); }
+.nw-pc header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; }
+.nw-word { font-weight: 600; }
+.nw-pc.off :is(h3, .nw-word) { color: var(--muted); }
+.nw-dot { display: inline-block; width: 11px; height: 11px; margin-right: 9px; border: 2px solid currentColor; border-radius: 50%; }
+.nw-pc.on .nw-dot { background: currentColor; }
+.nw-run { margin-top: 4px !important; }
+.nw-halted { margin-top: 8px; padding-left: 12px; border-left: 3px dashed var(--muted); }
+.nw-task { display: block; min-height: 44px; padding: 10px 0; color: var(--text); text-decoration: none; }
+.nw-name { text-decoration: underline; text-decoration-color: var(--field); text-underline-offset: 3px; }
+.nw-num { margin-left: 4px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+.nw summary { display: flex; align-items: center; gap: 8px; min-height: 44px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.nw summary::before { content: "\25B8"; }
+.nw details[open] > summary::before { content: "\25BE"; }
+.nw-folds { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 8px; }
+.nw-folds details[open] { flex-basis: 100%; }
+.nw-group { padding: 12px 0; border-top: 1px solid var(--border); }
+.nw-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--border); }
+.nw-foot .act-btn { min-height: 44px; }
+.nw-foot .rm-logout-note a { display: inline-block; padding: 14px 4px; color: var(--accent); }
+@media (max-width: 900px) {
+  .nw { padding: 0 16px 32px; }
+  .nw-first, .nw-second { grid-template-columns: minmax(0, 1fr); }
+  .nw h2 { margin-top: 22px; font-size: 23px; }
+  .nw-ask { padding-left: 12px; }
+  .nw-ask > .nw-toggle { grid-column: 1 / -1; grid-row: auto; justify-self: start; margin-top: 6px; }
+}
 [hidden] { display: none !important; }
 </style>
 </head>
@@ -1062,7 +1158,6 @@ window.BOARD_DATA = null;
   var TOKENS_URL = 'https://github.com/settings/personal-access-tokens';
   // The updater looks every few minutes: this long without a look, and it has stopped.
   var UPDATE_STUCK_MS = 2 * 3600000;
-  var FOLDER_KEY = 'board-remote-folder';
   // Equal to ATTACHMENT_TYPES of board.mjs (strings.test.mjs checks it): the type of a fetched attachment's blob.
   var MIME = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', mp4: 'video/mp4', webm: 'video/webm', mp3: 'audio/mpeg', m4a: 'audio/mp4', wav: 'audio/wav', ogg: 'audio/ogg' };
   // token, folder: the login and the chosen board; etags: of the polled files; own: operations queued by this page
@@ -1414,7 +1509,7 @@ window.BOARD_DATA = null;
   }
 
   function pcProject(p) {
-    var out = { board: p.board, live: p.live !== false, running: null, waits: null, branches: null };
+    var out = { board: p.board, repo: pcText(p.repo, /^[A-Za-z0-9_.-]{1,60}\/[A-Za-z0-9_.-]{1,100}$/), live: p.live !== false, running: null, waits: null, branches: null };
     if (Array.isArray(p.running)) out.running = p.running.filter(function (id) { return !!pcText(id, /^T-\d{3}$/); }).slice(0, PC_MAX_RUNNING);
     if (p.waits && typeof p.waits === 'object') out.waits = p.waits;
     var b = p.branches;
@@ -1431,9 +1526,10 @@ window.BOARD_DATA = null;
     if (!raw || typeof raw !== 'object' || !pcCount(raw.pool) || raw.pool < 1 || !pcTime(raw.at)) return null;
     var at = Date.parse(raw.at);
     if (at - Date.now() > PC_AHEAD_MS) return null;
-    var sign = { computer: computer, name: computer, at: at, newer: raw.pool > PC_PROTOCOL, load: '', billing: null, pack: null, claudeCode: '', named: false, projects: [] };
+    var sign = { computer: computer, name: computer, at: at, newer: raw.pool > PC_PROTOCOL, system: '', load: '', billing: null, pack: null, claudeCode: '', named: false, projects: [] };
     if (sign.newer) return sign;
     if (raw.computer !== computer || !Array.isArray(raw.projects)) return null;
+    sign.system = pcText(raw.system, /^[a-z0-9]{1,20}$/);
     sign.load = pcText(raw.load, /^(ok|busy)$/);
     sign.billing = pcBilling(raw.billing);
     sign.claudeCode = pcText(raw.claudeCode, /^\d{1,4}\.\d{1,4}\.\d{1,6}$/);
@@ -1664,8 +1760,12 @@ window.BOARD_DATA = null;
   // cards that wait for the owner stand first, the most cards highest. Once a computer sends its own sign, the other
   // rows stand under their computer.
   // Resolves with the folder whose board the owner opens.
-  function rmOverview(names) {
-    return new Promise(function (resolve) {
+  // With `screen` ("Teraz") it is no screen of its own: `screen.row(folder, li)` takes the controls of each project,
+  // `screen.computer(key, li)` those of each computer, `screen.lines` the update lines and `screen.weekly` the
+  // weekly limit that all computers share; returns { paint }.
+  function rmOverview(names, screen) {
+    var embedded = null;
+    var picked = new Promise(function (resolve) {
       var rows = {};
       var pending = {};
       var pendingBill = {};
@@ -1703,6 +1803,7 @@ window.BOARD_DATA = null;
       function groupOf(key, computer) {
         if (groups[key]) return groups[key];
         var g = groups[key] = pcGroup(computer);
+        if (screen) screen.computer(key, g.li);
         if (computer) BILL_MODES.forEach(function (m) {
           g.mode.inputs[m].addEventListener('change', function () {
             // One of its boards takes the choice: it is kept for the whole computer.
@@ -1758,6 +1859,8 @@ window.BOARD_DATA = null;
 
       // Not while the owner is on a row: it must not slide away under the pointer or the focus. A later paint moves it.
       function arrange(plan) {
+        // Inside "Teraz" every row stays with its project; only what it holds changes.
+        if (screen) return plan.shapes.forEach(function (s) { pcShape(s[0], false, s[2], s[3]); });
         var same = plan.parts.every(function (p) {
           return p[0].children.length === p[1].length && p[1].every(function (e, i) { return p[0].children[i] === e; });
         }) && plan.shapes.every(function (s) { return s[0].brief === s[1] && s[0].under === s[2] && s[0].carried === s[3]; });
@@ -1777,6 +1880,12 @@ window.BOARD_DATA = null;
           var sure = mine.filter(function (n) { return owners[n].sure; });
           var money = pcMoney(sign, sure);
           pcPaint(g, sign, money);
+          if (screen) {
+            // "Teraz" says both itself: the cards in work as a list, whether the computer reports as a word by its name.
+            g.running.hidden = g.mark.hidden = true;
+            g.said = money ? pcWeeklyText(money.bill, false) : '';
+            g.warn = !!g.said && billingTexts(money.bill).warn;
+          }
           g.money = money && money.bill.mode ? money.bill : null;
           g.target = sure[0];
           setFact(g.why, g.money && !g.target ? S.pcNoChoice : '', false);
@@ -1791,18 +1900,28 @@ window.BOARD_DATA = null;
             if (!g.sendingBill) paintMode(g.mode, g.money, asked ? asked.mode : null);
           }
           g.more.hidden = !choice && [g.via, g.api, g.why, g.version, g.update, g.waits].every(function (e) { return e.hidden; });
-          setFact(g.note, mine.length && mine.every(function (n) { return waitingOf(n) > 0; }) ? S.pcAbove : '', false);
+          setFact(g.note, !screen && mine.length && mine.every(function (n) { return waitingOf(n) > 0; }) ? S.pcAbove : '', false);
         }
         signs.forEach(function (sign) {
           // A block that cannot be painted never stops the ones after it.
           try { paintComputer(sign); } catch (e) { console.warn(e); }
         });
+        if (screen) paintSharedLimit(signs);
         if (waiting) pcTitle(waiting, S.pcWaiting);
         var unknown = groups[' unknown'];
         if (unknown) {
           pcTitle(unknown, S.pcUnknown);
           setFact(unknown.note, S.pcUnknownWhy, false);
         }
+      }
+
+      // One limit of one subscription is said once for the page; different ones stay with their computers.
+      function paintSharedLimit(signs) {
+        var all = signs.map(function (s) { return groups[s.computer]; });
+        var one = all.length > 1 && all.every(function (g) { return !!g.said && g.said === all[0].said; });
+        all.forEach(function (g) { g.weekly.hidden = one || !g.weekly.textContent; });
+        var from = one && (all.filter(function (g, i) { return pcOn(signs[i]); })[0] || all[0]);
+        setFact(screen.weekly, from ? from.weekly.textContent : '', !!from && all.some(function (g) { return g.warn; }));
       }
 
       // The part about the waiting cards stands out in a row that has some.
@@ -1835,7 +1954,8 @@ window.BOARD_DATA = null;
           row.title.textContent = title;
           row.folder.textContent = title !== n ? n : '';
           // The mark only where the block of the computer does not say it already.
-          var differs = under ? (view.kind === 'ok') !== up : !row.brief || view.kind !== 'ok';
+          // "Teraz" says the state of a computer in its own part: here only a project that differs from it
+          var differs = screen ? !!owner && (view.kind === 'ok') !== up : under ? (view.kind === 'ok') !== up : !row.brief || view.kind !== 'ok';
           setAlive(row.mark, differs ? view : { kind: '', text: '' });
           var update = updateView(entry);
           setUpdate(row.update, update && !update.computer ? update : null);
@@ -1861,7 +1981,7 @@ window.BOARD_DATA = null;
           row.work.hidden = !state;
           var counts = j ? fmt('ovCounts', { ready: (j.counts && j.counts.ready) || 0, waiting: j.waiting || 0 }) : '';
           setCounts(row.counts, counts, waitingOf(n) > 0);
-          row.counts.hidden = !counts;
+          row.counts.hidden = !!screen || !counts;
           var info = '';
           if (row.brief) {
             info = fmt('pcWaitingCount', { waiting: waitingOf(n) });
@@ -2019,6 +2139,17 @@ window.BOARD_DATA = null;
         return Promise.all(names.map(function (n) { return rmGetAlive(n); })).then(done, done);
       }
 
+      if (screen) {
+        lead = h('p');
+        list = h('ul');
+        names.forEach(function (n) {
+          rows[n] = buildRow(n);
+          screen.row(n, rows[n].li);
+        });
+        screen.lines.appendChild(computers);
+        embedded = { paint: paint };
+        return;
+      }
       window.addEventListener('pointerup', release);
       window.addEventListener('pointercancel', release);
       build();
@@ -2026,53 +2157,50 @@ window.BOARD_DATA = null;
       poll();
       timer = setInterval(poll, RM_POLL_MS);
     });
+    return screen ? embedded : picked;
   }
 
-  function rmUseFolder(name, noStore) {
+  function rmUseFolder(name) {
     rm.folder = name;
     rm.etags = {};
     rm.finished = null;
     rm.late = null;
-    // An automatic opening leaves the address as it is too: `?b=` in it would be stored at the next reload.
-    // The board of a card (`in`) goes when the board opened is not the one the address names (ids repeat between boards).
-    if (noStore) {
-      try {
-        var own = new URLSearchParams(location.search);
-        if (own.has('in') && own.get('b') !== name) {
-          own.delete('in');
-          var rest = own.toString();
-          history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
-        }
-      } catch (e) { /* the address just keeps the id */ }
-      return;
-    }
-    storeSet(FOLDER_KEY, name);
     try {
-      // The board of a card (`in`) stays in the address, when the board is the one the address names (ids repeat between boards).
+      // The board of a card (`in`) stays in the address, when the board is the one the address names (ids repeat between
+      // boards), and so does the mark that he came from "Teraz".
       var q = new URLSearchParams(location.search);
       var inside = q.get('b') === name ? q.get('in') : '';
-      history.replaceState(null, '', location.pathname + '?b=' + encodeURIComponent(name) + (inside ? '&in=' + encodeURIComponent(inside) : '') + location.hash);
+      var from = q.get('b') === name && q.get('from') === 'now';
+      history.replaceState(null, '', location.pathname + '?b=' + encodeURIComponent(name) + (inside ? '&in=' + encodeURIComponent(inside) : '') + (from ? '&from=now' : '') + location.hash);
     } catch (e) { /* the address just does not carry the choice */ }
   }
 
-  // data.json of the chosen board, or null when GitHub says it is unchanged (304).
-  function rmGetData() {
-    var path = rmContents(rmFolderPath('data.json'));
+  // data.json of the board in `folder` (of the chosen one without it), or null when GitHub says it is unchanged (304).
+  function rmFetchData(folder) {
+    var name = folder || rm.folder;
+    var path = rmContents(rmFolderPath('data.json', name));
     var headers = { 'Accept': 'application/vnd.github.raw+json' };
     if (rm.etags[path]) headers['If-None-Match'] = rm.etags[path];
     return rmApi(path, { headers: headers }).then(function (res) {
-      if (res.status === 304) return rm.late ? rmWhole(rm.late.d) : null;
-      if (res.status === 404) throw new Error(fmt('remoteNoData', { folder: rm.folder }));
+      if (res.status === 304) return null;
+      if (res.status === 404) throw new Error(fmt('remoteNoData', { folder: name }));
       if (res.status !== 200) throw new Error(fmt('remoteDataFailed', { status: res.status }));
       var tag = res.headers.get('ETag');
       return res.text().then(function (text) {
         var d = null;
         try { d = JSON.parse(text); } catch (e) { /* checked below */ }
-        if (!d || !Array.isArray(d.tickets) || !d.config) throw new Error(fmt('remoteBadShape', { folder: rm.folder }));
+        if (!d || !Array.isArray(d.tickets) || !d.config) throw new Error(fmt('remoteBadShape', { folder: name }));
         if (tag) rm.etags[path] = tag;
-        rm.late = null;
-        return rmWhole(d);
+        return d;
       });
+    });
+  }
+
+  function rmGetData() {
+    return rmFetchData().then(function (d) {
+      if (!d) return rm.late ? rmWhole(rm.late.d) : null;
+      rm.late = null;
+      return rmWhole(d);
     });
   }
 
@@ -2125,21 +2253,13 @@ window.BOARD_DATA = null;
     return rmFolders().then(function (names) {
       if (!names.length) throw new Error(fmt('remoteNoBoards', { repo: REMOTE.repo }));
       var q = new URLSearchParams(location.search);
-      var forced = !!q.get('pick');
       var asked = q.get('b');
-      if (forced) return rmOverview(names).then(function (n) { return { name: n }; });
-      if (asked && names.indexOf(asked) !== -1) return { name: asked };
-      if (names.length === 1) return { name: names[0] };
-      // Not the owner's choice: the first connected board opens, and the remembered one stays remembered.
-      var kept = storeGet(FOLDER_KEY);
-      return Promise.all(names.map(function (n) { return rmGetAlive(n).catch(function () {}); })).then(function () {
-        var connected = function (n) { return aliveView(rm.alive[n]).kind === 'ok'; };
-        var auto = (names.indexOf(kept) !== -1 && connected(kept)) ? kept : names.filter(connected)[0];
-        if (auto) return { name: auto, auto: true };
-        return rmOverview(names).then(function (n) { return { name: n }; });
-      });
+      // No board named, or the list of projects asked for: the one start screen, "Teraz", which reads every board itself.
+      if (q.get('pick') || names.indexOf(asked) === -1) return { now: names };
+      return { name: asked };
     }).then(function (pick) {
-      rmUseFolder(pick.name, pick.auto);
+      if (pick.now) return { config: { locale: REMOTE.locale, types: [], stages: [], title: '' }, tickets: [], now: pick.now };
+      rmUseFolder(pick.name);
       return rmFirstData();
     }, function (e) { return rmFail(rmFailText(e), rmChoose); });
   }
@@ -2147,6 +2267,9 @@ window.BOARD_DATA = null;
   // Token, board, first state. Resolves with data.json of the board; the page starts from it.
   function rmBoot() {
     document.documentElement.lang = REMOTE.locale;
+    // On the way to "Teraz" the empty board is not shown first.
+    var q = new URLSearchParams(location.search);
+    if (q.get('pick') || !q.get('b')) document.body.classList.add('nw-page');
     rm.token = storeGet(TOKEN_KEY) || '';
     if (rm.token) rmCheckStored(rm.token);
     return (rm.token ? Promise.resolve() : rmNeedToken('')).then(rmChoose);
@@ -2205,6 +2328,13 @@ window.BOARD_DATA = null;
       if (res.status === 200 || res.status === 201) return { ok: true };
       return { ok: false, error: rmWriteError(res.status) };
     }, function () { return { ok: false, error: S.remoteNoConnectionShort }; });
+  }
+
+  // Whether that file is in the inbox: a write may have arrived although its answer did not. null: could not be asked.
+  function rmInInbox(name, folder) {
+    return rmApi(rmContents(rmFolderPath('inbox/' + name, folder))).then(function (res) {
+      return res.status === 200 ? true : res.status === 404 ? false : null;
+    }, function () { return null; });
   }
 
   // A picture, video or audio file of the card as a blob: URL, loaded through the API with the token (an <img> cannot send it). Cached per path.
@@ -2371,9 +2501,9 @@ window.BOARD_DATA = null;
   }
 
   // One operation of the owner into the inbox of `folder` (a board of the overview, not the open one).
-  function rmQueueTo(folder, op, body) {
+  function rmQueueTo(folder, op, body, opId) {
     var json = { op: op, body: body, at: new Date().toISOString() };
-    return rmPut(rmOpId() + '.json', rmEncode(JSON.stringify(json)), 'inbox: ' + op, folder);
+    return rmPut((opId || rmOpId()) + '.json', rmEncode(JSON.stringify(json)), 'inbox: ' + op, folder);
   }
 
   function workClock(value) {
@@ -2631,6 +2761,8 @@ window.BOARD_DATA = null;
   // The page proper (everything below, up to the call at the end) is not indented: in remote mode it starts only
   // when the first data.json is loaded, in local mode at once with the embedded data.
   function run(initial) {
+  // A card opened on the screen "Teraz": closing it goes back there.
+  var FROM_NOW = !!REMOTE && !initial.now && new URLSearchParams(location.search).get('from') === 'now';
   var POLL_MS = REMOTE ? RM_POLL_MS : 5000;
   var DONE_LIMIT = 10;
   var FLASH_MS = 2600;
@@ -2745,6 +2877,8 @@ window.BOARD_DATA = null;
   var openNote = '';
   var carry = null; // { id, pics }: new-card pictures that did not go up, for the message box of that card
   var inFlight = false;
+  // He closed a card opened from "Teraz" while it was being sent: the page is left when that is done.
+  var leaving = false;
   var pendingOpen = null;
   var dragging = null;
   var deferred = null;
@@ -4494,7 +4628,17 @@ window.BOARD_DATA = null;
     if (e.target === dlg && downOnBackdrop) dlg.close();
   });
   $('dlg-close').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('input', function () { leaving = false; });
   dlg.addEventListener('close', function () {
+    // Opened again before this event came: what the send left behind keeps the card (sendOver).
+    if (FROM_NOW && dlg.open) return;
+    // Leaving now would drop what is still being sent: the card stays until that is through, with all he put in.
+    if (FROM_NOW && !rm.gate && inFlight) {
+      leaving = true;
+      dlg.showModal();
+      setMsg(actMsg, S.nowClosing, true);
+      return;
+    }
     closeMore();
     // The closed card stays in the page until the next one opens: its players must not play on unseen.
     Array.prototype.forEach.call(dlg.querySelectorAll('video, audio'), function (m) { m.pause(); });
@@ -4507,7 +4651,8 @@ window.BOARD_DATA = null;
     act.refocus = false;
     clearPics(act.pics);
     dlgBody.classList.remove('editing');
-    clearHash();
+    if (FROM_NOW && !rm.gate) nowReturn();
+    else clearHash();
     var id = openId;
     openId = null;
     var card = id ? boardEl.querySelector('[data-id="' + id + '"]') : null;
@@ -4608,6 +4753,8 @@ window.BOARD_DATA = null;
   //   and then linked to the request as `attachments`. A picture added during the send waits for the next message.
   // opts.redraw(): draws the chips again when the send is over (they show which pictures went up).
   // opts.after(answer): a promise that is waited for after a successful request, before the buttons come back.
+  // opts.based: the card as he saw it when he decided on this move or edit.
+  // opts.sent(): forgets the typed text that a successful request carried, before a held closing looks at what is left.
   function send(path, body, msgEl, locked, opts) {
     if (inFlight) return Promise.resolve(null);
     opts = opts || {};
@@ -4621,6 +4768,9 @@ window.BOARD_DATA = null;
       if (n && !confirm(fmt('mediaRemoveConfirm', { n: n }))) return Promise.resolve(null);
     }
     var pics = (opts.pics || []).slice();
+    var op = path.replace('/api/', '');
+    // What he writes on a card opened from "Teraz" is kept there until it arrived: the page may go at any moment.
+    var kept = FROM_NOW && dlg.open && openId === body.id && NOW_KINDS.indexOf(op) !== -1;
     inFlight = true;
     var was = document.activeElement;
     setMsg(msgEl, '');
@@ -4629,7 +4779,8 @@ window.BOARD_DATA = null;
     var uploaded = pics.length && !REMOTE ? uploadPics(body.id, pics, msgEl) : Promise.resolve('');
     return uploaded.then(function (error) {
       if (error) return { ok: false, error: error };
-      if (REMOTE) return rmQueue(path.replace('/api/', ''), body, pics, msgEl);
+      if (kept) return rmQueueAs(nowStart(rm.folder, op, body, pics, opts.based).opId, true, op, body, pics, msgEl);
+      if (REMOTE) return rmQueue(op, body, pics, msgEl);
       if (pics.length) body.attachments = pics.map(function (p) { return p.sent; });
       return post(path, body);
     }).then(function (answer) {
@@ -4655,8 +4806,29 @@ window.BOARD_DATA = null;
         // The usual case: a card the owner wrote himself has no English goal and acceptance yet.
         msgEl.textContent = S.cannotClose;
       } else msgEl.textContent = fmt('failedPrefix', { error: answer.error });
+      if (answer.ok && opts.sent) opts.sent();
+      sendOver(answer.ok, kept);
       return answer;
     });
+  }
+
+  // What closing held back happens now, only when nothing would be lost; else the card stays and says why. `kept`: the
+  // words of that send are on "Teraz" too.
+  function sendOver(ok, kept) {
+    // The login form closed the card meanwhile: "Teraz" shows what became of his words.
+    if (kept && !openId) return nowReturn();
+    // He closed it this very moment: its close event is still to come.
+    var closing = FROM_NOW && !!openId && !dlg.open;
+    var leave = leaving || closing;
+    leaving = false;
+    if (!leave) return;
+    var left = act.pics.length || act.note.trim() || Object.keys(act.answers).some(function (q) { return act.answers[q].trim(); });
+    if (ok && !left) {
+      if (!closing) dlg.close();
+      return;
+    }
+    if (closing) dlg.showModal();
+    if (ok) setMsg(actMsg, S.nowLeft, true);
   }
 
   // The owner's order of one column: body is { status, ids } or { status, clear: true }. A refused order is told in
@@ -4761,6 +4933,7 @@ window.BOARD_DATA = null;
         inFlight = false;
         setMsg(actMsg, [answer.ok ? '' : fmt('failedSentence', { error: answer.error }), refusal(picked.bad)].filter(Boolean).join(' '));
         load(true);
+        sendOver(answer.ok);
       });
       return;
     }
@@ -4989,9 +5162,9 @@ window.BOARD_DATA = null;
       if (answers.length) body.answers = answers;
       if (act.note.trim()) body.note = act.note.trim();
       var sent = typedNow();
-      send('/api/move', body, actMsg, buttons, { pics: act.pics, redraw: drawActChips }).then(function (answer) {
-        if (answer && answer.ok && clearTyped(sent)) act.refocus = true;
-      });
+      send('/api/move', body, actMsg, buttons, { pics: act.pics, based: t, redraw: drawActChips, sent: function () {
+        if (clearTyped(sent)) act.refocus = true;
+      } });
     }
 
     // The first move is the main one; the phone shows only that one in its bar (the sheet "More" has them all).
@@ -5016,10 +5189,10 @@ window.BOARD_DATA = null;
         return;
       }
       var sent = typedNow();
-      send('/api/say', body, actMsg, buttons, { pics: act.pics, redraw: drawActChips }).then(function (answer) {
+      send('/api/say', body, actMsg, buttons, { pics: act.pics, redraw: drawActChips, sent: function () {
         // Answered questions leave the list, which rebuilds the fields.
-        if (answer && answer.ok && clearTyped(sent) && body.answers) act.refocus = true;
-      });
+        if (clearTyped(sent) && body.answers) act.refocus = true;
+      } });
     });
     buttons.push(say);
     // A card that a session works on is not answered by a board turn.
@@ -5034,11 +5207,8 @@ window.BOARD_DATA = null;
           return;
         }
         var sent = typedNow();
-        send('/api/claude', { id: t.id, text: act.note.trim() }, actMsg, buttons, { pics: act.pics, redraw: drawActChips }).then(function (answer) {
-          if (answer && answer.ok) {
-            clearTyped(sent);
-            pollClaude();
-          }
+        send('/api/claude', { id: t.id, text: act.note.trim() }, actMsg, buttons, { pics: act.pics, redraw: drawActChips, sent: function () { clearTyped(sent); } }).then(function (answer) {
+          if (answer && answer.ok) pollClaude();
         });
       });
       buttons.push(ask);
@@ -5259,7 +5429,7 @@ window.BOARD_DATA = null;
       if (summary.value.trim() !== orig.summary.trim()) body.summary = summary.value.trim();
       if (prio.value !== orig.priority) body.priority = prio.value;
       if (Object.keys(body).length === 1) { leave(); return; }
-      send('/api/edit', body, actMsg, [save, cancel]).then(function (answer) {
+      send('/api/edit', body, actMsg, [save, cancel], { based: { owner: orig, priority: orig.priority } }).then(function (answer) {
         if (answer && answer.ok) leave();
       });
     });
@@ -6020,10 +6190,21 @@ window.BOARD_DATA = null;
   // Writes one operation of the owner into the inbox: the pictures first (one file each), then the operation's json.
   // Resolves like post(): { ok: true, queued: true, id } or { ok: false, error }.
   function rmQueue(op, body, pics, msgEl) {
-    var opId = rmOpId();
+    return rmQueueAs(rmOpId(), false, op, body, pics, msgEl);
+  }
+
+  // The same under a given id. `look`: a write that failed is looked for in the inbox, where it (or an earlier try under
+  // that id) may have arrived although its answer did not.
+  function rmQueueAs(opId, look, op, body, pics, msgEl) {
     var uploads = [];
     var i = 0;
     boardMsg.textContent = '';
+    function put(name, base64, message) {
+      return rmPut(name, base64, message).then(function (res) {
+        if (res.ok || !look) return res;
+        return rmInInbox(name).then(function (there) { return there ? { ok: true } : res; });
+      });
+    }
     function nextPic() {
       if (i >= pics.length) return Promise.resolve(null);
       var p = pics[i++];
@@ -6031,7 +6212,7 @@ window.BOARD_DATA = null;
       var file = opId + '.' + i + '.' + (PIC_EXT[p.blob.type] || (ATT_EXT.indexOf(own) !== -1 ? own : 'png'));
       setMsg(msgEl, fmt('sending', { n: i, total: pics.length }), true);
       return readFile(p.blob).then(function (url) {
-        return rmPut(file, url.slice(url.indexOf(',') + 1), 'inbox: picture of ' + op);
+        return put(file, url.slice(url.indexOf(',') + 1), 'inbox: picture of ' + op);
       }, function () { return { ok: false, error: S.readFailed }; }).then(function (res) {
         if (!res.ok) return { ok: false, error: fmt('uploadOne', { label: p.label, why: res.error }) };
         var u = { file: file };
@@ -6045,7 +6226,7 @@ window.BOARD_DATA = null;
       var json = { op: op, body: body };
       if (uploads.length) json.uploads = uploads;
       json.at = new Date().toISOString();
-      return rmPut(opId + '.json', rmEncode(JSON.stringify(json)), 'inbox: ' + op + (body.id ? ' ' + body.id : ''));
+      return put(opId + '.json', rmEncode(JSON.stringify(json)), 'inbox: ' + op + (body.id ? ' ' + body.id : ''));
     }).then(function (res) {
       if (!res.ok) return res;
       rm.own[opId] = { op: op, id: body.id || '', status: body.status || '' };
@@ -6053,6 +6234,7 @@ window.BOARD_DATA = null;
       var media = uploads.map(function (u) { return u.file; }).filter(mediaKind);
       if (media.length) rm.own[opId].media = media;
       if (rm.onQueued) rm.onQueued();
+      if (rm.onSent) rm.onSent(rm.folder, opId, op, body);
       return { ok: true, queued: true, id: body.id, opId: opId };
     });
   }
@@ -6230,6 +6412,7 @@ window.BOARD_DATA = null;
     waitEl.hidden = true;
     boardMsg.parentNode.insertBefore(waitEl, boardMsg);
     rm.onQueued = reapply;
+    rm.onSent = nowSent;
   }
 
   // The comment box of the phone's bar grows with its text, up to four lines.
@@ -6276,6 +6459,1422 @@ window.BOARD_DATA = null;
     PHONE.addEventListener('change', onPhoneChange);
   }
 
+  /* ---------- the screen "Teraz" (the published page without ?b=): every board at once ---------- */
+
+  // localStorage. Drafts, what stands in the fields of a row: { "<folder>/<id>": { q: { question: text }, note: text } }.
+  // Sent, every operation with his words until the board's data shows it: { "<folder>/<id>": [{ opId, op, body, base, files,
+  // unsure, error, back, lost }] }. `base`: what a move or edit replaces, as it was when he decided (nowBase).
+  // `unsure`: it began and is not known to have arrived; `files`: the pictures it began with; `lost`: how many of them it went
+  // without; `error`: the computer refused it; `back`: and its words stand in the row's fields again.
+  // The operations that carry his words: they are kept from before the first write (say, move, claude, edit).
+  var NOW_KINDS = ['say', 'move', 'claude', 'edit'];
+  var NOW_DRAFTS = 'board-now-drafts';
+  var NOW_SENT = 'board-now-sent';
+  // sessionStorage: what was open, the scroll position with the card that was opened, and that it was opened from this screen.
+  var NOW_OPEN = 'board-now-open';
+  var NOW_SCROLL = 'board-now-scroll';
+  var NOW_BACK = 'board-now-back';
+  var NOW_ROUND_MS = 60000;
+  // Two looks at the inbox this far apart that find nothing: what was on its way when the page was left is not coming.
+  var NOW_LATER_MS = 30000;
+  // How many results data.json keeps (MAX_RESULTS of remote.mjs).
+  var NOW_RESULTS_KEPT = 100;
+
+  // The tasks the computer `pc` may take. No sign says this yet (it will come from the per-project setting of the systems
+  // a project runs on), so nothing is returned and no line is drawn.
+  function nowMayTake(pc) { return []; }
+
+  // What the storage did not take the page itself remembers, until it is left.
+  var nowMemory = {};
+  function nowRead(key) {
+    try {
+      var value = JSON.parse(nowMemory[key] || storeGet(key));
+      return value && typeof value === 'object' ? value : {};
+    } catch (e) { return {}; }
+  }
+  function nowWrite(key, value) {
+    var text = JSON.stringify(value);
+    storeSet(key, text);
+    if (storeGet(key) === text) delete nowMemory[key];
+    else nowMemory[key] = text;
+  }
+  // Writes the drafts, without those that hold nothing.
+  function nowKeep(drafts) {
+    Object.keys(drafts).forEach(function (key) {
+      if (!drafts[key].note && !Object.keys(drafts[key].q).length) delete drafts[key];
+    });
+    nowWrite(NOW_DRAFTS, drafts);
+  }
+
+  // One field of a draft, read or (with `value`) written; `question` null: the comment.
+  function nowField(d, question, value) {
+    if (value === undefined) return (question === null ? d.note : d.q[question]) || '';
+    if (question === null) d.note = value;
+    else if (value) d.q[question] = value;
+    else delete d.q[question];
+  }
+
+  // What an operation says: [{ question, text }], `question` null for everything but an answer.
+  function nowWords(e) {
+    return (e.body.answers || []).map(function (a) { return { question: a.question, text: a.answer }; }).concat(
+      [e.body.title, e.body.summary, e.body.text, e.body.note].filter(Boolean).map(function (text) { return { question: null, text: text }; }));
+  }
+  // Those of its words that have a field in a row.
+  function nowFielded(e) { return e.op === 'say' || e.op === 'move' ? nowWords(e) : []; }
+
+  function nowHas(words, question, text) {
+    return words.some(function (w) { return w.question === question && w.text.trim() === text.trim(); });
+  }
+
+  // An operation in one line: what it does, when that is more than a remark, and its words.
+  function nowSays(e) {
+    var kind = e.op === 'move' ? nowMoveName(e.body.status) : e.op === 'say' ? '' : S.opLabels[e.op];
+    return [kind].concat(nowWords(e).map(function (w) { return w.text; })).filter(Boolean).join(' \u00b7 ');
+  }
+
+  // What the move or edit `body` replaces on the card `t`; undefined for the other operations, which only add.
+  function nowBase(op, body, t) {
+    if (op === 'move') return { status: t.status };
+    if (op !== 'edit') return undefined;
+    var was = { title: t.owner.title, summary: t.owner.summary, priority: t.priority };
+    var base = {};
+    Object.keys(was).forEach(function (name) { if (name in body) base[name] = was[name]; });
+    return base;
+  }
+
+  // Before the first write of an operation: it stands in the list with its words. The same operation that is already there and
+  // is not known to have arrived is repeated: a repeat has its id. Other pictures make it another operation; the same words
+  // without them do not. A move or edit of a card that he saw in another state (`based`) is a new decision, so another one too.
+  // Returns the entry.
+  function nowStart(folder, op, body, pics, based) {
+    var sent = nowRead(NOW_SENT);
+    var key = folder + '/' + body.id;
+    var list = sent[key] || (sent[key] = []);
+    var base = nowBase(op, body, based);
+    var sign = JSON.stringify([op, body, base]);
+    var files = pics.map(function (p) { return [p.label, p.blob.size, p.blob.lastModified].join('/'); });
+    var entry = list.filter(function (e) {
+      return e.unsure && JSON.stringify([e.op, e.body, e.base]) === sign && (!files.length || String(files) === String(e.files));
+    })[0];
+    if (!entry) {
+      entry = { opId: rmOpId(), op: op, body: body, base: base, files: files, unsure: true };
+      list.push(entry);
+      nowWrite(NOW_SENT, sent);
+    }
+    return entry;
+  }
+
+  // `words` arrived (or he needs them no longer): they leave the draft `d` where they still stand as they were.
+  function nowTaken(d, words) {
+    if (d) words.forEach(function (w) { if (nowHas([w], w.question, nowField(d, w.question))) nowField(d, w.question, ''); });
+  }
+
+  // Whether `e`, not known to have arrived, is carried whole by `by`, which did.
+  function nowCarried(e, by) {
+    var words = nowWords(e);
+    return !!e.unsure && e.op === by.op && e.op !== 'edit' && e.body.status === by.body.status && !(e.files || []).length &&
+      (words.length > 0 || e.op === 'move') && words.every(function (w) { return nowHas(nowWords(by), w.question, w.text); });
+  }
+
+  // Without an argument reads, with null removes, else writes.
+  function nowSession(key, value) {
+    try {
+      if (value === undefined) return sessionStorage.getItem(key);
+      if (value === null) sessionStorage.removeItem(key);
+      else sessionStorage.setItem(key, value);
+    } catch (e) { /* no storage: nothing is remembered and the way back is a plain navigation */ }
+    return null;
+  }
+
+  // An operation is in the inbox (from this screen or from the card dialog): it is shown as sent until the data has it, and its
+  // words are no draft any more. `lost`: how many files of an earlier try it went without. Another operation that is not known
+  // to have arrived stays, unless this one carried all of it.
+  function nowSent(folder, opId, op, body, lost) {
+    if (NOW_KINDS.indexOf(op) === -1 || !body.id) return;
+    var sent = nowRead(NOW_SENT);
+    var key = folder + '/' + body.id;
+    var entry = { opId: opId, op: op, body: body };
+    if (lost) entry.lost = lost;
+    sent[key] = (sent[key] || []).filter(function (e) { return e.opId !== opId && !(e.error && e.back) && !nowCarried(e, entry); }).concat(entry);
+    nowWrite(NOW_SENT, sent);
+    var drafts = nowRead(NOW_DRAFTS);
+    nowTaken(drafts[key], nowFielded(entry));
+    nowKeep(drafts);
+  }
+
+  // What the data of the board `folder` says of the operations: applied ones are forgotten with their words, refused ones marked;
+  // the words of a refused one go back into the fields that are free. Returns { refused, applied: those that were not known to
+  // have arrived }, each [{ key, entry }].
+  function nowSettle(folder, d) {
+    var results = (d.remote && d.remote.results) || {};
+    var ids = Object.keys(results).sort();
+    var sent = nowRead(NOW_SENT);
+    var drafts = nowRead(NOW_DRAFTS);
+    var refused = [];
+    var applied = [];
+    Object.keys(sent).forEach(function (key) {
+      if (key.indexOf(folder + '/') !== 0) return;
+      sent[key] = sent[key].filter(function (e) {
+        var res = results[e.opId];
+        if (e.error) return true;
+        if (!res) return !!e.unsure || !(ids.length >= NOW_RESULTS_KEPT && ids[0] > e.opId);
+        var words = nowFielded(e);
+        if (res.ok === false) {
+          e.error = res.error || S.unknownError;
+          delete e.unsure;
+          var draft = drafts[key] || (drafts[key] = { q: {} });
+          words.forEach(function (w) { if (!nowField(draft, w.question)) nowField(draft, w.question, w.text); });
+          e.back = words.length > 0 && words.every(function (w) { return nowHas([w], w.question, nowField(draft, w.question)); });
+          refused.push({ key: key, entry: e });
+          return true;
+        }
+        nowTaken(drafts[key], words);
+        if (e.unsure) applied.push({ key: key, entry: e });
+        return false;
+      });
+      if (!sent[key].length) delete sent[key];
+    });
+    nowKeep(drafts);
+    nowWrite(NOW_SENT, sent);
+    return { refused: refused, applied: applied };
+  }
+
+  // One operation into the inbox of `folder`. `there`: the write failed, but its file (of this or an earlier try) is there.
+  function nowPut(folder, op, body, opId) {
+    return rmQueueTo(folder, op, body, opId).then(function (res) {
+      if (res.ok) return res;
+      return rmInInbox(opId + '.json', folder).then(function (there) { return there ? { ok: true, there: true } : res; });
+    });
+  }
+
+  // The card page opened from "Teraz": every card opened on it gets its depth, so that closing goes all the way back.
+  function nowArrive() {
+    var depth = 0;
+    history.replaceState({ nowDepth: 0 }, '');
+    window.addEventListener('hashchange', function () {
+      if (history.state && typeof history.state.nowDepth === 'number') depth = history.state.nowDepth;
+      else history.replaceState({ nowDepth: ++depth }, '');
+    });
+  }
+
+  function nowReturn() {
+    var back = nowSession(NOW_BACK);
+    nowSession(NOW_BACK, null);
+    // Opened in a tab of its own there is nothing to go back to.
+    if (back && history.length > 1) history.go(-(((history.state && history.state.nowDepth) || 0) + 1));
+    else location.assign(location.pathname);
+  }
+
+  // Runs `fn` with the cards of the board `d` in place of the open board's, so that the board's own rules read them.
+  function onBoard(d, fn) {
+    var was = data;
+    var wasById = byId;
+    data = d;
+    byId = {};
+    try {
+      d.tickets.forEach(function (t) { byId[t.id] = t; });
+      return fn();
+    } finally { data = was; byId = wasById; }
+  }
+
+  // The ready answers written into a question ("A) ... B) ..." or "1) ... 2) ..."): { lead, list }, or null when that is not sure.
+  function nowChoices(question) {
+    var mark = /(^|\s)([A-Ha-h1-9])\)\s+/g;
+    var marks = [];
+    var m;
+    while ((m = mark.exec(question))) marks.push({ key: m[2], at: m.index + m[1].length, from: mark.lastIndex });
+    if (marks.length < 2 || !/^[Aa1]$/.test(marks[0].key)) return null;
+    var joint = new RegExp('(\\s+(' + S.nowOr + ')|[,;])+$', 'i');
+    // A recommendation after the last answer is no part of it.
+    var end = question.length;
+    var advice = new RegExp('[.;]\\s+((' + S.nowAdvice + ')(?=[\\s:,])[\\s\\S]*)$').exec(question.slice(marks[marks.length - 1].from));
+    if (advice) end = marks[marks.length - 1].from + advice.index;
+    var list = [];
+    for (var i = 0; i < marks.length; i++) {
+      if (marks[i].key.charCodeAt(0) !== marks[0].key.charCodeAt(0) + i) return null;
+      var words = question.slice(marks[i].from, i + 1 < marks.length ? marks[i + 1].at : end).trim().replace(joint, '');
+      if (!words || words.length > 300 || /[?\n]/.test(words)) return null;
+      list.push(question.slice(marks[i].at, marks[i].from) + words);
+    }
+    // A last answer that alone goes on with a second sentence may have taken text that belongs to no answer.
+    var short = new RegExp('(^|[\\s(])(' + S.nowAbbrev + ')\\.', 'g');
+    var two = function (text) { return /\.\s+\S/.test(text.replace(short, '$1$2')); };
+    if (two(list[list.length - 1]) && !list.slice(0, -1).some(two)) return null;
+    var lead = question.slice(0, marks[0].at).trim();
+    return { lead: lead && advice ? lead + ' ' + advice[1] : lead, list: list };
+  }
+
+  // The first question of a text and what follows it.
+  function nowSplit(text) {
+    var m = /\?\s+(?=\S)/.exec(text);
+    return m ? { head: text.slice(0, m.index + 1), rest: text.slice(m.index + m[0].length) } : { head: text, rest: '' };
+  }
+
+  // When the card came into its status (the build's `column`, else the first entry of the last run of its history), in ms.
+  function nowSince(t) {
+    if (t.column && t.column.since) return Date.parse(t.column.since);
+    var past = listOf(t.history);
+    var i = past.length - 1;
+    while (i > 0 && past[i - 1].status === t.status) i--;
+    return i < 0 ? NaN : Date.parse(past[i].at || past[i].date);
+  }
+
+  // The agent's messages since the owner's last one, at least the last three, newest first; the notes the program writes
+  // by itself (`notes`: how they begin) are no message.
+  function nowMessages(t, notes) {
+    var thread = listOf(t.thread);
+    var spoke = -1;
+    thread.forEach(function (e, i) { if (e.from === 'owner') spoke = i; });
+    var theirs = [];
+    var fresh = 0;
+    thread.forEach(function (e, i) {
+      var text = e.text || '';
+      if (e.from === 'owner' || !text || notes.some(function (n) { return text.indexOf(n) === 0; })) return;
+      theirs.push(e);
+      if (i > spoke) fresh++;
+    });
+    return theirs.slice(-Math.max(3, fresh)).reverse();
+  }
+
+  // Work on the board program, its rules and guards, not on the product. What it does not recognise counts as product.
+  function nowUpkeep(folder, t) {
+    var words = new RegExp(S.nowUpkeepWords, 'i');
+    return folder === 'claude-config' || words.test(t.title + '\n' + t.owner.title) || listOf(t.files).some(function (f) {
+      return /claude-config|(^|[\\\/])(\.claude([\\\/]|$)|CLAUDE\.md|tools[\\\/](board|pool)([\\\/]|$))/i.test(f);
+    });
+  }
+
+  // The computer's reason for a refusal in the board's words, where it is a known one.
+  function nowReason(error) {
+    var known = [[/^no open question|is answered twice/, S.nowWhyQuestion], [/^unknown ticket/, S.nowWhyCard], [/: it is already /, S.nowWhyAlready], [/^the operation was interrupted/, S.nowWhyBroken]];
+    var hit = known.filter(function (k) { return k[0].test(error); })[0];
+    return hit ? hit[1] : error;
+  }
+
+  // Where a move takes the card, in the words of its button.
+  function nowMoveName(status) {
+    return status === Object.keys(MOVES.owner)[0] ? MOVES.owner[status] : STATUS_LABEL[status] || S.status[status];
+  }
+
+  // The text of `forms` ([one, few, many]) for the number `n`.
+  function nowCount(forms, n, vars) {
+    var form = n === 1 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2;
+    return forms[form].replace(/\{(\w+)\}/g, function (m, name) { return name === 'n' ? n : vars[name]; });
+  }
+
+  // What one board says now, sorted into the parts of the screen.
+  function nowView(b) {
+    var d = b.data;
+    var alive = rm.alive[b.folder] && rm.alive[b.folder].json;
+    var empty = function () {
+      return { folder: b.folder, title: (d && d.config && d.config.title) || (alive && alive.title) || b.folder, work: (alive && alive.work) || (d && d.remote && d.remote.work) || {}, cases: [], parked: [], working: [], done: [], ideas: 0, ready: [], free: [] };
+    };
+    var view = empty();
+    if (!d) return view;
+    if (b.spoilt === d) {
+      view.broken = S.nowBadData;
+      return view;
+    }
+    var now = Date.now();
+    var today = new Date(now).toDateString();
+    var read = function () {
+      var notes = (d.config.strings && d.config.strings.autoNotes) || S.autoNotes;
+      d.tickets.forEach(function (t) {
+        // The build lets no such card through; one that still arrives stops its own board, not the screen.
+        if (!t.owner || typeof t.owner.title !== 'string' || !Array.isArray(t.history)) throw new Error('damaged card ' + t.id);
+        var item = { t: t, folder: b.folder, project: view.title, since: nowSince(t), notes: notes };
+        if (ownWaits(t)) {
+          item.kind = ownKind(t);
+          view.cases.push(item);
+        } else if (t.status === 'idea') {
+          view.ideas++;
+          if (openQuestions(t)) view.parked.push(item);
+        }
+        if (t.status === 'in-progress' || t.status === 'review') view.working.push(item);
+        if (t.status === 'done' && new Date(item.since).toDateString() === today) view.done.push(item);
+      });
+      var ready = shownTickets('ready', now);
+      view.ready = ready.map(function (t) { return { t: t, folder: b.folder }; });
+      view.free = view.ready.filter(function (item) { return canStart(item.t, now); });
+    };
+    try {
+      onBoard(d, read);
+    } catch (e) {
+      console.warn(e);
+      view = empty();
+      view.broken = S.nowBadData;
+    }
+    return view;
+  }
+
+  function nowRun(names) {
+    var boards = names.map(function (n) { return { folder: n, data: null, error: '', done: false }; });
+    var open = {};
+    try { open = JSON.parse(nowSession(NOW_OPEN)) || {}; } catch (e) { /* nothing open */ }
+    var drafts = nowRead(NOW_DRAFTS);
+    var rows = {};
+    var count = 0;
+    var pressed = false;
+    var restored = false;
+    var looked = 0;
+    var timer = null;
+    // By operation: when the inbox was first asked and did not have it, whether a later look found nothing either, whether it
+    // is being sent from here, and why that failed where no row says it.
+    var missing = Object.create(null);
+    var absent = Object.create(null);
+    var busy = Object.create(null);
+    var failed = Object.create(null);
+
+    function el(tag, cls, parent, text) {
+      var e = h(tag, cls, text);
+      if (parent) parent.appendChild(e);
+      return e;
+    }
+    function button(cls, parent, text, onClick) {
+      var b = el('button', cls, parent, text);
+      b.type = 'button';
+      b.addEventListener('click', onClick);
+      return b;
+    }
+    // Work on the data of the board `folder`: an error names that board, and `paint` draws the screen again without it.
+    function on(folder, fn) {
+      try { return fn(); } catch (e) { throw e && e.nowFolder ? e : { nowFolder: folder, error: e }; }
+    }
+    function setText(e, text) { if (e.textContent !== text) e.textContent = text; }
+    function show(e, text) {
+      setText(e, text);
+      e.hidden = !text;
+    }
+    function keepOpen(key, value) {
+      open[key] = value;
+      nowSession(NOW_OPEN, JSON.stringify(open));
+    }
+
+    function cardLink(item, cls, parent, text) {
+      var a = el('a', cls, parent, text);
+      linkTo(a, item);
+      return a;
+    }
+    function linkTo(a, item) {
+      var key = item.folder + '/' + item.t.id;
+      a.href = '?b=' + encodeURIComponent(item.folder) + '&from=now#' + encodeURIComponent(item.t.id);
+      a.setAttribute('data-open', key);
+      a.setAttribute('data-k', 'card:' + key);
+    }
+    function fold(key, label, parent) {
+      var d = el('details', 'nw-fold', parent);
+      var s = el('summary', null, d, label);
+      s.setAttribute('data-k', key);
+      return d;
+    }
+    function taskRow(item, meta) {
+      var li = h('li');
+      var a = cardLink(item, 'nw-task', li);
+      el('span', 'nw-name', a, item.t.owner.title);
+      if (meta) el('span', 'nw-meta', a, ' ' + meta);
+      el('span', 'nw-num', a, ' ' + item.t.id);
+      return li;
+    }
+    function taskList(parent, items, limit, key, meta) {
+      var add = function (into, some) {
+        var ul = el('ul', 'nw-tasks', into);
+        some.forEach(function (item) { on(item.folder, function () { ul.appendChild(taskRow(item, meta(item))); }); });
+      };
+      if (limit) add(parent, items.slice(0, limit));
+      if (items.length > limit) add(fold(key, fmt('nowRest', { n: items.length - limit }), parent), items.slice(limit));
+    }
+
+    // Fills `box` with what `build` draws, only when that differs from what stands there; folds and the focus stay.
+    function swap(box, build) {
+      var next = h('div');
+      build(next);
+      var sign = next.innerHTML;
+      if (box.nowSign === sign) return;
+      box.nowSign = sign;
+      var focus = box.contains(document.activeElement) ? document.activeElement.getAttribute('data-k') : null;
+      box.textContent = '';
+      while (next.firstChild) box.appendChild(next.firstChild);
+      Array.prototype.forEach.call(box.querySelectorAll('details'), function (d) {
+        var summary = d.firstChild;
+        var key = summary.getAttribute('data-k');
+        d.open = open[key] === undefined ? d.hasAttribute('data-default') : open[key];
+        summary.addEventListener('click', function () { keepOpen(key, !d.open); });
+      });
+      if (!focus) return;
+      var find = function (key) { return Array.prototype.filter.call(box.querySelectorAll('[data-k]'), function (e) { return e.getAttribute('data-k') === key; })[0]; };
+      // a repeat that is offered no longer leaves the focus on the line that says why
+      var back = find(focus) || find(focus.replace(/^again:/, 'op:'));
+      if (back) back.focus({ preventScroll: true });
+    }
+
+    /* the frame */
+
+    document.title = S.nowDocTitle;
+    document.body.classList.add('nw-page');
+    var root = el('div', 'nw', document.body);
+    var top = el('header', 'nw-top', root);
+    var stamp = el('h1', null, top, S.nowDocTitle);
+    // The one list of projects: the way into each board, and behind one button the switches and billing of each.
+    var nav = el('nav', null, root);
+    nav.setAttribute('aria-label', S.nowProjects);
+    var links = el('ul', 'nw-links', nav);
+    links.id = 'nw-projects';
+    var settings = button('nw-btn', nav, S.nowSettings, function () {
+      keepOpen('settings', !open.settings);
+      showSettings();
+    });
+    settings.setAttribute('aria-controls', links.id);
+    function showSettings() {
+      settings.setAttribute('aria-expanded', String(!!open.settings));
+      links.classList.toggle('open', !!open.settings);
+    }
+    showSettings();
+    var projects = Object.create(null);
+    names.forEach(function (n) {
+      var li = el('li', null, links);
+      var a = el('a', 'nw-link', li);
+      a.href = '?b=' + encodeURIComponent(n);
+      projects[n] = { li: li, link: a, name: el('span', null, a, n), count: el('span', 'nw-count', a), set: el('div', 'nw-set', li) };
+    });
+    // The controls of each computer, filled by the overview and put into the computer's block.
+    var extras = Object.create(null);
+    function extraOf(key) { return extras[key] || (extras[key] = h('div', 'nw-extra')); }
+    var status = el('div', 'nw-status', root);
+    status.setAttribute('role', 'status');
+    var main = el('main', null, root);
+    function part(parent, id) {
+      var s = el('section', null, parent);
+      var head = el('h2', null, s);
+      head.id = id;
+      head.tabIndex = -1;
+      s.setAttribute('aria-labelledby', id);
+      return { box: s, head: head, body: el('div', null, s) };
+    }
+    var first = el('div', 'nw-first', main);
+    var mine = part(first, 'nw-mine');
+    var list = el('ul', 'nw-asks', mine.body);
+    var lostBox = el('div', 'nw-lost-box', mine.body);
+    var asides = el('div', null, mine.body);
+    var working = part(first, 'nw-working');
+    var blocks = Object.create(null);
+    var lines = el('div', null, working.box);
+    var byHand = el('p', 'nw-aside', working.box, S.nowByHand);
+    byHand.hidden = true;
+    var weekly = el('p', 'nw-meta ov-fact', null);
+    weekly.hidden = true;
+    working.box.insertBefore(weekly, working.body);
+    var overview = rmOverview(names, {
+      row: function (n, li) { projects[n].set.appendChild(li); },
+      computer: function (key, li) { if (key.charAt(0) !== ' ') extraOf(key).appendChild(li); },
+      lines: lines,
+      weekly: weekly
+    });
+    var second = el('div', 'nw-second', main);
+    var done = part(second, 'nw-done');
+    var next = part(second, 'nw-next');
+    var foot = el('footer', 'nw-foot', root);
+    foot.appendChild(rmButton(S.remoteLogout, false, rmLogout));
+    foot.appendChild(rmLogoutNote());
+
+    list.addEventListener('pointerdown', function () { pressed = true; });
+    ['pointerup', 'pointercancel'].forEach(function (type) { window.addEventListener(type, function () { pressed = false; }); });
+    // A plain click on a card leaves this screen: where it stood is kept for the way back.
+    root.addEventListener('click', function (e) {
+      var a = e.target.closest('a[data-open]');
+      if (!a || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      nowSession(NOW_BACK, '1');
+      nowSession(NOW_SCROLL, window.scrollY + ' ' + a.getAttribute('data-open'));
+    });
+
+    /* what he typed */
+
+    // Another tab writes the same store: it is read again before a change, so that only what changes here is written.
+    function freshDrafts() { drafts = nowRead(NOW_DRAFTS); }
+    // `question` null: the field of a step.
+    function typed(key, question, value) {
+      freshDrafts();
+      nowField(drafts[key] || (drafts[key] = { q: {} }), question, value);
+      nowKeep(drafts);
+    }
+    function hasText(row) {
+      return !!row.note.value.trim() || Object.keys(row.blocks).some(function (q) { return !!row.blocks[q].area.value.trim(); });
+    }
+    // What was sent for the card and still waits for the computer.
+    function pendingOf(key) { return (nowRead(NOW_SENT)[key] || []).filter(isPending); }
+    function isPending(e) { return !e.error && !e.unsure; }
+    // Empties the fields that hold what `waits` already carries; true when there was one.
+    function forgetSent(row, waits) {
+      var cleared = false;
+      var forget = function (area, text) {
+        if (!area || !text || area.value.trim() !== text) return;
+        area.value = '';
+        cleared = true;
+      };
+      waits.forEach(function (e) {
+        nowFielded(e).forEach(function (w) { forget(w.question === null ? row.note : row.blocks[w.question] && row.blocks[w.question].area, w.text); });
+      });
+      return cleared;
+    }
+    // A repeated move or edit would undo what was done on the card since: 'same' when the card still has what the operation
+    // replaces, 'changed' when not, '' when nobody can say (no card, no data of its board, an entry that does not hold it).
+    function cardSince(key, e) {
+      var cut = key.indexOf('/');
+      var b = boards.filter(function (x) { return x.folder === key.slice(0, cut); })[0];
+      var t = b && b.data && b.spoilt !== b.data && b.data.tickets.filter(function (x) { return x && x.id === key.slice(cut + 1); })[0];
+      if (!t || !t.owner || !e.base) return '';
+      return JSON.stringify(nowBase(e.op, e.body, t)) === JSON.stringify(e.base) ? 'same' : 'changed';
+    }
+    function replaces(e) { return e.op === 'move' || e.op === 'edit'; }
+    // Whether there is something to repeat: a picture alone cannot be sent again from here.
+    function canRepeat(key, e) { return !!e.unsure && (replaces(e) ? cardSince(key, e) === 'same' : nowWords(e).length > 0); }
+    function isOutdated(key, e) { return !!e.unsure && replaces(e) && cardSince(key, e) === 'changed'; }
+    // What to say of one operation.
+    function stateText(key, e) {
+      if (e.error) return [fmt('nowRefused', { error: nowReason(e.error) })].concat(nowSays(e) || []).join('\n');
+      var lost = e.unsure ? absent[e.opId] && (e.files || []).length : e.lost;
+      var what = [nowSays(e), e.unsure && !lost && (e.files || []).length ? S.fileWord : ''].filter(Boolean).join(' \u00b7 ');
+      var out = [];
+      if (busy[e.opId]) out.push(S.nowSending);
+      if (what) out.push(e.unsure ? fmt('nowUnsure', { text: what }) : fmt('nowSentText', { text: what }));
+      if (canRepeat(key, e)) out.push(S.nowAgain);
+      if (isOutdated(key, e)) out.push(S.nowChanged);
+      if (lost) out.push(nowCount(S.nowNoFiles, lost, {}));
+      if (failed[e.opId]) out.push(failed[e.opId]);
+      return out.join('\n');
+    }
+    // One operation of the card `key` with its words, a repeat of exactly that operation, and the way to delete it.
+    function entryBox(parent, key, e) {
+      var line = el('p', 'nw-state nw-text', parent, stateText(key, e));
+      line.tabIndex = -1;
+      line.setAttribute('data-k', 'op:' + e.opId);
+      if (isPending(e) || busy[e.opId]) return;
+      var actions = el('div', 'nw-actions', parent);
+      var add = function (label, what, fn) {
+        var b = button('nw-btn', actions, label, fn);
+        b.setAttribute('data-k', what + ':' + e.opId);
+        b.setAttribute('aria-label', label + ': ' + (nowSays(e) || S.fileWord));
+      };
+      if (canRepeat(key, e)) add(S.nowRepeat, 'again', function () { deliver(key, e, true); });
+      add(S.nowForget, 'forget', function () { forgetEntry(key, e); });
+    }
+
+    // The write of a repeated move or edit, after a look at the card as it is now: what stands here may be a minute old.
+    // Resolves with null when it may not go any more.
+    function putIfSame(folder, key, e) {
+      var b = boards.filter(function (x) { return x.folder === folder; })[0];
+      return rmFetchData(folder).then(function (d) {
+        if (d) b.data = d;
+        settle(b);
+        paint();
+        var waits = (nowRead(NOW_SENT)[key] || []).some(function (x) { return x.opId === e.opId && x.unsure; });
+        return waits && canRepeat(key, e) ? nowPut(folder, e.op, e.body, e.opId) : null;
+      }, function (err) { return { ok: false, error: rmFailText(err) }; });
+    }
+
+    // Writes an entry of the list into the inbox under its id: a new one from the fields, or (`again`) one that stood there.
+    function deliver(key, e, again) {
+      var row = rows[key];
+      if (busy[e.opId] || (row && row.sending)) return;
+      var folder = key.slice(0, key.indexOf('/'));
+      var focus = function (line) { if (line) line.focus({ preventScroll: true }); };
+      busy[e.opId] = true;
+      delete failed[e.opId];
+      if (row) {
+        row.sending = true;
+        row.msg = S.nowSending;
+      }
+      paint();
+      // the button is off now: the focus goes to the line that says how it went
+      focus(row ? row.result : lostBox.querySelector('[data-k="op:' + e.opId + '"]'));
+      (again && replaces(e) ? putIfSame(folder, key, e) : nowPut(folder, e.op, e.body, e.opId)).then(function (res) {
+        delete busy[e.opId];
+        if (row) {
+          row.sending = false;
+          row.msg = '';
+        }
+        if (!res) {
+          var at = document.activeElement;
+          var held = at === document.body || (row && at === row.result) || at.getAttribute('data-k') === 'op:' + e.opId;
+          paint();
+          if (held) focus(mine.body.querySelector('[data-k="op:' + e.opId + '"]') || (rows[key] ? rows[key].toggle : mine.head));
+          return;
+        }
+        if (res.ok) {
+          // the pictures it began with went along only when it was that try that arrived
+          nowSent(folder, e.opId, e.op, e.body, res.there ? 0 : (e.files || []).length);
+          freshDrafts();
+          // what he typed after the send started stays
+          if (row) {
+            forgetSent(row, [e]);
+            row.told = S.nowTold;
+          }
+        } else {
+          var why = fmt('failedPrefix', { error: res.error });
+          if (row) row.msg = why;
+          else failed[e.opId] = why;
+        }
+        paint();
+      });
+    }
+
+    function dropEntries(key, opIds) {
+      var sent = nowRead(NOW_SENT);
+      if (!sent[key]) return;
+      sent[key] = sent[key].filter(function (e) { return opIds.indexOf(e.opId) === -1; });
+      if (!sent[key].length) delete sent[key];
+      nowWrite(NOW_SENT, sent);
+    }
+
+    // He needs that operation no longer. The same words in the field of a row are his to erase.
+    function forgetEntry(key, e) {
+      dropEntries(key, [e.opId]);
+      if (rows[key]) rows[key].msg = '';
+      else {
+        freshDrafts();
+        nowTaken(drafts[key], nowFielded(e));
+        nowKeep(drafts);
+      }
+      paint();
+      (rows[key] ? rows[key].toggle : mine.head).focus({ preventScroll: true });
+    }
+
+    /* one case that waits for him */
+
+    function buildRow(key) {
+      var row = { key: key, blocks: Object.create(null), sending: false, msg: '', told: '' };
+      var id = 'nw-more-' + (++count);
+      row.li = h('li', 'nw-ask');
+      row.li.setAttribute('data-row', key);
+      row.where = el('p', 'nw-where', row.li);
+      row.link = el('a', 'nw-title', el('h3', null, row.li));
+      row.head = el('p', 'nw-do', row.li);
+      row.brief = el('p', 'nw-state nw-text nw-sent', row.li);
+      row.toggle = button('nw-toggle', row.li, '', function () {
+        keepOpen(key, row.more.hidden);
+        row.more.hidden = !row.more.hidden;
+        row.toggle.setAttribute('aria-expanded', String(!row.more.hidden));
+      });
+      row.toggle.setAttribute('aria-controls', id);
+      row.more = el('div', 'nw-more', row.li);
+      row.more.id = id;
+      row.gone = el('p', 'nw-state', row.more, S.nowGone);
+      row.own = el('div', 'nw-own', row.more);
+      row.about = el('div', null, row.more);
+      row.declined = el('p', 'nw-meta', row.more, S.declinedReply);
+      row.questions = el('div', 'nw-questions', row.more);
+      row.said = el('p', 'nw-state nw-text', row.more);
+      row.note = el('textarea', null, row.more);
+      row.note.rows = 2;
+      row.note.placeholder = S.nowStepField;
+      row.note.value = (drafts[key] && drafts[key].note) || '';
+      row.note.addEventListener('input', function () { typed(key, null, row.note.value); });
+      var actions = el('div', 'nw-actions', row.more);
+      row.send = button('nw-btn nw-primary', actions, S.nowSend, function () { submit(row, false); });
+      row.finish = button('nw-btn', actions, S.moveOwnerToReady, function () { submit(row, true); });
+      row.moved = el('p', 'nw-state', row.more);
+      row.result = el('p', 'nw-msg nw-text', row.more);
+      row.result.setAttribute('role', 'status');
+      row.result.tabIndex = -1;
+      row.agent = el('div', null, row.more);
+      row.whole = el('a', 'nw-link', row.more, S.nowWhole);
+      return row;
+    }
+
+    function buildBlock(row, question) {
+      var block = { area: h('textarea'), choices: nowChoices(question), gone: false };
+      block.el = h('div', 'nw-q');
+      block.lead = el('p', 'nw-text', block.el);
+      block.ready = el('div', 'nw-ready', block.el);
+      block.ready.setAttribute('role', 'group');
+      block.ready.setAttribute('aria-label', S.nowChoicesLabel);
+      var choices = block.choices ? block.choices.list : [];
+      choices.forEach(function (choice) {
+        button('nw-btn nw-choice', block.ready, choice, function () {
+          var had = block.area.value.trim();
+          // it only fills the field, and never over his own words
+          block.area.value = !had || choices.indexOf(had) !== -1 ? choice : had + '\n' + choice;
+          typed(row.key, question, block.area.value);
+        });
+      });
+      block.el.appendChild(block.area);
+      block.area.rows = 2;
+      block.area.placeholder = S.yourAnswer;
+      block.area.setAttribute('aria-label', S.yourAnswer + ': ' + question);
+      block.area.value = (drafts[row.key] && drafts[row.key].q[question]) || '';
+      block.area.addEventListener('input', function () { typed(row.key, question, block.area.value); });
+      block.state = el('p', 'nw-state nw-text', block.el);
+      block.lost = el('p', 'nw-state', block.el, S.nowGoneQuestion);
+      return block;
+    }
+
+    // The operations of the row that ask something of him: not known to have arrived, or refused with words that no field took back.
+    function paintOwn(row, sent) {
+      var own = sent.filter(function (e) { return !isPending(e) && !e.back && !busy[e.opId]; });
+      swap(row.own, function (box) { own.forEach(function (e) { entryBox(box, row.key, e); }); });
+      return own;
+    }
+
+    function paintRow(row, item, sent) {
+      var t = item.t;
+      row.item = item;
+      row.isGone = false;
+      row.gone.hidden = true;
+      var answer = item.kind === 'answer';
+      var questions = answer ? t.questions : [];
+      var age = isNaN(item.since) ? '' : fmt('nowWaits', { age: ageText(Date.now() - item.since) });
+      setText(row.where, [item.project, answer ? S.nowQuestion : S.nowStep, age, t.id].filter(Boolean).join(' \u00b7 '));
+      setText(row.link, t.owner.title);
+      linkTo(row.link, item);
+      linkTo(row.whole, item);
+      row.whole.setAttribute('aria-label', S.nowWhole + ': ' + t.owner.title);
+      var head;
+      var split = null;
+      if (answer) {
+        var c = nowChoices(questions[0]);
+        split = nowSplit((c && c.lead) || questions[0]);
+        head = split.head;
+      } else {
+        var step = stepsOf(t).filter(function (x) { return x.status !== 'done'; })[0];
+        head = (t.waitsFor && t.waitsFor.text) || (step ? step.text : S.nowDecide);
+      }
+      setText(row.head, head);
+      var own = paintOwn(row, sent);
+      var isOpen = open[row.key];
+      if (isOpen === undefined) {
+        isOpen = !!drafts[row.key] || own.length > 0;
+        // open because of his words: it stays so when he erases them
+        if (isOpen) keepOpen(row.key, true);
+      }
+      row.more.hidden = !isOpen;
+      row.toggle.setAttribute('aria-expanded', String(isOpen));
+      swap(row.about, function (box) {
+        el('h4', null, box, S.nowAbout);
+        el('p', 'nw-text', box, t.owner.summary);
+      });
+      row.declined.hidden = !t.declined;
+
+      var moved = sent.filter(function (e) { return e.op === 'move' && isPending(e); })[0];
+      var answered = Object.create(null);
+      var said = [];
+      var errors = [];
+      sent.forEach(function (e) {
+        if (e.error) {
+          // an answer to a question the card no longer asks is said below, with its words
+          if (e.back && asksAll(e, questions)) errors.push(fmt('nowRefused', { error: nowReason(e.error) }));
+          return;
+        }
+        if (e.unsure) return;
+        if (e.op === 'say') {
+          (e.body.answers || []).forEach(function (a) { answered[a.question] = a.answer; });
+          if (e.body.text) said.push(fmt('nowSentText', { text: e.body.text }));
+        } else if (e.op !== 'move') said.push(fmt('nowSentText', { text: nowSays(e) }));
+        if (e.lost) said.push(nowCount(S.nowNoFiles, e.lost, {}));
+      });
+      var fields = 0;
+      questions.forEach(function (q, i) {
+        var block = row.blocks[q] || (row.blocks[q] = buildBlock(row, q));
+        block.gone = false;
+        if (block.el.parentNode !== row.questions) row.questions.appendChild(block.el);
+        show(block.lead, i === 0 ? split.rest : (block.choices && block.choices.lead) || q);
+        var sentAnswer = answered[q];
+        show(block.state, sentAnswer === undefined ? '' : fmt('nowSentText', { text: sentAnswer }));
+        block.area.hidden = sentAnswer !== undefined || !!moved;
+        block.ready.hidden = block.area.hidden || !block.choices;
+        block.lost.hidden = true;
+        if (!block.area.hidden) fields++;
+      });
+      // A question that left the card: its field stays while he is in it, then his words stand in the list below.
+      Object.keys(row.blocks).forEach(function (q) {
+        if (questions.indexOf(q) !== -1) return;
+        var block = row.blocks[q];
+        if (document.activeElement === block.area) {
+          block.gone = true;
+          block.ready.hidden = true;
+          setText(block.lost, isUnsure(sent, q, block.area.value) ? S.nowUnsureGone : S.nowGoneQuestion + (block.area.value.trim() ? ' ' + S.nowKept : ''));
+          block.lost.hidden = false;
+          return;
+        }
+        block.el.remove();
+        delete row.blocks[q];
+      });
+      show(row.said, said.join('\n'));
+      var stepField = !answer || !!row.note.value.trim() || document.activeElement === row.note;
+      row.note.hidden = !stepField || !!moved;
+      row.note.setAttribute('aria-label', S.nowStepField + ': ' + t.owner.title);
+      row.send.hidden = !!moved || (answer && !fields && row.note.hidden);
+      row.finish.hidden = !!moved || answer;
+      row.send.disabled = row.finish.disabled = row.sending;
+      show(row.moved, moved ? fmt('nowSentText', { text: nowMoveName(moved.body.status) }) : '');
+      setText(row.result, row.msg || errors.join('\n') || (sent.some(isPending) ? row.told : ''));
+      // the folded row says it too, so that a sent or refused answer never looks unanswered
+      var sentAnswers = questions.map(function (q) { return answered[q]; }).filter(Boolean).map(function (a) { return fmt('nowSentText', { text: a }); });
+      show(row.brief, errors.concat(own.map(function (e) { return stateText(row.key, e); }), sentAnswers, said, moved ? [row.moved.textContent] : []).join('\n'));
+      var asks = errors.length + own.length > 0;
+      row.brief.classList.toggle('open', asks);
+      // an answer that is sent asks for nothing more; what did not arrive asks for another try
+      var quiet = !asks && (!!moved || (answer ? !fields : sent.some(function (e) { return e.op === 'say' && isPending(e); })));
+      var again = errors.length > 0 || own.some(function (e) { return !isOutdated(row.key, e); });
+      var label = again ? S.nowRetry : quiet ? S.nowShow : answer ? S.nowAnswer : S.nowOpen;
+      setText(row.toggle, label);
+      row.toggle.setAttribute('aria-label', label + ': ' + t.owner.title);
+      row.toggle.classList.toggle('quiet', quiet);
+      var messages = nowMessages(t, item.notes);
+      swap(row.agent, function (box) {
+        if (!messages.length) return;
+        var d = fold('agent:' + row.key, fmt('nowAgent', { n: messages.length }), box);
+        var short = messages.reduce(function (n, e) { return n + e.text.length; }, 0) <= 600;
+        if (short || (!answer && !(t.waitsFor && t.waitsFor.text))) d.setAttribute('data-default', '');
+        messages.forEach(function (e) {
+          el('p', 'nw-meta', d, historyStamp(e));
+          el('p', 'nw-text nw-message', d, e.text);
+        });
+      });
+    }
+
+    function asksAll(e, questions) {
+      return nowWords(e).every(function (w) { return w.question === null || questions.indexOf(w.question) !== -1; });
+    }
+    // Whether an operation that is not known to have arrived holds these words.
+    function isUnsure(sent, question, text) {
+      return sent.some(function (e) { return e.unsure && nowHas(nowFielded(e), question, text); });
+    }
+
+    // `broken`: its board cannot be shown now, which says nothing about the case.
+    function markGone(row, broken) {
+      row.isGone = true;
+      var sent = nowRead(NOW_SENT)[row.key] || [];
+      var own = paintOwn(row, sent);
+      if (own.length) show(row.brief, own.map(function (e) { return stateText(row.key, e); }).join('\n'));
+      setText(row.gone, sent.some(function (e) { return e.unsure; }) ? S.nowUnsureGone : S.nowGone + (hasText(row) ? ' ' + S.nowKept : ''));
+      row.gone.hidden = broken;
+      row.send.disabled = row.finish.disabled = true;
+    }
+
+    function submit(row, finish) {
+      if (row.sending || row.isGone) return;
+      // Another tab may have sent it already: what still waits for the computer is not sent twice.
+      var waits = pendingOf(row.key);
+      if (finish && waits.some(function (e) { return e.op === 'move'; })) return paint();
+      if (forgetSent(row, waits) && !finish && !hasText(row)) return paint();
+      var t = row.item.t;
+      var folder = row.item.folder;
+      var op = 'say';
+      var body = { id: t.id };
+      var note = row.note.hidden ? '' : row.note.value.trim();
+      var missing = '';
+      if (finish) {
+        // the main move of the card dialog for a card that waits for him
+        op = 'move';
+        body.status = Object.keys(MOVES.owner)[0];
+        if (note) body.note = note;
+      } else {
+        // as the dialog's say: every filled answer field, and the comment
+        var answer = row.item.kind === 'answer';
+        var answers = [];
+        (answer ? t.questions : []).forEach(function (q) {
+          var block = row.blocks[q];
+          var text = block && !block.area.hidden ? block.area.value.trim() : '';
+          if (!text) return;
+          answers.push({ question: q, answer: text });
+        });
+        if (answers.length) body.answers = answers;
+        if (note) body.text = note;
+        if (!answers.length && !note) missing = answer ? S.typeAnswer : S.typeComment;
+      }
+      if (missing) {
+        row.msg = missing;
+        paint();
+        return;
+      }
+      deliver(row.key, nowStart(folder, op, body, [], t));
+    }
+
+    // What the computer refused is in the draft again: it comes back into a field that is empty.
+    function restoreRefused(refused) {
+      refused.forEach(function (r) {
+        var row = rows[r.key];
+        if (!row) return;
+        nowFielded(r.entry).forEach(function (w) {
+          var area = w.question === null ? row.note : row.blocks[w.question] && row.blocks[w.question].area;
+          if (area && !area.value.trim() && drafts[r.key]) area.value = nowField(drafts[r.key], w.question);
+        });
+        row.msg = '';
+      });
+    }
+
+    /* the parts */
+
+    // A heading says "none" only when every board is here; with one that failed it says that the count is partial.
+    function headText(views, count, said, some, none) {
+      var text = count ? said : views.some(function (v) { return v.missing; }) ? some : none;
+      return views.some(function (v) { return v.failed; }) ? text + S.nowPartial : text;
+    }
+
+    function paintTop(views, signs) {
+      var times = [];
+      boards.forEach(function (b) {
+        var alive = rm.alive[b.folder] && rm.alive[b.folder].json;
+        if (b.data) times.push(Date.parse(b.data.generatedAt));
+        if (alive) times.push(Date.parse(alive.at));
+      });
+      signs.forEach(function (sign) { times.push(sign.at); });
+      var latest = Math.max.apply(null, times.filter(function (at) { return !isNaN(at); }));
+      if (isFinite(latest)) {
+        var at = new Date(latest);
+        setText(stamp, fmt('nowStamp', { date: at.toLocaleDateString(REMOTE.locale, { day: 'numeric', month: 'long' }), time: pad(at.getHours()) + ':' + pad(at.getMinutes()) }));
+      }
+      views.forEach(function (v) {
+        var p = projects[v.folder];
+        var waits = v.cases.filter(function (c) { return c.kind !== 'other'; }).length;
+        setText(p.name, v.title);
+        show(p.count, waits ? String(waits) : '');
+        if (waits) p.link.setAttribute('aria-label', fmt('nowBoardWaits', { board: v.title, n: waits }));
+        else p.link.removeAttribute('aria-label');
+      });
+      swap(status, function (box) {
+        boards.forEach(function (b, i) {
+          if (b.error) el('p', null, box, fmt('nowFailed', { board: views[i].title, why: b.error }));
+          else if (!b.done) el('p', null, box, fmt('nowLoading', { board: views[i].title }));
+          else if (views[i].broken) el('p', null, box, fmt('nowFailed', { board: views[i].title, why: views[i].broken }));
+        });
+      });
+    }
+
+    // His words that have no field: the card stopped waiting or asks something else. From the drafts and from what the
+    // computer refused, only for boards whose data is here; `cases` are the cards that wait for him. The operations of a card
+    // without a row stand apart, each by itself: nobody can say yet of a cut off one that it did not arrive.
+    function lostWords(views, cases, sent) {
+      var waiting = Object.create(null);
+      cases.forEach(function (c) { waiting[c.folder + '/' + c.t.id] = c; });
+      var keys = Object.keys(drafts);
+      Object.keys(sent).forEach(function (key) { if (keys.indexOf(key) === -1) keys.push(key); });
+      var out = [];
+      keys.sort().forEach(function (key) {
+        var cut = key.indexOf('/');
+        var board = boards.filter(function (b) { return b.folder === key.slice(0, cut); })[0];
+        // a row that says itself that the case is gone still holds its fields
+        if (!board || !board.data || views.some(function (v) { return v.folder === board.folder && v.broken; }) || (rows[key] && rows[key].isGone)) return;
+        var item = waiting[key];
+        var asked = item && item.kind === 'answer' ? item.t.questions : [];
+        var list = sent[key] || [];
+        var lost = { key: key, folder: board.folder, id: key.slice(cut + 1), data: board.data, waits: !!item, words: [], opIds: [], error: '' };
+        var add = function (question, text) {
+          if (text && !nowHas(lost.words, question, text)) lost.words.push({ question: question, text: text });
+        };
+        var draft = drafts[key];
+        if (draft) {
+          Object.keys(draft.q).forEach(function (q) { if (asked.indexOf(q) === -1 && !isUnsure(list, q, draft.q[q])) add(q, draft.q[q]); });
+          if (!item && !isUnsure(list, null, draft.note || '')) add(null, draft.note);
+        }
+        list.forEach(function (e) {
+          // in a row it is said there
+          if (!e.error || (item && (!e.back || asksAll(e, asked)))) return;
+          lost.opIds.push(e.opId);
+          lost.error = e.error;
+          nowWords(e).forEach(function (w) { if (!item || (w.question !== null && asked.indexOf(w.question) === -1)) add(w.question, w.text); });
+        });
+        if (lost.words.length || lost.opIds.length) out.push(lost);
+        if (item) return;
+        list.forEach(function (e) {
+          if (!e.error) out.push({ key: key, folder: board.folder, id: lost.id, data: board.data, entry: e, opIds: [e.opId] });
+        });
+      });
+      return out;
+    }
+
+    // He needs those words no longer.
+    function dismiss(lost) {
+      freshDrafts();
+      nowTaken(drafts[lost.key], lost.words);
+      nowKeep(drafts);
+      dropEntries(lost.key, lost.opIds);
+      paint();
+    }
+
+    function paintLost(views, lost) {
+      var groups = [['data-lost', S.nowLostHead], ['data-unsure', S.nowUnsureHead], ['data-sent', S.nowSentHead]];
+      swap(lostBox, function (box) {
+        groups.forEach(function (group, i) {
+          var some = lost.filter(function (l) { return i === (!l.entry ? 0 : l.entry.unsure ? 1 : 2); });
+          if (some.length) el('h3', null, box, group[1]);
+          some.forEach(function (l) { on(l.folder, function () { paintArticle(views, l, group[0], box); }); });
+        });
+      });
+    }
+
+    function paintArticle(views, l, mark, box) {
+      var art = el('article', 'nw-lost', box);
+      art.setAttribute(mark, l.key);
+      // a new refusal with the same words still has to reach the button
+      art.setAttribute('data-ops', l.opIds.join(' '));
+      var t = l.data.tickets.filter(function (x) { return x && x.id === l.id; })[0];
+      var view = views.filter(function (v) { return v.folder === l.folder; })[0];
+      el('p', 'nw-where', art, view.title + ' \u00b7 ' + l.id);
+      if (t && t.owner) cardLink({ folder: l.folder, t: t }, 'nw-title', art, t.owner.title);
+      if (!l.entry) el('p', 'nw-state', art, l.opIds.length ? fmt('nowRefused', { error: nowReason(l.error) }) : (l.waits ? S.nowGoneQuestion : S.nowGone) + ' ' + S.nowKept);
+      (l.entry ? nowWords(l.entry) : l.words).forEach(function (w) {
+        if (w.question) el('p', 'nw-meta', art, w.question);
+        if (!l.entry) el('p', 'nw-text', art, w.text);
+      });
+      if (l.entry) entryBox(art, l.key, l.entry);
+      else button('nw-btn', art, S.nowDismiss, function () { dismiss(l); }).setAttribute('data-k', 'drop:' + l.key);
+    }
+
+    function paintMine(views) {
+      var cases = [];
+      var others = [];
+      var parked = [];
+      views.forEach(function (v) {
+        v.cases.forEach(function (c) { (c.kind === 'other' ? others : cases).push(c); });
+        parked = parked.concat(v.parked);
+      });
+      cases.sort(function (a, b) { return (b.kind === 'answer') - (a.kind === 'answer') || (a.since || 0) - (b.since || 0); });
+      setText(mine.head, headText(views, cases.length, cases.length ? nowCount(S.nowMine, cases.length) : '', S.nowMineSome, S.nowMineNone));
+      var sent = nowRead(NOW_SENT);
+      var active = document.activeElement;
+      // the row in use stays where it is on the screen and in the list
+      var used = list.contains(active) ? active.closest('.nw-ask') : null;
+      // after a send the focus rests on the line that says so: with nothing left to write he is done with that row
+      if (used) {
+        var usedRow = rows[used.getAttribute('data-row')];
+        if (active === usedRow.result && !hasText(usedRow)) used = null;
+      }
+      var was = used ? used.getBoundingClientRect().top : 0;
+      var wanted = cases.map(function (c) {
+        var key = c.folder + '/' + c.t.id;
+        var row = rows[key] || (rows[key] = buildRow(key));
+        on(c.folder, function () { paintRow(row, c, sent[key] || []); });
+        return row.li;
+      });
+      Object.keys(rows).forEach(function (key) {
+        var row = rows[key];
+        if (wanted.indexOf(row.li) !== -1) return;
+        // it stays while he is in it or a send from it runs; his words are listed below afterwards
+        if (row.li === used || row.sending) return markGone(row, views.some(function (v) { return v.folder === row.item.folder && v.broken; }));
+        var held = row.li.contains(document.activeElement);
+        row.li.remove();
+        delete rows[key];
+        if (held) mine.head.focus({ preventScroll: true });
+      });
+      wanted.forEach(function (li, i) {
+        if (used || pressed) {
+          if (li.parentNode !== list) list.appendChild(li);
+        } else if (list.children[i] !== li) list.insertBefore(li, list.children[i] || null);
+      });
+      if (used && used.isConnected) window.scrollBy(0, used.getBoundingClientRect().top - was);
+      paintLost(views, lostWords(views, cases, sent));
+      swap(asides, function (box) {
+        others.forEach(function (c) {
+          var p = el('p', 'nw-aside', box, fmt('nowOther', { age: isNaN(c.since) ? '' : ageText(Date.now() - c.since) }) + ' ');
+          on(c.folder, function () { cardLink(c, 'nw-link', p, ((c.t.waitsFor && c.t.waitsFor.text) || c.t.owner.title) + ' \u00b7 ' + c.project + ' ' + c.t.id); });
+        });
+        if (!parked.length) return;
+        var p = el('p', 'nw-aside', box, S.nowParked + ' ');
+        parked.forEach(function (c) { on(c.folder, function () { cardLink(c, 'nw-link', p, c.t.owner.title + ' (' + c.project + ') ' + c.t.id); }); });
+      });
+    }
+
+    // The computers: those with a sign of their own, those known only from their boards, and the boards no sign names.
+    function computersOf(views, signs) {
+      var owners = pcOwners(signs);
+      var pcs = signs.map(function (s) {
+        return { key: s.computer, name: s.name, system: s.system, signed: true, on: pcOn(s), at: s.at, repos: s.projects.map(function (p) { return p.repo; }).filter(Boolean), boards: [] };
+      });
+      var unknown = { name: S.pcUnknown, system: '', on: true, repos: [], boards: [], unknown: true };
+      views.forEach(function (v) { on(v.folder, function () {
+        var own = owners[v.folder];
+        var entry = rm.alive[v.folder];
+        var host = entry && entry.json && entry.json.package && typeof entry.json.package.computer === 'string' ? entry.json.package.computer.slice(0, 63) : '';
+        var pc = own ? pcs.filter(function (c) { return c.key === own.sign.computer; })[0] : null;
+        if (!pc && host) {
+          pc = pcs.filter(function (c) { return pcHosts(host, c.key); })[0];
+          if (!pc) pcs.push(pc = { key: pcKey(host), name: host, system: '', on: false, at: Date.parse(entry.json.at), repos: [], boards: [] });
+          if (!pc.signed && aliveView(entry).kind === 'ok') pc.on = true;
+        }
+        (pc || unknown).boards.push({ view: v, repo: own ? own.project.repo : '' });
+      }); });
+      return { pcs: pcs, unknown: unknown };
+    }
+
+    function runningOf(pc) {
+      return pc.boards.filter(function (b) { return pc.on && !!b.view.work.running; });
+    }
+
+    // Draws what a computer does into `art`; true when it holds cards in progress without automatic work.
+    function computerBlock(art, pc) {
+      var running = runningOf(pc);
+      var now = Date.now();
+      var head = el('header', null, art);
+      var name = el('h3', null, head);
+      el('span', 'nw-dot', name).setAttribute('aria-hidden', 'true');
+      name.appendChild(document.createTextNode(pc.name));
+      if (!pc.unknown) {
+        el('span', 'nw-word', head, !pc.on ? fmt('nowSilent', { time: isNaN(pc.at) ? '--:--' : aliveClock(pc.at) }) : running.length ? S.nowWorks : S.nowIdle);
+        var repos = [];
+        pc.repos.forEach(function (r) {
+          var short = r.split('/')[1];
+          if (repos.indexOf(short) === -1) repos.push(short);
+        });
+        var unnamed = pc.boards.filter(function (b) { return !b.repo; }).map(function (b) { return b.view.title; });
+        el('p', 'nw-meta', art, [S.nowSystem[pc.system] || pc.system || S.nowSystemUnknown, repos.length ? fmt('nowRepos', { list: repos.join(', ') }) : '',
+          unnamed.length ? fmt('nowNamed', { list: unnamed.join(', ') }) : ''].filter(Boolean).join(' \u00b7 '));
+        var may = nowMayTake(pc);
+        if (may.length) el('p', 'nw-meta', art, fmt('nowTakes', { list: may.join(', ') }));
+      }
+      var since = function (item) { return isNaN(item.since) ? '' : fmt('nowSince', { time: aliveClock(item.since) }); };
+      running.forEach(function (b) {
+        var v = b.view;
+        var from = Date.parse(v.work.running.since);
+        var p = el('p', 'nw-run', art);
+        el('strong', null, p, v.title);
+        if (!isNaN(from)) p.appendChild(document.createTextNode(': ' + fmt('nowRunSince', { time: aliveClock(from), age: ageText(now - from) })));
+        taskList(art, v.working.slice().sort(function (x, y) { return y.since - x.since; }), 3, 'run:' + v.folder, since);
+      });
+      if (!running.length && pc.boards.length && !pc.unknown) {
+        var ended = pc.boards.map(function (b) { return b.view.work.last && Date.parse(b.view.work.last.ended); }).filter(function (v) { return v > 0; });
+        var ready = pc.boards.reduce(function (n, b) { return n + b.view.ready.length; }, 0);
+        var ideas = pc.boards.reduce(function (n, b) { return n + b.view.ideas; }, 0);
+        var missing = pc.boards.some(function (b) { return b.view.missing; });
+        el('p', 'nw-run', art, [ended.length ? fmt('nowLast', { time: aliveClock(Math.max.apply(null, ended)) }) : '',
+          ready ? fmt('nowReadyCount', { n: ready }) : missing ? '' : ideas ? fmt('nowNoReadyIdeas', { n: ideas }) : S.nowNoReady].filter(Boolean).join(' '));
+      }
+      // A board without a running session proves nothing about a session run by hand: its cards are not called stopped.
+      var rest = pc.boards.filter(function (b) { return running.indexOf(b) === -1 && b.view.working.length > 0; });
+      var halted = rest.reduce(function (all, b) { return all.concat(b.view.working); }, []).sort(function (x, y) { return x.since - y.since; });
+      if (!halted.length) return;
+      var div = el('div', 'nw-halted', art);
+      el('h4', null, div, fmt('nowStale', { n: halted.length }));
+      el('p', 'nw-meta', div, S.nowByHand);
+      rest.forEach(function (b) {
+        if (b.view.work.enabled !== true || b.view.work.on === false) el('p', 'nw-meta', div, fmt('nowWorkOff', { board: b.view.title }));
+      });
+      taskList(div, halted, 5, 'halted:' + (pc.key || ''), since);
+    }
+
+    function paintWorking(views, signs) {
+      var all = computersOf(views, signs);
+      var pcs = all.pcs;
+      var busy = pcs.filter(function (pc) { return runningOf(pc).length > 0; });
+      var silent = pcs.filter(function (pc) { return !pc.on; }).length;
+      var idle = pcs.length - busy.length - silent;
+      setText(working.head, !pcs.length ? S.nowPcNone : nowCount(S.nowPcHead, busy.length, { all: pcs.length }) +
+        (idle ? nowCount(S.nowIdleTail, idle) : '') + (silent ? fmt('nowSilentTail', { n: silent }) : ''));
+      var drawn = busy.concat(pcs.filter(function (pc) { return busy.indexOf(pc) === -1; }));
+      if (all.unknown.boards.some(function (b) { return b.view.work.running || b.view.working.length; })) drawn.push(all.unknown);
+      var wanted = drawn.map(function (pc) {
+        var key = pc.key || ' unknown';
+        var block = blocks[key];
+        if (!block) {
+          block = blocks[key] = { art: h('article') };
+          block.main = el('div', null, block.art);
+          if (pc.key) block.art.appendChild(extraOf(pc.key));
+        }
+        block.art.className = 'nw-pc ' + (runningOf(pc).length ? 'on' : 'off');
+        swap(block.main, function (box) { computerBlock(box, pc); });
+        return block.art;
+      });
+      var used = working.body.contains(document.activeElement);
+      Array.prototype.slice.call(working.body.children).forEach(function (art) {
+        if (wanted.indexOf(art) === -1 && !art.contains(document.activeElement)) art.remove();
+      });
+      wanted.forEach(function (art, i) {
+        if (used) {
+          if (art.parentNode !== working.body) working.body.appendChild(art);
+        } else if (working.body.children[i] !== art) working.body.insertBefore(art, working.body.children[i] || null);
+      });
+      byHand.hidden = !drawn.length || !!working.body.querySelector('.nw-halted');
+    }
+
+    function paintDone(views) {
+      var all = views.reduce(function (list, v) { return list.concat(v.done); }, []).sort(function (a, b) { return b.since - a.since; });
+      var upkeep = all.filter(function (c) { return on(c.folder, function () { return nowUpkeep(c.folder, c.t); }); });
+      var product = all.filter(function (c) { return upkeep.indexOf(c) === -1; });
+      var time = function (c) {
+        var past = c.t.history[c.t.history.length - 1];
+        return past && past.at ? hhmm(past.at) : '';
+      };
+      var where = function (c) { return [c.project, time(c)].filter(Boolean).join(', '); };
+      setText(done.head, headText(views, product.length, product.length ? nowCount(S.nowDone, product.length) : '', S.nowDoneSome, S.nowDoneNone));
+      swap(done.body, function (box) {
+        if (upkeep.length) el('p', 'nw-meta', box, fmt('nowUpkeep', { n: upkeep.length }) + (product.length ? ' ' + S.nowNewest : ''));
+        var ul = el('ul', 'nw-tasks', box);
+        product.slice(0, 6).forEach(function (c) { on(c.folder, function () { ul.appendChild(taskRow(c, where(c))); }); });
+        var folds = el('div', 'nw-folds', box);
+        views.forEach(function (v) {
+          var items = product.filter(function (c) { return c.folder === v.folder; });
+          if (items.length) taskList(fold('done:' + v.folder, v.title + ': ' + items.length, folds), items, items.length, '', time);
+        });
+        if (upkeep.length) taskList(fold('done-upkeep', fmt('nowUpkeepFold', { n: upkeep.length }), folds), upkeep, upkeep.length, '', where);
+      });
+    }
+
+    function paintNext(views, signs) {
+      var all = computersOf(views, signs).pcs;
+      var computer = function (folder) {
+        return all.filter(function (pc) { return pc.boards.some(function (b) { return b.view.folder === folder; }); })[0];
+      };
+      var groups = views.filter(function (v) { return v.ready.length > 0; }).sort(function (a, b) { return b.free.length - a.free.length; });
+      var free = groups.reduce(function (n, v) { return n + v.free.length; }, 0);
+      var blocked = groups.reduce(function (n, v) { return n + v.ready.length - v.free.length; }, 0);
+      setText(next.head, headText(views, free, free ? nowCount(S.nowNext, free) : '', S.nowNextSome, S.nowNextNone));
+      swap(next.body, function (box) {
+        el('p', 'nw-meta', box, [free ? S.nowNextOrder : '', blocked ? nowCount(S.nowBlockedRest, blocked) : ''].filter(Boolean).join(' '));
+        groups.filter(function (v) { return v.free.length > 0; }).forEach(function (v) {
+          var group = el('div', 'nw-group', box);
+          var head = el('h3', null, group, v.title + ' ');
+          el('span', 'nw-meta', head, String(v.free.length));
+          var pc = computer(v.folder);
+          var waits = v.ready.length - v.free.length;
+          el('p', 'nw-meta', group, [v.work.enabled !== true || v.work.on === false ? S.nowWontStart : pc ? fmt('nowOnPc', { name: pc.name }) : '',
+            waits ? nowCount(S.nowBlocked, waits) : ''].filter(Boolean).join(' \u00b7 '));
+          taskList(group, v.free, 2, 'next:' + v.folder, function (c) { return c.t.priority === 'high' ? S.nowUrgent : ''; });
+        });
+      });
+    }
+
+    function paint() {
+      try { paintAll(); } catch (e) {
+        var b = boards.filter(function (x) { return x.folder === e.nowFolder && x.spoilt !== x.data; })[0];
+        if (!b) throw e;
+        console.warn(e.error);
+        b.spoilt = b.data;
+        paint();
+      }
+    }
+
+    function paintAll() {
+      var views = boards.map(nowView);
+      views.forEach(function (v, i) {
+        var b = boards[i];
+        v.failed = !!v.broken || (b.done && !b.data);
+        v.missing = v.failed || !b.done;
+      });
+      var signs = pcSigns();
+      overview.paint();
+      paintTop(views, signs);
+      paintMine(views);
+      paintWorking(views, signs);
+      paintDone(views);
+      paintNext(views, signs);
+    }
+
+    /* the looks at GitHub */
+
+    function restore() {
+      if (restored) return;
+      restored = true;
+      var y = nowSession(NOW_SCROLL);
+      if (y === null) return;
+      nowSession(NOW_SCROLL, null);
+      var cut = y.indexOf(' ');
+      window.scrollTo(0, Number(y.slice(0, cut)));
+      if (document.activeElement !== document.body) return;
+      var link = Array.prototype.filter.call(root.querySelectorAll('a[data-open]'), function (a) { return a.getAttribute('data-open') === y.slice(cut + 1); })[0];
+      if (link) link.focus({ preventScroll: true });
+    }
+
+    function settle(b) {
+      if (!b.data) return;
+      var said;
+      try { said = nowSettle(b.folder, b.data); } catch (e) {
+        console.warn(e);
+        b.spoilt = b.data;
+        return;
+      }
+      freshDrafts();
+      said.applied.forEach(function (r) { arrived(r.key, r.entry); });
+      restoreRefused(said.refused);
+    }
+
+    // An operation that was cut off is in the inbox or on the card: his words leave their fields.
+    function arrived(key, entry) {
+      if (!rows[key]) return;
+      forgetSent(rows[key], [entry]);
+      rows[key].msg = '';
+    }
+
+    // Sends that were cut off: a file in the inbox says that it arrived, although nobody here read the answer.
+    function look(b) {
+      var sent = nowRead(NOW_SENT);
+      Object.keys(sent).forEach(function (key) {
+        if (key.indexOf(b.folder + '/') === 0) sent[key].forEach(function (e) { if (e.unsure && !busy[e.opId]) lookFor(b, key, e); });
+      });
+    }
+
+    function lookFor(b, key, e) {
+      rmInInbox(e.opId + '.json', b.folder).then(function (there) {
+        var still = (nowRead(NOW_SENT)[key] || []).some(function (x) { return x.opId === e.opId && x.unsure; });
+        if (!still) return;
+        if (there) {
+          nowSent(b.folder, e.opId, e.op, e.body);
+          freshDrafts();
+          arrived(key, e);
+        } else if (there === false) {
+          var now = Date.now();
+          if (!missing[e.opId]) missing[e.opId] = now;
+          else if (now - missing[e.opId] >= NOW_LATER_MS) absent[e.opId] = true;
+        }
+        paint();
+      });
+    }
+
+    // Every board at once, each shown as it arrives; one that fails says so and holds up nothing.
+    function round() {
+      looked = Date.now();
+      schedule();
+      var jobs = boards.map(function (b) {
+        var read = rmFetchData(b.folder).then(function (d) {
+          b.error = '';
+          if (d) b.data = d;
+        }, function (e) { b.error = rmFailText(e); }).then(function () {
+          b.done = true;
+          settle(b);
+          paint();
+          look(b);
+        });
+        return Promise.all([read, rmGetAlive(b.folder).then(paint)]);
+      });
+      jobs.push(rmGetSigns().then(paint));
+      Promise.all(jobs).then(restore, restore);
+    }
+
+    // At most one round in NOW_ROUND_MS and none while the page is hidden; a return looks as soon as that allows.
+    function schedule() {
+      clearTimeout(timer);
+      if (!document.hidden) timer = setTimeout(round, Math.max(0, looked + NOW_ROUND_MS - Date.now()));
+    }
+
+    history.scrollRestoration = 'manual';
+    // What another tab sent or typed shows here too.
+    function reread() {
+      freshDrafts();
+      Object.keys(rows).forEach(function (key) { forgetSent(rows[key], pendingOf(key)); });
+    }
+    window.addEventListener('storage', function (e) {
+      if (e.key !== NOW_SENT && e.key !== NOW_DRAFTS) return;
+      if (e.key === NOW_SENT) reread();
+      else freshDrafts();
+      paint();
+    });
+    document.addEventListener('visibilitychange', schedule);
+    window.addEventListener('pageshow', function (e) {
+      // Back from the card with the page as it was left: what he wrote and sent there shows at once.
+      if (!e.persisted) return;
+      nowSession(NOW_SCROLL, null);
+      reread();
+      boards.forEach(settle);
+      paint();
+      boards.forEach(look);
+    });
+    paint();
+    schedule();
+  }
+
+  if (initial.now) {
+    nowRun(initial.now);
+    return;
+  }
+
   initFilters();
   initWrite();
   initPace();
@@ -6284,6 +7883,7 @@ window.BOARD_DATA = null;
     initRemote();
     takeRemote(initial);
     remoteTick(true);
+    if (FROM_NOW) nowArrive();
   } else {
     apply(initial);
   }
